@@ -26,4 +26,6 @@ Uni-Experiment (DHBW, „Vertiefung KI und ML“, 10-min-Präsentation): Liefert
 
 ## Aktueller Stand
 - M0 erledigt (Struktur, Config, Installation getestet mit Python 3.13).
-- Nächster Schritt: M1 (echte Daten).
+- M1 erledigt: Banking77 über HF-Standardweg geladen. data/real/: real_train_full (604), real_small (50), test (200 = 40/Intent). Kein train/test-Overlap.
+  Auffällig: card_arrival/card_delivery_estimate überlappen inhaltlich schon in den echten Labels (Label-Rauschen).
+- Nächster Schritt: M2 (Prompts + Colab-Notebook).

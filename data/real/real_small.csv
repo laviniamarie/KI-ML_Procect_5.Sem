@@ -1,0 +1,51 @@
+text,intent
+"If I ordered my new card last week, how much longer should I wait to receive it?",card_arrival
+Where is my new card if I haven't received it yet?,card_arrival
+Is there a reason my new card hasn't arrived?,card_arrival
+Do you have a tracking number for the card I was sent?,card_arrival
+What is the expected delivery date for my card?,card_arrival
+I still haven't gotten my new card.  When will it get here?,card_arrival
+My card hasn't arrived in the mail yet. I ordered it two weeks ago. What can I do?,card_arrival
+"I've been waiting a while for my card, is there a way to know when it will arrive?",card_arrival
+My new card has not been delivered to my home yet. What is going on?,card_arrival
+Will I be able to track the card that was sent to me?,card_arrival
+How many days to deliver to a US customer?,card_delivery_estimate
+What's the earliest time to receive my card?,card_delivery_estimate
+Can I have it by a certain date?,card_delivery_estimate
+Is there a specific date it can be delivered by?,card_delivery_estimate
+"I haven't received my card yet, how long does it normally take?",card_delivery_estimate
+Are the delivery days flexible?  My schedule only allows me to be a available on specific dates.,card_delivery_estimate
+Can I choose when my card is delivered?,card_delivery_estimate
+what is the leadtime for a new card to show up in the mail?,card_delivery_estimate
+How long is the delivery time to the US?,card_delivery_estimate
+When can I expect my new card to get here?,card_delivery_estimate
+How are exchange rates determined?,exchange_rate
+On what do you base your exchange rates?,exchange_rate
+What foreign exchange rate will I get?,exchange_rate
+How do you find the exchange rate?,exchange_rate
+I'd like to know what you guys look at to decide an exchange rate,exchange_rate
+Do you have the best exchange rate?,exchange_rate
+What are the exchange rates you assign?,exchange_rate
+Tell me your opinion on the exchange rate.,exchange_rate
+explain the interbank exchange rate,exchange_rate
+How's the exchange rate?,exchange_rate
+Help! I lost my card!,lost_or_stolen_card
+My card was stolen. What do I need to do?,lost_or_stolen_card
+"My card was lost on vacation, I don't know where it is. Can you help me take care of this immediately?",lost_or_stolen_card
+I'm panicking!  I lost my card!  Help!,lost_or_stolen_card
+"I can't find my card, it is lost.",lost_or_stolen_card
+My card is missing.  Please help.,lost_or_stolen_card
+My card has gone missing.,lost_or_stolen_card
+"My wallet was stolen, along with my cards. How do I put a freeze on my cards and order a new one?",lost_or_stolen_card
+How do I report my card as lost or stolen?,lost_or_stolen_card
+I cant find my card.,lost_or_stolen_card
+My credit card was just denied for top up! Can you tell me why this happened and what's going on?,top_up_failed
+"I've been trying to transfer funds to top-up my card, but the transaction is not going through.  Is there something I'm doing wrong?",top_up_failed
+I don't know why my credit card was declined while I was trying to top-up. Was it something on my end or was there something wrong with the top-up function?,top_up_failed
+My top-up was rejected,top_up_failed
+Why did the top-up fail?,top_up_failed
+I really need to top-up my card today urgently but my card keeps getting declined!! Can you please help me with this problem or let me know if you have any alternatives,top_up_failed
+For what reason did my top-up fail?,top_up_failed
+"Hey, I attempted to top up my card today and for some reason it didn't work. When I did it the other way it worked just fine. Could you help me figure out why this is happening please?",top_up_failed
+I was trying to top-up and my credit card was declined. Can you tell me why?,top_up_failed
+Why did my top-up not work?,top_up_failed

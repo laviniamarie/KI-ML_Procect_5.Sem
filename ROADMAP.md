@@ -9,9 +9,9 @@ Arbeits-Branch: `claude/zealous-volta-nmlccd`
 Fertig wenn: Struktur steht, Installation läuft, alles gepusht.
 
 ## M1 – Echte Daten
-- [ ] Banking77 laden (HF → Parquet-Revision → GitHub-CSV), durchgehend Intent-Namen
-- [ ] 5 Intents laut Config, 3 Beispielzeilen pro Intent anzeigen
-- [ ] `real_small.csv` (10/Intent), `test.csv` (komplettes Testset der 5 Intents), `real_train_full.csv` speichern
+- [x] Banking77 laden (HF → Parquet-Revision → GitHub-CSV), durchgehend Intent-Namen
+- [x] 5 Intents laut Config, 3 Beispielzeilen pro Intent anzeigen
+- [x] `real_small.csv` (10/Intent), `test.csv` (komplettes Testset der 5 Intents), `real_train_full.csv` speichern
 Fertig wenn: CSVs in data/real/ und Beispiele gezeigt.
 
 ## M2 – Generierung (Colab)
