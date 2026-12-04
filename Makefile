@@ -1,0 +1,29 @@
+PY ?= python
+
+.PHONY: install config real check clean metrics downstream plots all
+
+install:
+	pip install -r requirements.txt
+
+config:
+	$(PY) src/common.py
+
+real:        ## M1: echte Daten laden und speichern
+	$(PY) src/01_prepare_real.py
+
+check:       ## M2: hochgeladene Synth-CSVs pruefen
+	$(PY) src/02_check_synthetic.py
+
+clean:       ## M3: Duplikate/kaputte Ausgaben entfernen, gleich gross samplen
+	$(PY) src/03_clean.py
+
+metrics:     ## M4: intrinsische Metriken
+	$(PY) src/04_intrinsic_metrics.py
+
+downstream:  ## M5: TF-IDF + LogReg, Macro-F1
+	$(PY) src/05_downstream.py
+
+plots:       ## M6: Plots und SUMMARY.md
+	$(PY) src/06_plots_summary.py
+
+all: real check clean metrics downstream plots

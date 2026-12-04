@@ -1,0 +1,55 @@
+# Zentrale Konfiguration des Experiments.
+# Generierungs-Parameter und Prompts werden 1:1 ins Colab-Notebook uebernommen
+# (das Notebook ist eigenstaendig und liest diese Datei NICHT).
+
+seed: 42                  # Haupt-Seed (Sampling von real_small, Bereinigung, Plots)
+eval_seeds: [0, 1, 2, 3, 4]  # Seeds fuer Downstream-Wiederholungen (M5)
+
+data:
+  hf_name: PolyAI/banking77
+  hf_parquet_revision: refs/convert/parquet
+  github_csv:
+    train: https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/train.csv
+    test: https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/test.csv
+
+# 5 Intents, davon ein aehnliches Paar (card_arrival / card_delivery_estimate).
+# Die Beschreibung bekommen BEIDE Prompts identisch (keine echten Beispiele).
+intents:
+  card_arrival: "The customer ordered a card, it has not arrived yet, and they ask where it is."
+  card_delivery_estimate: "The customer asks how long card delivery usually takes or when a new card will arrive."
+  lost_or_stolen_card: "The customer lost their card or it was stolen and wants to report or block it."
+  exchange_rate: "The customer asks which exchange rate is used when converting between currencies."
+  top_up_failed: "The customer tried to top up (add money to) their account, but the top-up failed."
+
+sizes:
+  real_small_per_intent: 10     # Baseline
+  real_matched_per_intent: 50   # Referenz: echte Daten in gleicher Menge wie Synth
+  synth_target_per_intent: 50   # nach Bereinigung, beide Bedingungen gleich gross
+  synth_raw_per_intent: 70      # Ueberproduktion in Colab (Puffer fuer Duplikate)
+
+generation:
+  model: Qwen/Qwen2.5-3B-Instruct
+  fallback_model: Qwen/Qwen2.5-1.5B-Instruct
+  temperature: 0.9
+  top_p: 0.95
+  max_new_tokens: 350
+  sentences_per_call: 5         # gleich fuer naiv und divers
+  calls_per_intent: 14          # 14 * 5 = 70 Roh-Saetze pro Intent und Bedingung
+  diverse:
+    personas: [a university student, a retired woman, a self-employed craftsman, a busy parent, a business traveler, a teenager with a first bank account, a non-native English speaker, an elderly man who is not tech-savvy]
+    styles: [very short and terse, casual and colloquial, extremely polite and formal, with a few typos and no punctuation, frustrated and impatient, as a direct question]
+    lengths: [very short (3-6 words), medium (one sentence), long (two to three sentences with context)]
+
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+
+classifier:
+  tfidf_ngram_range: [1, 2]
+  logreg_C: 1.0
+  logreg_max_iter: 1000
+
+paths:
+  real_dir: data/real
+  synthetic_dir: data/synthetic
+  processed_dir: data/processed
+  results_dir: results
+  figures_dir: results/figures
