@@ -1,9 +1,12 @@
 PY ?= python
 
-.PHONY: install config real check clean metrics downstream plots all
+.PHONY: install notebook config real check clean metrics downstream plots all
 
 install:
 	pip install -r requirements.txt
+
+notebook:   ## M2: Colab-Notebook aus der Config erzeugen
+	$(PY) src/build_colab_notebook.py
 
 config:
 	$(PY) src/common.py

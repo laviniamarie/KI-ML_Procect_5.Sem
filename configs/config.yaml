@@ -35,10 +35,30 @@ generation:
   max_new_tokens: 350
   sentences_per_call: 5         # gleich fuer naiv und divers
   calls_per_intent: 14          # 14 * 5 = 70 Roh-Saetze pro Intent und Bedingung
+  batch_size: 16                # Aufrufe pro GPU-Batch (T4)
   diverse:
     personas: [a university student, a retired woman, a self-employed craftsman, a busy parent, a business traveler, a teenager with a first bank account, a non-native English speaker, an elderly man who is not tech-savvy]
-    styles: [very short and terse, casual and colloquial, extremely polite and formal, with a few typos and no punctuation, frustrated and impatient, as a direct question]
+    styles: [neutral and matter-of-fact, casual and colloquial, extremely polite and formal, with a few typos and no punctuation, frustrated and impatient, as a direct question]
     lengths: [very short (3-6 words), medium (one sentence), long (two to three sentences with context)]
+
+# Prompts: Platzhalter {n}, {description}, {persona}, {style}, {length}.
+# System-Prompt und Format-Anweisung sind fuer beide Bedingungen identisch;
+# nur der Mittelteil (Persona/Stil/Laenge/Variation) kommt beim diversen Prompt hinzu.
+prompts:
+  system: "You write realistic messages that customers send to the support chat of their bank."
+  naive: |-
+    Write {n} customer requests to a bank about the following topic: {description}
+
+    Write in English. Return only a numbered list with one request per line, nothing else.
+  diverse: |-
+    Write {n} customer requests to a bank about the following topic: {description}
+
+    The customer is {persona}.
+    Writing style: {style}.
+    Length of each request: {length}.
+    Make the {n} requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+    Write in English. Return only a numbered list with one request per line, nothing else.
 
 embedding_model: sentence-transformers/all-MiniLM-L6-v2
 

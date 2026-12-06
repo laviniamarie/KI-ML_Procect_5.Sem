@@ -15,9 +15,9 @@ Fertig wenn: Struktur steht, Installation läuft, alles gepusht.
 Fertig wenn: CSVs in data/real/ und Beispiele gezeigt.
 
 ## M2 – Generierung (Colab)
-- [ ] Prompts (naiv, divers) schreiben, 2–3 Beispiel-Prompts zeigen
-- [ ] Eigenständiges Colab-Notebook (kein Repo-Klon), 70 Roh-Sätze pro Intent und Bedingung
-- [ ] README-Anleitung: hochladen, GPU, ausführen, CSVs herunterladen, auf GitHub in data/synthetic/ hochladen
+- [x] Prompts (naiv, divers) schreiben, 2–3 Beispiel-Prompts zeigen
+- [x] Eigenständiges Colab-Notebook (kein Repo-Klon), 70 Roh-Sätze pro Intent und Bedingung (lokal mit 0.5B-Modell auf CPU getestet)
+- [x] README-Anleitung: hochladen, GPU, ausführen, CSVs herunterladen, auf GitHub in data/synthetic/ hochladen
 - [ ] Nach Upload: pullen, prüfen (Anzahl, Format, 3 Beispiele pro Bedingung)
 Fertig wenn: beide CSVs geprüft in data/synthetic/.
 
@@ -53,3 +53,6 @@ Fertig wenn: folientaugliche PNGs in results/figures/.
 - Neue Referenz `real_matched` (50 echte/Intent): trennt Effekt der Datenmenge von Effekt der Herkunft.
 - Cosine-Similarity innerhalb der Intents gemittelt, damit Diversität nicht mit Klassentrennung vermischt wird; Satzlänge mitberichtet (distinct-2 ist längenabhängig).
 - Aus M7 vorgezogen: mehrere Seeds + Bootstrap-KI (kleines Testset → Rauschen) und Label-Treue (erklärt ggf. eine Widerlegung der Hypothese).
+- Notebook wird per `make notebook` aus der Config erzeugt (statt Parameter von Hand zu duplizieren) → Config und Notebook können nicht auseinanderlaufen.
+- Stil „very short and terse“ durch „neutral and matter-of-fact“ ersetzt: widersprach sonst der Längenvorgabe „long“; Kürze steuert allein die Länge.
+- Zusätzlich `synth_raw_outputs.csv` (Rohausgaben pro Aufruf) zur Nachvollziehbarkeit.

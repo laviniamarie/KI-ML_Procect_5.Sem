@@ -30,4 +30,16 @@ make config   # prüft, ob die Config lädt
 Alle Parameter stehen in `configs/config.yaml`. Fortschritt: siehe `ROADMAP.md`.
 
 ## Colab-Anleitung (Generierung)
-_Wird in M2 ergänzt._
+Das Notebook `notebooks/generate_synthetic_colab.ipynb` ist eigenständig (kein Repo-Klon nötig). Es wird mit `make notebook` aus `configs/config.yaml` erzeugt.
+
+1. **Notebook herunterladen:** auf GitHub (Branch `claude/zealous-volta-nmlccd`) → `notebooks/generate_synthetic_colab.ipynb` → Download-Button („Download raw file“).
+2. **In Colab öffnen:** https://colab.research.google.com → *Datei → Notebook hochladen* → Datei auswählen.
+3. **GPU aktivieren:** *Laufzeit → Laufzeittyp ändern → T4 GPU → Speichern*.
+4. **Ausführen:** *Laufzeit → Alle ausführen*. Die Warnung „nicht von Google erstellt“ mit *Trotzdem ausführen* bestätigen.
+   Dauer: ca. 2–3 min Modell-Download + ca. 5–15 min Generierung. Abschnitt 3 zeigt die Beispiel-Prompts, Abschnitt 6 Anzahlen und Beispiele.
+   Optional zuerst `QUICK_TEST = True` in Zelle 1 für einen Probelauf (ca. 2 min).
+5. **CSVs herunterladen:** Zelle 7 lädt `synth_naive.csv`, `synth_diverse.csv` und `synth_raw_outputs.csv` automatisch herunter (Browser-Popup ggf. erlauben). Alternativ links im Ordner-Symbol per Rechtsklick → Herunterladen.
+6. **Auf GitHub hochladen:** Repo öffnen → Branch-Auswahl oben links auf **`claude/zealous-volta-nmlccd`** stellen → in den Ordner `data/synthetic/` wechseln → *Add file → Upload files* → alle drei CSVs hineinziehen → *Commit directly to the `claude/zealous-volta-nmlccd` branch* → *Commit changes*.
+7. Claude Bescheid geben; dann `git pull` und `make check`.
+
+**Falls etwas schiefgeht:** „CUDA out of memory“ → Notebook lädt automatisch das 1.5B-Fallback-Modell. Keine GPU verfügbar (Colab-Kontingent) → später erneut versuchen; auf CPU dauert es zu lange.
