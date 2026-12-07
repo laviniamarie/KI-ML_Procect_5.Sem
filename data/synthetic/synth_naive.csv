@@ -1,0 +1,31 @@
+text,intent,condition,call_id,item_idx,persona,style,length,model
+Can you please clarify which currency conversion rate your bank uses for inter-conversion between different currencies?,exchange_rate,naive,2,0,,,,Qwen/Qwen2.5-3B-Instruct
+I noticed that the rates I'm seeing on my account are slightly different from those I've been using in my online transactions. Could you provide more details on which exchange rate method your bank employs?,exchange_rate,naive,2,1,,,,Qwen/Qwen2.5-3B-Instruct
+"When converting currencies within my account, is it the standard market exchange rate or does your bank use a different set of exchange rates?",exchange_rate,naive,2,2,,,,Qwen/Qwen2.5-3B-Instruct
+"For my recent international transfers, the exchange rates I received were not the same as the ones shown on other banking platforms. Could you specify which currency conversion system your bank follows?",exchange_rate,naive,2,3,,,,Qwen/Qwen2.5-3B-Instruct
+I have received multiple notifications about exchange rates changing unexpectedly. Could you please inform me which currency conversion algorithm your bank utilizes?,exchange_rate,naive,2,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, I noticed there are different rates for currency conversion on your website compared to what my local ATM uses. Could you please clarify which exchange rate is standard across all platforms and services?",exchange_rate,naive,7,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I'm trying to understand the process better - when I convert money from USD to EUR at the ATM and then try to do the same transfer online through your app, they seem to use different rates. Which one should I be using?",exchange_rate,naive,7,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I've been comparing my recent transactions and noticed discrepancies in the amounts I received. Is there a standardized rate used for all currency conversions, or does it vary based on where and how the transaction is processed?",exchange_rate,naive,7,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Can you provide more details on the exchange rate policies? Specifically, I'm interested in knowing if the rates you advertise on your website are the same as those applied during actual transactions.",exchange_rate,naive,7,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I've had some confusion regarding foreign transfers. When I visit your website to check my balance and view exchange rates, it doesn't match what my international friends have been seeing from your app. Could you guide me on which exchange rate I can rely on for accuracy?",exchange_rate,naive,7,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please provide more information on the currency conversion rates used by your bank?,exchange_rate,naive,8,0,,,,Qwen/Qwen2.5-3B-Instruct
+I need clarification on the specific exchange rate formula or method your bank applies for currency conversions.,exchange_rate,naive,8,1,,,,Qwen/Qwen2.5-3B-Instruct
+Could you explain the basis and methodology behind the exchange rates used when converting currencies through your bank services?,exchange_rate,naive,8,2,,,,Qwen/Qwen2.5-3B-Instruct
+I'm interested in knowing the exact formula or set of factors that determine the exchange rates applied during currency conversions.,exchange_rate,naive,8,3,,,,Qwen/Qwen2.5-3B-Instruct
+Can you share details on how the exchange rates for different currencies are calculated and updated by your bank?,exchange_rate,naive,8,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I've been trying to add some funds to my account but keep getting an error message. Could you please look into why my top-up failed?",top_up_failed,naive,2,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi there, I attempted to deposit money into my account this morning, but it didn’t go through. Can you help diagnose what went wrong?",top_up_failed,naive,2,1,,,,Qwen/Qwen2.5-3B-Instruct
+"Dear Support Team, I recently tried to add funds to my account, but the transaction was unsuccessful. Is there any chance you could assist me with resolving this issue?",top_up_failed,naive,2,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Good day, I just tried to do a top-up in my account, and it seems to be stuck. Would it be possible for you to check why my operation has not proceeded?",top_up_failed,naive,2,3,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, I’ve been having trouble adding money to my account. My attempt to top-up failed. Could you please provide some guidance on how to resolve this problem?",top_up_failed,naive,2,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, I'm having trouble adding money to my account today. My top-up transaction failed. Could you please help me resolve this issue?",top_up_failed,naive,5,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Dear support team, I recently tried to top up my account but the transaction didn't go through. Is there something specific I need to do or any errors I should check for?",top_up_failed,naive,5,1,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I just attempted to add funds to my account, and it seems that the operation was unsuccessful. Can you assist me in resolving this problem?",top_up_failed,naive,5,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, I have been trying to top up my account several times, but each attempt has failed. Could you please investigate why this is happening?",top_up_failed,naive,5,3,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, I've been trying to add some money to my account, but every time the process fails. Is there a specific reason for these failures, and can you help me understand what's going on?",top_up_failed,naive,5,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I recently attempted to add some funds to my account, but the transaction failed. Could you please assist me with this issue?",top_up_failed,naive,11,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Dear support, I tried topping up my account today but it didn't work. Is there a way to resolve this problem?",top_up_failed,naive,11,1,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, I've been trying to add money to my account for a while now, but every attempt fails. Can you help me fix this?",top_up_failed,naive,11,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I just tried to top up my account, but the operation was unsuccessful. How can we proceed to make it work?",top_up_failed,naive,11,3,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, I was trying to deposit funds into my account, but it keeps failing. Could you tell me what went wrong and how to correct it?",top_up_failed,naive,11,4,,,,Qwen/Qwen2.5-3B-Instruct

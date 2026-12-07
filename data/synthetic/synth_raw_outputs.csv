@@ -1,0 +1,1895 @@
+condition,intent,call_id,prompt,persona,style,length,raw_output,model
+naive,card_arrival,0,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I have recently ordered a new card through [Bank's Name] and it hasn't arrived yet. Could you please let me know the status of my order? I would appreciate some information on when I can expect my card.
+2
+Hello, I placed an order for a new card about two weeks ago, but it hasn’t been delivered. Can you assist me in finding out why and when I might receive it?
+3
+I received my application for a new card a few days ago, but the card still hasn't arrived. Could you please check on its whereabouts or provide any updates on when I should expect it?
+4
+I recently applied for a new card and haven't heard anything since. I haven't received my card yet, so could you please track its location or give me an update on when I should get it?
+5
+Thanks, but I'm still waiting for my new card. I ordered it last week, but it hasn't been shipped yet. Could you help me understand what’s going on and provide an estimate for when I should expect my card to arrive?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,0,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a retired woman.
+Writing style: neutral and matter-of-fact.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a retired woman,neutral and matter-of-fact,long (two to three sentences with context),"1
+I recently placed an order for my new debit card but haven’t received it yet. Could you please tell me what’s taking so long?
+2
+Dear bank, I placed an order for a new debit card some time ago. Since then, I haven’t heard anything back regarding its shipment. Could you assist in tracking this?
+3
+I placed an order for a new debit card on your website a few weeks back. It hasn’t been delivered yet. Do you know if there’s anything holding up the process?
+4
+Hello, I ordered a new debit card from your site, but it hasn’t arrived. Is there any update on when or if it will be shipped?
+5
+I had a look at my recent account transactions and noticed an order for a new debit card. However, it’s taken longer than expected to receive. Can you inform me of the status of my card?",Qwen/Qwen2.5-3B-Instruct
+naive,card_arrival,1,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I recently placed an order for a new credit card and it hasn't arrived yet. Could you please tell me where my card is?
+2
+I ordered a new credit card, but it hasn't been delivered. Can you help me find out what's happening?
+3
+My recent credit card order is still pending. Where can I check if it's on its way or if there are any issues?
+4
+I've just ordered a new credit card, but I haven't received it. Is there any way to track it or get more information on its delivery status?
+5
+I placed an order for a new credit card, but it hasn't arrived. Could you please provide more details on the status of my order?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,1,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a business traveler.
+Writing style: casual and colloquial.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a business traveler,casual and colloquial,very short (3-6 words),"1. Man, when's my new credit gonna get here?
+2. Where's my newly ordered travel card now?
+3. My new business card took forever, where is it?
+4. Hey, still waiting for my recently ordered travel card, man!
+5. Just checking, where’s my brand-spanking new card?",Qwen/Qwen2.5-3B-Instruct
+naive,card_arrival,2,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I recently placed an order for my new bank card, but I haven't received it yet. Could you please inform me on the estimated delivery or any issues that might be causing this delay?
+2
+Dear support, I've placed an order for a new bank card a few days ago, but I have yet to receive it. Can you provide some information on when I can expect it to arrive or what the status is?
+3
+Hi there, I just placed an order for a new bank card, but it hasn't arrived as expected. Is there any update on its shipment or delivery?
+4
+Hello, I recently ordered a new bank card, but it hasn't been delivered yet. Could you please check on the status or give me an estimated delivery date?
+5
+I ordered a new bank card a couple of days ago, but it hasn't reached me. Is there any way to track its location or find out if there are any delays?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,2,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a self-employed craftsman.
+Writing style: as a direct question.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a self-employed craftsman,as a direct question,very short (3-6 words),"1. When can I expect my card?
+2. Where is my newly ordered card now?
+3. I placed an order for a new card; when will it be delivered?
+4. Our card hasn’t shown up yet. How soon can I expect it?
+5. Tracking information please; my card should have been shipped by now.",Qwen/Qwen2.5-3B-Instruct
+naive,card_arrival,3,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I recently placed an order for a new card, but it hasn't arrived yet. Could you please inform me on its delivery status or provide any updates?
+2
+I just placed an order for a new card, but it hasn't shown up. Can you help track its whereabouts or check if there are any delays?
+3
+Hello, I ordered a new card but haven't received it yet. Could you please tell me if it's on its way or if there's anything I can do to expedite the process?
+4
+I placed an order for a new card, but it still hasn't been delivered. Is there any chance you could check the status or give me some information about when I might receive it?
+5
+I ordered a card a while back, but I haven't gotten it yet. Could you please check the status of my order and let me know what's happening?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,3,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a retired woman.
+Writing style: frustrated and impatient.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a retired woman,frustrated and impatient,medium (one sentence),"1. I placed an order for a new card last month, but it hasn't shown up yet. Where is my card?
+2. I've been waiting for my new bank card for weeks now, and it's nowhere to be found. When can I expect it?
+3. My new bank card was supposed to be delivered by now, yet it hasn't arrived. What's taking so long?
+4. Can you tell me why my order is still pending? My new card should have been shipped months ago.
+5. I ordered a new card at the beginning of the year, and it's still not here. Is there any update on when I'll receive it?",Qwen/Qwen2.5-3B-Instruct
+naive,card_arrival,4,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I recently ordered a new debit card and haven't received it yet. Can you please let me know if there's any issue or where my card might be?
+2
+I placed an order for a new debit card, but I haven't received it as expected. Could you help me understand where my card is or what delay I'm experiencing?
+3
+Hi, I just received my confirmation email for ordering a debit card, but it hasn't arrived yet. Is there any update on when I should expect to receive it?
+4
+Hello, I've been expecting a new debit card for some time now, but it hasn't shown up. Could you provide an update on its status or whereabouts?
+5
+I ordered a new debit card several weeks ago, but I haven't gotten it yet. Where can I track my card, or do you have any information on why it hasn't arrived?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,4,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a university student.
+Writing style: neutral and matter-of-fact.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a university student,neutral and matter-of-fact,very short (3-6 words),"1. When will my new card be delivered?
+2. I placed an order for a card; when can I expect it?
+3. Has my card shipment been delayed?
+4. Can you tell me when I'll receive my card order?
+5. My card order hasn't shown up; when will it arrive?",Qwen/Qwen2.5-3B-Instruct
+naive,card_arrival,5,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I recently ordered a new card from your bank, but it hasn't arrived yet. Could you please tell me if there are any delays or if I need to do anything additional?
+2
+I placed an order for a new card a couple of weeks ago, but it hasn't been delivered yet. Could you check on its status?
+3
+Hello, I just received my confirmation for the card order I placed last month. However, I haven't received the physical card yet. Is there any way to track it or any action needed on my end?
+4
+Good day, I've been waiting for my new card since the order was placed. It's been over two weeks now, and it hasn't arrived. Can you assist with tracking this issue?
+5
+I ordered a new card on your website last week, but it hasn't been shipped yet. Where can I find the current status of my card order?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,5,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a busy parent.
+Writing style: casual and colloquial.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a busy parent,casual and colloquial,long (two to three sentences with context),"1
+Hey there! I'm really stressed out because my new card didn't arrive as promised. It's so important for my kid's school activities, and I feel like I should have gotten it by now.
+2
+Man, I can't believe my new card hasn't shown up yet. It's such a hassle, and my child needs the funds for an upcoming school play!
+3
+I ordered a card last week, but it's still nowhere to be found. My child desperately needs the money for their field trip next month, and I need some help figuring out what's going on.
+4
+Oh no, my new card was supposed to come by now! My kid needs the allowance for the birthday party this weekend, and I'm totally freaking out. Can you help me locate it, please?
+5
+Hi there! I just got my order confirmation email, but the card still hasn't arrived. My child needs the allowance for their soccer game tonight, and I can't find any tracking information either.",Qwen/Qwen2.5-3B-Instruct
+naive,card_arrival,6,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I placed an order for a new card last week, but it hasn't been delivered yet. Could you please let me know where my card is?
+2
+I recently ordered a new card, and I haven't received it. Can you tell me what's taking so long and where my card might be?
+3
+Hi, I've ordered a new card, but it hasn't arrived as promised. Could you please check on the status of my order and inform me of any delays?
+4
+Dear Customer Support, I ordered a new card and it was supposed to arrive by now. Where is my card? Is there anything I need to do to expedite the process?
+5
+I just received a confirmation that I ordered a new card, but it hasn't arrived yet. Could you please confirm if everything is correct and provide an estimated delivery date or update on my order?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,6,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a university student.
+Writing style: frustrated and impatient.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a university student,frustrated and impatient,very short (3-6 words),"1. When will it be delivered?
+2. I've been waiting ages.
+3. Help! My order's late.
+4. Any news on my package?
+5. What happened to my card?",Qwen/Qwen2.5-3B-Instruct
+naive,card_arrival,7,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I recently placed an order for a new card, but it hasn't arrived yet. Could you please inform me on when or how I can track its delivery?
+2
+Hello, I ordered a new card today, but I haven't received it yet. Can you help me understand why this might be happening and what I should do next?
+3
+I placed an order for a new card yesterday. It hasn't been delivered yet. Is there any way to track the status of my order?
+4
+I have placed an order for a new card, and I haven't received it yet. Could you assist me in finding out what's causing the delay and what steps to take to resolve it?
+5
+I recently ordered a new card, but I haven't received it. Is there any chance you could check the delivery status for me and provide an update?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,7,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a non-native English speaker.
+Writing style: casual and colloquial.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a non-native English speaker,casual and colloquial,medium (one sentence),"1. Hey, can you tell me where's my new card, please? I ordered it last week but it hasn't come yet.
+2. Gosh, buddy, my card ain't here yet. When or how can I get it?
+3. My order got messed up, man. I need to know when I'll get my new card.
+4. Hi there, I ordered a new card but it never came. Is there any info on where it is?
+5. Thanks a lot! My new card still hasn't shown up. Could you tell me its whereabouts?",Qwen/Qwen2.5-3B-Instruct
+naive,card_arrival,8,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I recently placed an order for a new debit card, but I haven't received it yet. Could you please tell me the estimated delivery date or check if there are any issues?
+2
+I placed an order for a new card on [specific date]. It's been more than a week, and I haven't heard anything about its status. Can you help me track this order?
+3
+Thank you for your service. I ordered a new debit card on [date]. However, it hasn't arrived. Could you provide me with the current status of my order?
+4
+I've had a new debit card in the process of being shipped for quite some time now. It's been [number of days] since I placed the order, and I'm still waiting for it. Where can I check the status of my card?
+5
+I recently placed an order for a new debit card. Despite having waited for [number of days], it hasn't arrived. Could you please assist me by checking the status of my card order?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,8,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a business traveler.
+Writing style: neutral and matter-of-fact.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a business traveler,neutral and matter-of-fact,very short (3-6 words),"1. Where is my new business card, please?
+2. Tracking info for my recently ordered card, thanks.
+3. My business card was shipped last week, where am I?
+4. Could you tell me when my new business card will arrive?
+5. Where can I check the status of my recently received business card?",Qwen/Qwen2.5-3B-Instruct
+naive,card_arrival,9,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I recently placed an order for my new card, but it hasn't arrived yet. Could you please inform me where it is?
+2
+Hello, I just received a notification about placing an order for a new card. It seems like it has been a while since I last heard from it. Where is my card, and when can I expect to receive it?
+3
+I recently placed an order for a new card. Is there any way to track its status or determine when it will arrive?
+4
+I have placed an order for a new card, and I have not received it yet. Could you assist me by checking on its status or estimated delivery time?
+5
+Thank you, I ordered a new card and haven't received it yet. Could you help me check if it's being processed and provide an estimated delivery date?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,9,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a non-native English speaker.
+Writing style: extremely polite and formal.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a non-native English speaker,extremely polite and formal,medium (one sentence),"1. Could you please inform me when my new card will be delivered?
+2. I have yet to receive the card I ordered. Could you let me know if there is any delay?
+3. It seems my new credit card has not yet arrived. May I inquire where it stands?
+4. My newly requested card has not been dispatched as yet. Kindly let me know its current status.
+5. I have been waiting for the new card I ordered but have not received it. Can you please guide me on where to find it?",Qwen/Qwen2.5-3B-Instruct
+naive,card_arrival,10,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I recently ordered a new card and haven't received it yet. Could you please tell me where my card is or if there's an estimated delivery date?
+2
+I placed an order for a new card several days ago but have not received it yet. Could you please check on its status or provide an expected delivery time?
+3
+Hello, I've been waiting for my new card since ordering it, but it hasn't arrived. Is there any way to track it or find out when I might receive it?
+4
+I just checked, and my card hasn't arrived after placing the order. Could you assist me by providing the tracking number or updating when it should be delivered?
+5
+Thank you, I'm looking forward to my new card. Could you confirm the current status or give me an estimated delivery date for the card I ordered?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,10,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a self-employed craftsman.
+Writing style: casual and colloquial.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a self-employed craftsman,casual and colloquial,medium (one sentence),"1. Hey, can I check on my new credit card? It’s supposed to have arrived by now, but I haven’t seen it yet.
+2. Hi, I just ordered my new card for my business. When should I expect it to come?
+3. Hey, buddy! I just got done placing my order for a new debit card. Where is it at right now?
+4. Heya, I’m just checking. My new card was shipped, but I still can’t find it. When can I get it?
+5. Morning shift, I placed an order for a new card earlier today. Can you let me know when it will be delivered?",Qwen/Qwen2.5-3B-Instruct
+naive,card_arrival,11,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I recently placed an order for a new card from your bank, but it hasn't arrived yet. Could you please check on its status and let me know if there's any delay or if it's lost? Thank you.
+2
+Hello, I ordered a new card from your bank and haven't received it. Is there any update you can provide on its delivery or whereabouts? Thanks.
+3
+I placed an order for a new card and have not received it yet. Could you please assist me by checking on the status of my order and informing me if it's delayed or misplaced?
+4
+Dear Customer Service, I placed an order for a new card but have not received it. Is there any information available about the status of my order? Thank you.
+5
+Hi there, I just placed an order for a new card, but it hasn't been delivered yet. Can you please help track the status of my order? Thanks for your assistance.",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,11,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a retired woman.
+Writing style: neutral and matter-of-fact.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a retired woman,neutral and matter-of-fact,medium (one sentence),"1.
+I just placed an order for a new card yesterday, but it hasn't shown up yet. Could you please tell me if there are any delays or where I can find its current status?
+2.
+Thank you, but I'm still waiting on my card. Is there a specific tracking number or any update you could provide regarding its delivery?
+3.
+I recently received a card application and expected it to arrive by now. Where can I check the progress of my order, please?
+4.
+Hello, I recently applied for a new card, but it hasn't been delivered yet. Can you confirm if there's any delay in the shipping process or how long it should take?
+5.
+My card order was supposed to be sent out yesterday. Could you inform me whether the post office has your package or if it's still being processed?",Qwen/Qwen2.5-3B-Instruct
+naive,card_arrival,12,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I just placed an order for a new card, but it hasn't arrived yet. Could you please let me know if there's any delay or where I can track my package?
+2
+I recently ordered a new card, but it seems like it hasn't been shipped yet. Could you provide me with more information on its status or estimated delivery date?
+3
+I ordered a new card, and it looks like it hasn't been delivered yet. Where is my card, and when should I expect it?
+4
+I've recently received my account confirmation, but haven't seen my card arrive. Could you assist me by providing updates on the delivery status of my card?
+5
+My new card was supposed to arrive today, but I haven't received it. Could you check the status and give me an update on when I might receive my card?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,12,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a retired woman.
+Writing style: extremely polite and formal.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a retired woman,extremely polite and formal,medium (one sentence),"1. I am hoping to inquire if you have any update on the delivery status of my recently ordered credit card.
+2. Is there any progress on the shipping of my new credit card that I recently ordered?
+3. May I kindly ask for an update regarding the delivery of my credit card that was placed in the recent order?
+4. I wonder if you could provide an update concerning the shipment of my newly ordered credit card.
+5. Can you inform me if your end has been updated on the delivery of my recently ordered credit card?",Qwen/Qwen2.5-3B-Instruct
+naive,card_arrival,13,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I recently placed an order for a new debit card, but it hasn't been shipped yet. Could you please tell me where my card is or if there's any delay?
+2
+Hello, I just placed an order for a new debit card, but it hasn't arrived. Can you please check on its status or location?
+3
+I've placed an order for a new debit card and haven't received it yet. Could you help me find out where it is or if there's a delay?
+4
+I recently ordered a new debit card, but it hasn't been delivered. Could you provide information on its whereabouts or any delays?
+5
+Thank you, I placed an order for a new debit card, but it hasn't arrived as expected. Could you tell me what's happening with my card's shipment or if there's a delay?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_arrival,13,"Write 5 customer requests to a bank about the following topic: The customer ordered a card, it has not arrived yet, and they ask where it is.
+
+The customer is a business traveler.
+Writing style: neutral and matter-of-fact.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a business traveler,neutral and matter-of-fact,long (two to three sentences with context),"1. I placed an order for a new debit card about two weeks ago, but I haven't received it yet. Could you please inform me if there are any special considerations or delays due to my frequent business travel?
+2. I recently ordered a business travel card as part of my ongoing preparations for my next trip. It hasn't arrived, though. Might there be some delay or specific reason for this?
+3. My latest card order was placed on [date], and according to my records, it should have shipped by now. Given my upcoming business trip, would you be able to provide an update on its status?
+4. I placed a card order through our website last month and noticed today that it's still not in transit. Since I need it for an important business meeting coming up, could you please check why it hasn't been delivered yet?
+5. I'm writing to inquire about the current status of the business card I ordered earlier this month. The package hasn't arrived despite multiple reminders from both your system and myself. Is there any information you can share about the shipment?",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,0,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I ordered a new card today and it's been a week since then. Could you please inform me when I can expect my new card to arrive?
+2
+Hi there, I placed an order for a new card on [date]. Has there been any update on when the new card will be delivered to me?
+3
+I just received my confirmation email for a new card. It's now been over a week, so could you clarify when I should expect my new card to be delivered?
+4
+Hello, I ordered a new card last week, but haven't received it yet. Can you please let me know when my new card is expected to arrive?
+5
+Just wanted to check if I could expect my new card by now. I ordered it a few weeks ago, so I'm wondering what the status is. Thanks.",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,0,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is an elderly man who is not tech-savvy.
+Writing style: frustrated and impatient.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",an elderly man who is not tech-savvy,frustrated and impatient,very short (3-6 words),"1. Where's my card?
+2. When can I get it?
+3. How much time till here?
+4. When'll it be delivered?
+5. Any update on delivery?",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,1,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I recently ordered a new debit card, and was informed it would be delivered within 5-7 business days. How long does this typically take? I haven't heard anything yet.
+2
+Hi, I placed an order for a new credit card last week, but it hasn't arrived as promised. Could you please inform me when it should have reached me or if there's any issue?
+3
+I requested a replacement debit card last month, and still haven't received it. When is a typical delivery time for such cards?
+4
+Just received my first bank statement and noticed I need a new debit card for online shopping. Can you provide an estimate on when this card will be delivered?
+5
+Ordered a replacement debit card two weeks ago, and haven't gotten it yet. Is there any update on when it might arrive?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,1,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is a non-native English speaker.
+Writing style: neutral and matter-of-fact.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a non-native English speaker,neutral and matter-of-fact,long (two to three sentences with context),"1
+Could you please let me know approximately when I can expect my card to be delivered?
+2
+I wonder if you could tell me when I might receive my replacement card?
+3
+When should I expect to get my new credit card in the mail?
+4
+I'd appreciate it if you could give me an estimated timeframe for receiving my new debit card.
+5
+Could you confirm how soon I can anticipate getting my new bank card?",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,2,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, can you please tell me how long it typically takes for my card to be delivered after I place an order online?
+2
+Hello, I placed an order for a replacement card last week. Could you please update me on when my new card should arrive?
+3
+Good day, I just ordered a replacement card a few days ago. How soon can I expect it to be delivered?
+4
+Dear support team, I need to know the estimated time frame for receiving my new card after placing my order.
+5
+Hi there, I recently applied for a new card online. When is the expected delivery date for my card?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,2,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is a business traveler.
+Writing style: as a direct question.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a business traveler,as a direct question,long (two to three sentences with context),"1.
+Could you kindly inform me about the typical timeline for receiving my new business travel card?
+2.
+I am eager to know the estimated time it usually takes for a new card to be delivered when ordering one for my frequent trips.
+3.
+For my ongoing business needs, I am waiting for a replacement card to be sent out. Could you provide an update on its expected delivery?
+4.
+As a seasoned business traveler, I am curious about the timeframe for getting my new card after submitting the necessary information.
+5.
+When is the usual arrival date for my new business travel card that was recently ordered? I appreciate your swift response to this inquiry.",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,3,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Dear Support,
+
+I recently ordered a new ATM/credit card and was told I would receive it within 3-4 weeks. However, I haven't received it yet and am curious about the expected delivery timeline. Could you please update me on when I can expect my new card?
+
+2
+Hello,
+
+I placed an order for a new credit/debit card last week, but haven't received it as promised. It's been more than two weeks since then. Can you inform me when my new card will arrive?
+
+3
+Hi there,
+
+I just placed an order for a new ATM/credit card earlier this month. I remember being informed that I should expect it within four weeks. However, no card has come yet. Is it possible to get an update on its estimated delivery date?
+
+4
+Customer Service,
+
+I've been waiting for my new ATM/credit card for over three weeks now, and I'm still without it. Can you provide an estimated timeline for receiving my new card?
+
+5
+Dear Bank Support,
+
+I recently ordered a new ATM/credit card through your online portal. I was advised that it would take around four weeks to arrive. As it's already been over three weeks since my order, I would appreciate some information on when my new card might be delivered.",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,3,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is a teenager with a first bank account.
+Writing style: frustrated and impatient.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a teenager with a first bank account,frustrated and impatient,very short (3-6 words),"1. When's my shiny new card gonna be here?
+2. My card still ain't here, what gives?
+3. When am I supposed to get this replacement card?
+4. Can you hurry up and ship me a new credit card?
+5. I need my new debit card by next week, how come it hasn't arrived?",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,4,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I received my application for a new debit card last week and I was told it would take approximately 3-4 weeks for the card to be delivered. I haven't heard anything since then, and I'd like to know when I can expect to receive my new card.
+2
+Hi there, I applied for a new credit card earlier this month. Could you please inform me when we can expect my new card to arrive?
+3
+Just wanted to check on the status of my card application. I submitted it last month and expected to receive my new card within a few weeks. When can I expect to get my new card?
+4
+I applied for a new debit card a couple of weeks ago, and so far there has been no sign of my new card. Could you clarify when I should expect to receive it?
+5
+Hello, I applied for a new credit card several weeks ago. My application was approved, but I haven't heard anything about the delivery of my new card. Could you please let me know when I can expect it?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,4,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is a retired woman.
+Writing style: neutral and matter-of-fact.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a retired woman,neutral and matter-of-fact,long (two to three sentences with context),"1
+I recently ordered a new credit card online and was wondering if I could ask what the typical lead time is for card delivery? I am a bit concerned since I don't have much storage space at home.
+2
+Hello, I'm awaiting a replacement credit card due to its loss. Could you please clarify approximately how many days it generally takes for a new card to be delivered?
+3
+Thank you, I just placed an order for a replacement credit card as mine was lost. Could you let me know roughly how long I can expect my new card to arrive?
+4
+I recently ordered a new credit card and need to know more about the average time it usually takes for it to be delivered to me at home. My address isn't in a high traffic area.
+5
+Hello, I recently applied for a new credit card, and I’m curious about how quickly I can expect to receive it through the mail. I live in an area that doesn’t see much postal activity.",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,5,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I recently applied for a new bank card. Could you please tell me approximately how long it typically takes for a new card to be delivered?
+2
+I just placed an order for a new bank card, could you provide an estimated timeframe for when I should expect my card to arrive?
+3
+Thanks, but to clarify, when can we anticipate receiving our new bank card after placing the order?
+4
+Hello, I'm waiting for my new bank card. Could you give me an idea of how many days or weeks it usually takes for the delivery of a new card?
+5
+I've been told to wait for my new bank card, but I need some more details. How long does the process usually take from application to delivery?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,5,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is a busy parent.
+Writing style: extremely polite and formal.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a busy parent,extremely polite and formal,very short (3-6 words),"1. When can I expect my new card to be delivered?
+2. How long does it typically take for card delivery?
+3. Can you give me an update on when my new card will arrive?
+4. Is there any estimated time frame for receiving my new card?
+5. When should I anticipate my new card being dispatched?",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,6,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Dear Support Team,
+
+I recently applied for a new bank card and was told it would be delivered within 7 business days. However, I haven't received it yet. Could you please update me on when I should expect my new card to arrive?
+
+Thank you.
+2
+Hi,
+
+I placed an order for a new credit card last month. I remember being informed it would take up to 2 weeks to receive. I haven't heard anything since. Could you clarify when I can expect to get my new card?
+
+Thanks,
+3
+Hello there,
+
+I just applied for a new bank card online. You told me it would be delivered in 5 working days. Now it’s been a week and I haven’t received it. Can you help me understand why it hasn’t arrived and what the expected delivery time is now?
+
+Thanks!
+4
+Hi, 
+
+I ordered a replacement bank card a few days ago through your website. You mentioned it would be sent out today and should arrive within 10 business days. It has been two days and still no news. Could you please inform me when I can expect to receive my new card?
+
+Thanks so much.
+5
+Hi there,
+
+I recently requested a new bank card and were told it would be delivered within 7 working days. However, it's been more than a week now, and I haven't received it. Is there any way you can provide an update on where my new card stands?
+
+Thank you!",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,6,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is a busy parent.
+Writing style: neutral and matter-of-fact.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a busy parent,neutral and matter-of-fact,medium (one sentence),"1. I recently ordered a new card for my account, and I was wondering approximately how long it typically takes for the new card to be delivered?
+2. Could you please let me know when I should expect my replacement card to arrive after placing the order?
+3. For my convenience as a busy parent, could you give me an estimated timeframe for receiving my new debit card upon processing my application?
+4. I placed an order for a new card yesterday. Could you provide a more specific time frame for when I might receive it?
+5. I'm looking into getting a new debit card. Would it be possible to have an idea of when I can expect to get my new card, especially since I have young children at home?",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,7,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I placed an order for a new debit card last week and haven't received it yet. Could you please inform me when I can expect my new card?
+2
+I ordered a replacement debit card two weeks ago. Is there any way to get an estimate on when it might arrive?
+3
+I received confirmation for a new credit card order just this morning but haven't seen it in the mail yet. When should I expect it to be delivered?
+4
+I ordered a replacement debit card yesterday. Can you tell me when I can expect to receive it?
+5
+My recent card order was placed a few days ago, but I haven't heard from anyone since. What is the typical timeframe for receiving a new card?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,7,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is a business traveler.
+Writing style: with a few typos and no punctuation.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a business traveler,with a few typos and no punctuation,long (two to three sentences with context),"1
+how dows it take fr me t2 rec e a new card t2 br rde for m biz trvly?
+2
+wanna kno whn r i g2 r ce a new credit car4 br my frnd s t brng fr th busiess trvle?
+3
+d4yrs aga4n I t0nked a crd n th brnk nd it w4sn't dlvrd t4r4t t4 b4ck f4r 2 wks, c4nn4 u g0r t4t fr me plz?
+4
+my frend ne4ds a new crd t br t b4ck frm th bu4nis trvle nd r furr4nt fr dely, can u kno whn i r g2 get a new crd?
+5
+I got a new job nd r d4mng f4r t2 br th nws crd f4 r th busin3s trvle, r3ally ne4rd t3r4t f4 ncrd t br drve f4 r?",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,8,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I recently ordered a new bank card, and I was wondering if you could inform me on when it would typically be delivered? Thank you.
+2
+I've placed an order for a new card, and I'm eager to know when it will reach my address. Could you please provide an estimated delivery time?
+3
+I just ordered a new bank card, but I'm still waiting for it to arrive. Do you have any information on how long it usually takes from ordering until delivery?
+4
+I placed a request for a new bank card, and I’m curious to know what the normal delivery timeframe is like. Any updates on the status would be greatly appreciated.
+5
+Thank you in advance for your help. I’ve ordered a new bank card, and I need to know when to expect its arrival. Can you tell me how long the process usually takes?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,8,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is a teenager with a first bank account.
+Writing style: casual and colloquial.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a teenager with a first bank account,casual and colloquial,medium (one sentence),"1. Hey there, can you let me know when my new card should be here?
+2. Yo, I just got my new account and was wondering when I’ll get my card?
+3. Heya, been waiting a bit for my new card. When can I expect it?
+4. Hi, I placed my order and just wanted to double-check on when I'd get my new card.
+5. Hey, got a new account but haven’t seen my new card yet. Any idea when it’s coming?",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,9,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I just applied for a new bank card a few days ago. Could you please inform me on when it should typically arrive?
+2
+Hi there, I recently placed an order for a new card, but haven't received it yet. Is there any estimated time frame for when I might get it?
+3
+Dear support team, I just ordered a replacement card yesterday. Can you tell me how long it usually takes to arrive?
+4
+Hello, I need to know the usual timeline for receiving a new card after placing an order. Any information would be greatly appreciated.
+5
+Hi, I recently initiated a card replacement and have yet to receive it. How soon does it usually take to arrive?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,9,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is a teenager with a first bank account.
+Writing style: casual and colloquial.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a teenager with a first bank account,casual and colloquial,long (two to three sentences with context),"1
+Hey, I just got my new debit card today but haven't received it yet. Could you tell me when to expect it, please?
+2
+I just got my card, and I'm really excited! But I'm wondering, can you give me an idea of when this might be delivered? Thanks!
+3
+Just got my new card, and I was wondering if you could let me know approximately how long it should take for it to get to me?
+4
+Just got my card! I'm trying to organize some things, and timing is important to me. Could you give me an update on when to expect the card, please?
+5
+Received my new card today, but I'm curious to know what the timeline is like for these to make their way to customers, especially for first-time accounts.",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,10,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I recently applied for a new debit card and was told it would be delivered within 7-10 business days. I haven't received my card yet, can you please confirm when I should expect it to arrive?
+2
+I placed an order for a replacement debit card about two weeks ago. Has it been dispatched? When could we expect the new card to arrive?
+3
+I just ordered a new debit card. How long does it typically take for the card to be delivered? Also, is there any way to track its progress?
+4
+Can you provide more information on the delivery process? I recently ordered a new debit card and haven't received it yet. When should I anticipate receiving the card?
+5
+I placed an order for a new debit card several days ago. Is there any chance you could update me on the status of the order? Specifically, how long does it usually take for the card to be delivered?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,10,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is a business traveler.
+Writing style: as a direct question.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a business traveler,as a direct question,long (two to three sentences with context),"1
+Could I please inquire about the estimated delivery timeline for my replacement business travel card? I'm looking to ensure I have it before my next trip.
+2
+I'm on the lookout for information regarding the anticipated arrival date of my new business travel card. It would be great if you could provide an estimated timeframe for delivery.
+3
+Hello, I'm awaiting my new business travel card and am curious about its projected delivery time. Would you be able to inform me when I should expect to receive it?
+4
+I was wondering if you could give me an idea of how long it typically takes for new business travel cards to be delivered. I want to know approximately when mine will arrive.
+5
+Can you help clarify the expected timing for the arrival of my new business travel card? It would be helpful if you could share the estimated delivery period.",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,11,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I recently applied for a new card and was told it would be delivered within 2-3 weeks. When can I expect to receive my new card?
+2
+I applied for a new card last week and haven't received it yet. Can you please update me on its delivery status?
+3
+I placed an order for a new credit card several days ago. Could you provide an estimated time for when the card will be delivered?
+4
+I need to have my new card by next Tuesday for work purposes. How long does it typically take for delivery?
+5
+I just applied for a new card and haven’t heard anything since. When can I anticipate receiving my new credit card?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,11,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is a retired woman.
+Writing style: frustrated and impatient.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a retired woman,frustrated and impatient,long (two to three sentences with context),"1
+Dear bank, I just realized my card never arrived even though I ordered it over two weeks ago. Is there any chance you could speed up the process?
+
+2
+Could someone please check on the status of my application? It's already been more than a month, and I still haven't heard anything about receiving my card.
+
+3
+I recently placed an order for a new card, but no card has shown up yet. Could you please give me an update on its progress? Thank you.
+
+4
+I ordered a new card last month, and I haven’t received it yet. When will this happen? I’m really in need of it right now.
+
+5
+My new card hasn’t been delivered despite my application being approved for over four weeks now. Can someone confirm when I should expect it to be mailed to me?",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,12,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I recently ordered a new card and haven't received it yet. Could you please inform me on how long the delivery usually takes or when I can expect my new card?
+2
+I placed an order for a new debit card last month, but it hasn't arrived yet. Could you give me an estimated timeline for the delivery of my new card?
+3
+I ordered a new credit card, and although it's been several weeks, I haven't received it yet. Can you tell me when I should expect my new card?
+4
+I've been waiting for my new debit card since last week, but haven't received it. Could you provide an update on its delivery or expected arrival time?
+5
+Hello, I just received confirmation of my new credit card order, but it has not arrived as promised. When can I expect to receive my new card?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,12,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is a self-employed craftsman.
+Writing style: frustrated and impatient.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a self-employed craftsman,frustrated and impatient,long (two to three sentences with context),"1
+I've had my application for a new card since last month now, and I'm starting to lose hope. Can you at least give me an estimate of when I might get my new debit card?
+2
+I applied for a replacement card just last week, and it's been over two weeks. My business has gotten really slow lately, and this new card feels like a long time coming.
+3
+I ordered a new card through your app a few weeks ago. I'm starting to think maybe I messed up somewhere because it hasn't arrived yet. Could you please let me know if there's anything I did wrong?
+4
+A new card was supposed to be on its way after my application back in June. Now, it's October, and I'm still waiting for it. I have important deliveries to make soon, and this delay is stressing me out.
+5
+I placed an order for a new debit card a few months ago, and despite multiple reminders from the system, I haven't received it yet. I need this card urgently to manage my accounts efficiently. Can you please expedite the process?",Qwen/Qwen2.5-3B-Instruct
+naive,card_delivery_estimate,13,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I placed an order for a new credit card yesterday and was informed it would be delivered within two weeks. However, today is the third week, and I haven't received my card yet. Could you please update me on the status of my new card?
+2
+Hi, I ordered a replacement debit card last month. It hasn’t arrived yet despite being past the promised delivery date. Could you clarify when I can expect to receive my new card?
+3
+I recently ordered a new debit card but have not yet received it. According to the terms, it should have been delivered in about 10 business days. Is there any chance you could give me an estimated timeline for its arrival?
+4
+Good day, I recently placed an order for a new credit card. The delivery was supposed to begin this week, but it’s been two weeks now and I haven’t heard anything. Can you tell me where my new card is or what might be causing the delay?
+5
+I need to renew my debit card soon, but it hasn’t arrived. I ordered it over a month ago, and according to the terms, it should have been dispatched then. Is there a way to check the current status of my card application?",Qwen/Qwen2.5-3B-Instruct
+diverse,card_delivery_estimate,13,"Write 5 customer requests to a bank about the following topic: The customer asks how long card delivery usually takes or when a new card will arrive.
+
+The customer is a busy parent.
+Writing style: casual and colloquial.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a busy parent,casual and colloquial,medium (one sentence),"1. Hey there, just wondering if you could give me an idea of how long it usually takes for the new card to come in the mail?
+2. Hi, I've got this thing called 'card delivery' on my radar - can you give me a timeframe for when I'll get a new one, please?
+3. Got a quick question - since I ordered a new card, is there any chance you could let me know when I should expect it to show up?
+4. Just trying to plan ahead here – could you let me know approximately how soon I’ll receive my new card after ordering it online?
+5. Hey, I’ve been waiting pretty patient for my new card, but I’m not sure how much longer to wait now. Could you tell me what kind of timeline we’re looking at?",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,0,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I recently found out my bank card has been lost or stolen. Can you please guide me on how to report and possibly block this card immediately?
+2
+I misplaced my bank card and suspect it might have been stolen. How can I report it to secure my account?
+3
+My bank card is missing and potentially stolen. Could you assist me in blocking it and taking necessary steps to secure my funds?
+4
+I need help reporting my lost or stolen bank card and blocking it from further use online and in ATMs. Could you walk me through the process?
+5
+I've lost my bank card and believe it may have been taken. What's the best way to report it and block it to prevent unauthorized transactions?",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,0,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is a non-native English speaker.
+Writing style: extremely polite and formal.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a non-native English speaker,extremely polite and formal,long (two to three sentences with context),"1
+I have lost my bank card, which I used for making purchases at stores recently. Can you assist me by blocking it immediately?
+
+2
+I am seeking your assistance in blocking my card as it has been misplaced. Could you please guide me on how to proceed?
+
+3
+My bank card, which I frequently used for online transactions, has been reported missing. Is there an option to block it before someone else uses it?
+
+4
+I have discovered that my credit card might have been stolen and have no access to it anymore. Can you help me block this card so that no further unauthorized actions can be made?
+
+5
+I'm concerned about the security of my bank account since my card, which I rely on for daily spending, has gone missing. Is it possible to block my card through this communication?",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,1,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I recently lost my bank card and I suspect it may have been stolen. Can you please assist me with reporting and blocking my account?
+2
+I fear my debit card has been compromised. Could you guide me on how to report it as lost or stolen and prevent any further unauthorized transactions?
+3
+I've misplaced my credit card and believe it might already be used for fraudulent transactions. What steps should I take to secure my account immediately?
+4
+My bank card was not returned after an ATM transaction and I'm worried it may have been taken without my consent. How can I proceed to report this?
+5
+I recently received news that my bank card was lost during a trip abroad. Can you help me block my account and start the process of replacing my card?",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,1,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is a busy parent.
+Writing style: as a direct question.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a busy parent,as a direct question,medium (one sentence),"1. Could you please help me report my lost debit card and possibly block it through your online service?
+2. Is there an option to report and block my card immediately if it’s been stolen?
+3. Can you guide me on how to block my debit card due to theft?
+4. I’m looking for assistance to report my card as lost and potentially freeze it online.
+5. Please assist me in blocking my debit card if it has been taken without permission.",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,2,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I recently misplaced my ATM card, possibly due to theft. Could you please guide me on how to block my card immediately? It's very important that no unauthorized transactions are made using this card.
+2
+Good day, I have lost my bank card and fear it might have been used fraudulently. Can you help me by blocking my account and reporting this loss to prevent further issues?
+3
+Hi there, I've recently experienced a case of identity theft and believe my ATM card was involved. How can I proceed to block my card and freeze any potential fraudulent activity?
+4
+Hello, I’ve reported my card missing and suspect it may have been compromised. Is it possible for you to block my card details now, while we go through the formal reporting process?
+5
+Hello, my ATM card is missing and I’m afraid it could be in bad hands. Could you please assist me in blocking my card and preventing any unauthorized transactions until I receive a replacement?",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,2,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is a university student.
+Writing style: casual and colloquial.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a university student,casual and colloquial,very short (3-6 words),"1. Need to block my account if my card went missing.
+2. Lost my card! Can you block it for me?
+3. My card's missing. Help me block it, please.
+4. Just found out my card was stolen. Need this done quick.
+5. Oh no, my card's gone. Please block it for security.",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,3,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I'm experiencing an issue with my card as it's been lost or stolen. Could you please assist me in blocking it immediately?
+2
+My debit/credit card has gone missing. How can I report this to your service?
+3
+Unfortunately, my credit/debit card is no longer with me. Can you help me block it please?
+4
+I've recently noticed my card is missing. Is there a way for me to report it and prevent any unauthorized transactions?
+5
+I have lost my bank card which I need to block right away due to security concerns. What are my options?",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,3,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is a teenager with a first bank account.
+Writing style: with a few typos and no punctuation.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a teenager with a first bank account,with a few typos and no punctuation,medium (one sentence),"10
+thx i lost my card plz block it
+20
+my card gone missing i need to blk it now
+30
+i found out my debit card got stolen can u blk it?
+40
+lost my bank card its been snatched by thief plz blk
+50
+card stolen lost i wanna blk it asap pls",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,4,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I recently discovered that my debit card has been misplaced and possibly stolen. Could you please help me report this as lost and potentially freeze my account to prevent unauthorized transactions?
+2
+I have recently experienced a theft where my credit card is missing. Can you assist me in blocking my card and initiating the necessary steps to secure my financial information?
+3
+My bankcard seems to be missing, and I fear it might have been stolen. I need to urgently report this and lock my account to avoid any fraudulent activities. Could you guide me through the process?
+4
+I've misplaced my ATM/debit card, and there's a chance it may have been stolen. I want to report this issue immediately and possibly block my card to ensure security.
+5
+This morning, I realized that my credit card is gone, and I suspect it was stolen. How can I proceed to report this and block my card to prevent any further misuse?",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,4,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is a retired woman.
+Writing style: casual and colloquial.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a retired woman,casual and colloquial,long (two to three sentences with context),"1
+Oh man, I think my bank card went missing. Can you please help me freeze or block my account just to be safe?
+2
+Hey there, I've misplaced my card and don't want anyone using it. Could you assist me in blocking this card before anyone can use it?
+3
+I believe I left my card at home but didn't realize until I tried using it online. Is it possible to block my card immediately to avoid any issues?
+4
+My wallet was stolen yesterday, and I'm afraid someone might have taken my card along with it. Would you mind blocking my card for added security?
+5
+I think I dropped my card last week, and now I'm worried someone could be using it. Could you block this card right away to keep my finances safe?",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,5,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Dear Bank Customer Service,
+
+I recently found out that my bank card has been lost or stolen. Could you please help me block it immediately? I want to ensure that no unauthorized transactions can be made with it while I arrange for a replacement.
+
+Thank you for your assistance.
+
+Best regards,
+[Customer Name]
+
+2
+Hello,
+
+My credit/debit card went missing last night. Can you assist me in blocking this card to prevent any misuse until a new one is issued?
+
+Thank you very much.
+
+Sincerely,
+[Your Name]
+
+3
+Hi there,
+
+I have noticed that my bank card might have been stolen. Please guide me on how to block it promptly to avoid any financial issues until I can get a replacement.
+
+Thanks for your support.
+
+Regards,
+[Full Name]
+
+4
+Customer Support,
+
+My bank card has been misplaced, and I'm concerned about unauthorized access. Could you please block the card to prevent any further damage until I receive a new one?
+
+Thank you!
+
+Warm regards,
+[Your Full Name]
+
+5
+Support Team,
+
+I recently discovered that my bank card has vanished, and I'm worried about potential misuse. Is it possible for you to block my account right away so that no transactions can be processed until I replace the card?
+
+Appreciate your help.
+
+Kind regards,
+[Customer's Name]",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,5,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is a teenager with a first bank account.
+Writing style: casual and colloquial.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a teenager with a first bank account,casual and colloquial,long (two to three sentences with context),"1
+I can't find my debit card, and I'm pretty sure someone stole it at the gym. Can you help me block it?
+2
+Just got word that my bank card went missing from my pocket when I got off the bus. How do I get it blocked ASAP?
+3
+My dad just found my card in his wallet! It must have gotten misplaced. Can you tell me how to block it so no one can use it?
+4
+Uh oh, I misplaced my card, and I think some shady guy snatched it near the coffee shop yesterday. Is there a way to block it right away?
+5
+I was going through my backpack this morning and found my card where I thought I had left it. But it's no longer in my possession. Can you guide me on how to block my account to avoid any unauthorized transactions?",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,6,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I recently misplaced my bank card or suspect it may have been stolen. Could you please assist me with blocking this card immediately?
+2
+I've misplaced my ATM/credit card, can you help me block it to prevent any unauthorized transactions?
+3
+My bank card seems to be missing or stolen. How do I go about blocking it as soon as possible?
+4
+I'm experiencing issues as I believe my card has either been lost or stolen. What steps should I take to protect my account?
+5
+My card has gone missing or could have been stolen. Is there an easy process to block it to ensure my funds are safe?",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,6,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is an elderly man who is not tech-savvy.
+Writing style: with a few typos and no punctuation.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",an elderly man who is not tech-savvy,with a few typos and no punctuation,long (two to three sentences with context),"1
+sry m cldnt fin my chrs whn it ws stlwd nd nw im n frst mssge rprtng tht plz
+2
+idk hw t d ts nd cldnt fnd tht crryed 2 my bsket nd tht ws ystdday n 2 wks latr
+3
+mrks lkn it s 4r bke tht i hvnt rcd n ny chrs bt t mntn tht chrs nd prf ct nd frnk tht cldnt bckgnd rprt brs nd blck tms 4 tchrs n stlwd chrs s rplc bly tht
+4
+mrk tht cldnt 4ttd ystddw r prfct nd tht cldnt fnd thr bchrt nd tht cldnt cbl tht nd tht cldnt dnt kow hw t d it prrctly nd tht cldnt cldnt rprt chrs stlwd 4 ystddws nd prdctivlly
+5
+cldnt fnd chrs tht cldnt srt fr t hlp nd tht cldnt cldnt cbl tht mch t lrd n tchn l nd tht cldnt nt fnd thr chrs nd tht cldnt cldnt knw t d rpt t brs l ck it bckgnd bckg nd blck tms",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,7,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I recently discovered my debit card has gone missing. Can you help me block it immediately?
+2
+I have misplaced my bank card. Could you please assist me in blocking it right away?
+3
+My credit card seems to be missing. How can I proceed to block it through your system?
+4
+I found out my bank card is missing. Can you block it for fraud protection?
+5
+The card that I use for all my transactions is nowhere to be found. Is there a way to block it from being used?",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,7,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is an elderly man who is not tech-savvy.
+Writing style: casual and colloquial.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",an elderly man who is not tech-savvy,casual and colloquial,medium (one sentence),"1. Can you help me block my card because someone took it from me?
+2. I've had a hard time finding your website. How can I block my lost card, please?
+3. My wallet got stolen, and they took my credit card out. What should I do?
+4. Is there any way you can block my card if my purse was picked up?
+5. My friend dropped my card at the park. Can you block it for me?",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,8,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi there, I recently noticed my credit card missing and suspect it might have been stolen. Can you please guide me on how to report and possibly block this card?
+2
+I need to report my debit card as lost or potentially stolen. Could you walk me through the steps to take?
+3
+My ATM/debit card is gone and I'm worried it may have been compromised. How can I report it and secure my account?
+4
+I have misplaced my card and think it might be stolen. Where do I start with reporting and blocking it?
+5
+My credit card has vanished and I'm concerned it could be in the wrong hands. Could you provide instructions on how to report and block it?",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,8,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is a self-employed craftsman.
+Writing style: casual and colloquial.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a self-employed craftsman,casual and colloquial,long (two to three sentences with context),"1
+I need to cancel my credit card as my business card has been taken by someone else. Can you help me block this one, please?
+2
+My work-related credit card got misplaced and now seems like it could have ended up with the wrong hands. Is there any chance I can stop payments on it until I get a new one issued?
+3
+Oh no, I left my credit card at a client's house and suspect it might have been found. Could you assist me in blocking this card right away?
+4
+I've misplaced my card for a few days now, thinking it was still in my wallet. It seems like some shady characters must have gotten it since my bank account is being debited. How can I freeze my old card and possibly freeze future transactions if needed?
+5
+I misplaced my card when I went on a trip, and now I’m back but worried because someone might be using it. Could you help me block my old card and maybe prevent unauthorized transactions?",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,9,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I recently lost my credit/debit card and suspect it may have been stolen. Can you assist me with reporting this and possibly blocking the card while I get a new one?
+2
+Hi there, I've misplaced my bank card and want to block it immediately to prevent any unauthorized transactions. Could you guide me through the process?
+3
+I believe my card might be missing or compromised. How do I proceed with reporting it as lost or stolen and getting it blocked?
+4
+Good day, I've lost my bank card and am worried about potential fraud. Can you help me report it and perhaps block the account while I obtain a replacement?
+5
+Hello, I misplaced my bank card and fear it has been stolen. How can I report this issue and block my card until I receive a new one?",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,9,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is a business traveler.
+Writing style: as a direct question.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a business traveler,as a direct question,long (two to three sentences with context),"1
+I’m trying to secure my travel business right now. I accidentally left my debit card at home and found out it was stolen upon arrival at my hotel. Could you please help me block this card and possibly issue a new one as soon as possible?
+2
+Hello, I just returned from a business trip but discovered my credit card was taken while I was away. Can you guide me through the process of blocking my card and arranging for a replacement?
+3
+I had intended to use my Visa business card to pay for some travel expenses but realized it was stolen upon landing. How can I go about blocking this card and getting a new one promptly?
+4
+Can you assist me with blocking my missing credit card since I’m currently on a business trip? It seems to have been stolen recently. If possible, could you also expedite the process of receiving a new card?
+5
+I recently returned from a business trip and noticed my debit card was stolen during my stay in Europe. Would it be possible to immediately block this card and arrange for a replacement card for urgent payments I need to make?",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,10,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I recently lost my bank card. Could you please guide me on how to block it immediately?
+2
+I've just discovered that my bank card has been stolen. What are my next steps to secure my account?
+3
+My card has gone missing and now it might be used by someone else. How do I proceed to block it and prevent any fraudulent activities?
+4
+I accidentally left my bank card at home but now I realize it may have been taken. Can you help me block it to protect my account?
+5
+I found out my bank card was stolen. Do you have any advice on how to block it and secure my financial information?",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,10,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is a non-native English speaker.
+Writing style: frustrated and impatient.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a non-native English speaker,frustrated and impatient,medium (one sentence),"1. Please, can you help me block my card, it's been stolen.
+2. I need to report my card as stolen, what should I do?
+3. My credit card has gone missing, how can I block it?
+4. Can you please block my card because it's been lost?
+5. I lost my bank card, could someone help me block it?",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,11,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I have recently lost my bank card or had it stolen. Could you please help me report this so I can secure my account? I'd like to block the card as well.
+2
+I'm writing to inform you that my ATM/debit card has been reported lost or stolen. Please assist me in blocking this card and securing my account details.
+3
+Dear Bank Support, my bank card is missing or stolen. I need to urgently report this to prevent any unauthorized transactions. Can you guide me on how to proceed?
+4
+My recent ATM card has gone missing or been taken. Can you guide me through reporting this and blocking my card to protect my finances?
+5
+Hi there, I've just discovered that my bank card has been lost or stolen. I want to report this immediately and block it to avoid further issues. Could you assist me with these steps?",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,11,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is a teenager with a first bank account.
+Writing style: casual and colloquial.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a teenager with a first bank account,casual and colloquial,very short (3-6 words),"1. Hey, can you help me block my card please?
+2. Gotta block this lost credit card, need fast action.
+3. My ATM card’s gone, can you block it now?
+4. Help! My debit card missing, need it blocked!
+5. Lost my card, got to block it right away.",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,12,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I recently misplaced my bank card and suspect it may have been stolen. Can you please assist me in blocking my account immediately?
+2
+My bank card has gone missing and I fear it might be used fraudulently. How can I proceed with reporting this issue?
+3
+I've lost my bank card and am concerned about potential misuse. Could you guide me on how to block my account effectively?
+4
+My bank card was reported lost and is now presumed stolen. Is there a way to block my card's use right away?
+5
+Unfortunately, my bank card has disappeared and I'm worried it could be compromised. How can I quickly block my account to prevent any further issues?",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,12,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is an elderly man who is not tech-savvy.
+Writing style: neutral and matter-of-fact.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",an elderly man who is not tech-savvy,neutral and matter-of-fact,very short (3-6 words),"1. Can you help me block my card, please?
+2. How can I report my lost card?
+3. I need to block this stolen credit card.
+4. Please assist me with blocking my stolen card.
+5. How do I block my card due to theft?",Qwen/Qwen2.5-3B-Instruct
+naive,lost_or_stolen_card,13,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I recently found out that my debit card was either lost or stolen. Can you please assist me in blocking my card immediately? I am concerned about potential fraudulent transactions.
+2
+I believe my debit card might have been misplaced or stolen. Could you guide me on how to proceed with blocking the card and securing my account?
+3
+My debit card has apparently gone missing. How do I go about reporting this and possibly blocking it to prevent any unauthorized access?
+4
+I discovered that my debit card has either been misplaced or stolen. What are the steps I need to take to block it and secure my account from further misuse?
+5
+I am aware that my debit card may have been lost or stolen. Could you provide instructions on how to block my card and ensure my funds are safe?",Qwen/Qwen2.5-3B-Instruct
+diverse,lost_or_stolen_card,13,"Write 5 customer requests to a bank about the following topic: The customer lost their card or it was stolen and wants to report or block it.
+
+The customer is a retired woman.
+Writing style: casual and colloquial.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a retired woman,casual and colloquial,long (two to three sentences with context),"1
+Hi there! My name's Alice, I'm a retiree like you. My credit card went missing today, I've tried contacting the bank but haven't heard back yet. Do you offer urgent services for this?
+
+2
+Hello again! Mrs. Smith here, I’m 82 years old and recently misplaced my card. Could we get a quick response for blocking it and perhaps some advice on staying safe moving forward?
+
+3
+Good morning! I'm Jean, a lady who loves banking from her comfy chair at home. My ATM card just vanished yesterday, and I’m really concerned. Would you be able to help block it right away?
+
+4
+Hey, my name’s Mary. I just lost my card while visiting family and I need to get it blocked ASAP. It’s important for me to secure my finances as soon as possible.
+
+5
+Good day! My name is Betty and I’m having issues with my recent loss of a card due to theft. Can you please guide me through the steps of blocking my account and keeping me informed throughout the process?",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,0,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, could you please clarify which exchange rate your bank uses for currency conversions? I'm looking to understand if there's a standard or a specific rate applied.
+2
+Hello, I was wondering if you could provide information on the exchange rates your bank applies when customers need to convert one currency into another?
+3
+Dear support, I am curious about the exchange rates that my bank utilizes for converting different currencies. Could you provide more details?
+4
+Good day, I would appreciate it if you could explain the exchange rates that are used by your bank during currency conversions. Thanks in advance for your help!
+5
+Hi, could you tell me which exchange rate formula your bank employs for currency conversion purposes? It would be helpful to know how you calculate these rates.",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,0,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is a self-employed craftsman.
+Writing style: as a direct question.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a self-employed craftsman,as a direct question,medium (one sentence),"1. Could you please explain to me what specific exchange rate your bank uses for conversions between currencies?
+2. I would greatly appreciate if you could clarify the exact conversion rate you apply when converting one currency into another for my business transactions.
+3. What formula or rate does your bank employ for currency conversions, especially for foreign orders I receive?
+4. Could you inform me of the exchange rate methodology you use when I make international payments for materials and services?
+5. If you don't mind me asking, what exchange rate does your bank use when converting between different currencies for business purposes?",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,1,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Could you please provide more information on the exchange rates used by your bank for currency conversions?
+2
+I noticed different rates being applied during transactions. Could you clarify which exchange rate formula or provider your bank uses for foreign currency exchanges?
+3
+I'm trying to understand the process behind the currency conversion rates. Do you have any specific information on this matter that you could share?
+4
+When I perform a currency conversion at your bank, can you specify which exchange rate method or service is being utilized for these transactions?
+5
+I've seen variations in my currency conversion rates. Could you inform me of the exchange rate methodology your bank employs for these conversions?",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,1,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is a retired woman.
+Writing style: with a few typos and no punctuation.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a retired woman,with a few typos and no punctuation,medium (one sentence),"1. how bout thos gud gud exchnge rtes you use?
+2. wats th echnge rate yu use fom my acc?
+3. dis is bout the curncy chnns i neew to knw the gr8t est rtes u use?
+4. wat r the rts u use when chanchng curncies?
+5. cud u tell me whch chnnge rte u us fom my sddbll?",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,2,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1. Can you please clarify which currency conversion rate your bank uses for inter-conversion between different currencies?
+2. I noticed that the rates I'm seeing on my account are slightly different from those I've been using in my online transactions. Could you provide more details on which exchange rate method your bank employs?
+3. When converting currencies within my account, is it the standard market exchange rate or does your bank use a different set of exchange rates?
+4. For my recent international transfers, the exchange rates I received were not the same as the ones shown on other banking platforms. Could you specify which currency conversion system your bank follows?
+5. I have received multiple notifications about exchange rates changing unexpectedly. Could you please inform me which currency conversion algorithm your bank utilizes?",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,2,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is an elderly man who is not tech-savvy.
+Writing style: frustrated and impatient.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",an elderly man who is not tech-savvy,frustrated and impatient,medium (one sentence),"1. Can I please have that exchange rate number now, I need it for my shopping today!
+2. This money of mine must be converted soon, what rate are they using?
+3. Please tell me what rate I'll get when I try to change my euro into dollars.
+4. Don't waste my time, can you just give me the exchange rate for converting my money right now?
+5. Why am I being made to wait when I want to know the exact rate for my conversion?",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,3,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I would like to know which exchange rate is being applied for currency conversions in my account.
+2
+Could you please confirm what the current exchange rate is used for international transfers?
+3
+Can you tell me which exchange rate is used when I convert money from USD to EUR in my online banking platform?
+4
+I need clarification on whether the fixed or dynamic exchange rate is used for my currency conversion transactions.
+5
+It would be helpful if you could inform me about the specific exchange rate used in the recent currency conversion I made.",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,3,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is a university student.
+Writing style: as a direct question.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a university student,as a direct question,long (two to three sentences with context),"1
+Could you please clarify what exchange rate your bank uses for currency conversions? I'm trying to budget properly for my upcoming trip home for the holidays.
+2
+I've noticed some inconsistencies in currency conversions lately, could you explain which rate system your bank follows for these transactions?
+3
+For planning purposes, could you specify if the exchange rates are based on the mid-market rate or something else? It would help me estimate my expenses more accurately.
+4
+To better manage my finances, could you provide details on the specific formula or source for the exchange rates your bank utilizes for conversions?
+5
+When I look at recent transactions, the exchange rates seem quite different from what I expected. Could you confirm which rate standard your bank applies for currency exchanges?",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,4,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I was wondering what exchange rate your bank uses for converting between different currencies. Could you please clarify?
+2
+Could you tell me which exchange rate method your bank applies when converting currencies? It would help me understand better.
+3
+I need more information on how your bank calculates currency exchange rates. Could you provide me with this detail?
+4
+I'm looking into currency conversion with your bank and want to know if there's a specific exchange rate formula or provider you use.
+5
+For a more transparent approach to currency conversions, I'd like to understand which exchange rate your bank employs in transactions between various currencies.",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,4,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is a retired woman.
+Writing style: as a direct question.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a retired woman,as a direct question,long (two to three sentences with context),"1
+Could I please get some information about the currency conversion rates your bank uses? I'm retired and sometimes find it helpful to know these details.
+
+2
+I've been planning an international trip recently and would appreciate knowing how your bank calculates currency conversions. Could you explain that to me?
+
+3
+I've noticed different exchange rates being offered by various financial institutions lately, and I was wondering which specific rate you use for converting between currencies. It's important for me to understand that.
+
+4
+I have a small sum of money in another currency that I need to convert back into my local currency. I'd like to know what exact rate your bank applies during such transactions.
+
+5
+For a small amount of money I'm planning to exchange between different currencies, could you please provide me with a clear breakdown of the conversion rate you use at your institution? It helps when making such financial decisions.",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,5,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Could you please provide more information on the exchange rates your bank uses for currency conversions?
+2
+I would appreciate it if you could clarify which specific exchange rate formula or service your bank utilizes for foreign currency exchanges.
+3
+Is there a particular exchange rate method your bank follows for the currency conversion process?
+4
+Can you inform me of the source or formula behind the exchange rates used by your banking service when converting currencies?
+5
+Could you explain which exchange rate standard or formula your bank applies during currency conversion transactions?",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,5,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is a business traveler.
+Writing style: as a direct question.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a business traveler,as a direct question,medium (one sentence),"1. Could you please clarify which currency conversion rates your bank uses for transactions involving multiple currencies?
+2. I need to understand the exchange rate methodology applied specifically for my frequent international travel needs.
+3. Can you tell me what the current exchange rate formula is that your bank employs during currency conversions?
+4. Which algorithm do you use for calculating currency conversion rates when transferring funds internationally?
+5. In cases where I conduct transactions using currencies outside of the standard ones, could you specify the rate methodology applied by your bank?",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,6,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I'd like to know the specific exchange rate formula or provider that my bank uses for currency conversions.
+2
+Could you provide more information on the exchange rates your bank applies when converting between different currencies?
+3
+I'm looking for details on how the exchange rates are determined and who sets them for transactions involving multiple currencies.
+4
+Can you please tell me what method your bank uses to calculate currency conversion rates?
+5
+It would be helpful to understand the factors considered and the source of the exchange rates used by your bank for currency conversions.",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,6,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is a retired woman.
+Writing style: extremely polite and formal.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a retired woman,extremely polite and formal,medium (one sentence),"1. I would be grateful if you could inform me which specific exchange rate your bank applies when converting between different currencies.
+2. Could you kindly provide details on the formula or methodology your bank employs for currency conversions?
+3. I would appreciate an explanation regarding the source of the exchange rates used for transactions involving multiple currencies.
+4. Can you clarify whether your bank uses any particular rate or average rate for international currency exchanges?
+5. Is there a particular exchange rate set by your institution that is commonly applied when customers need to convert currencies?",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,7,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1. Hi, I noticed there are different rates for currency conversion on your website compared to what my local ATM uses. Could you please clarify which exchange rate is standard across all platforms and services?
+2. I'm trying to understand the process better - when I convert money from USD to EUR at the ATM and then try to do the same transfer online through your app, they seem to use different rates. Which one should I be using?
+3. I've been comparing my recent transactions and noticed discrepancies in the amounts I received. Is there a standardized rate used for all currency conversions, or does it vary based on where and how the transaction is processed?
+4. Can you provide more details on the exchange rate policies? Specifically, I'm interested in knowing if the rates you advertise on your website are the same as those applied during actual transactions.
+5. I've had some confusion regarding foreign transfers. When I visit your website to check my balance and view exchange rates, it doesn't match what my international friends have been seeing from your app. Could you guide me on which exchange rate I can rely on for accuracy?",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,7,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is a self-employed craftsman.
+Writing style: with a few typos and no punctuation.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a self-employed craftsman,with a few typos and no punctuation,very short (3-6 words),"10
+82
+3
+45
+7",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,8,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1. Could you please provide more information on the currency conversion rates used by your bank?
+2. I need clarification on the specific exchange rate formula or method your bank applies for currency conversions.
+3. Could you explain the basis and methodology behind the exchange rates used when converting currencies through your bank services?
+4. I'm interested in knowing the exact formula or set of factors that determine the exchange rates applied during currency conversions.
+5. Can you share details on how the exchange rates for different currencies are calculated and updated by your bank?",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,8,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is a business traveler.
+Writing style: frustrated and impatient.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a business traveler,frustrated and impatient,very short (3-6 words),"1. Please hurry up with your currency conversion rates info!
+2. When's this exchange rate information coming?
+3. Why aren't you answering about currency conversions yet?
+4. What currency conversion rate are you using now?
+5. How about that currency conversion rate, please?",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,9,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I would like to inquire about the currency conversion rates used by your bank. Could you please provide details on which exchange rates are applied during currency conversions?
+2
+Hi, I have a query regarding the exchange rates applied for currency conversions. Could you clarify what rates are being used and possibly share a recent example?
+3
+Good day, I'm looking into currency conversion options and wanted to ask about the specific exchange rates your bank uses. It would be great if you could also share how these rates are calculated.
+4
+Hello there, I was wondering if you could explain the exchange rates that your bank applies for currency conversions. Additionally, if possible, could you provide an example or formula for understanding them better?
+5
+Hi, I'm interested in knowing the exact exchange rates that your bank utilizes for currency conversions. Any information on this matter would be greatly appreciated.",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,9,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is a retired woman.
+Writing style: as a direct question.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a retired woman,as a direct question,medium (one sentence),"1. Could you please inform me what specific exchange rate formula your bank uses for currency conversions?
+2. Is there a particular formula or method that your bank utilizes for converting between different currencies?
+3. How is the exchange rate determined for transactions involving foreign currencies, Bank XYZ?
+4. I noticed the rates vary across different banks. Could you explain the methodology your bank employs for currency conversion?
+5. Can you clarify whether your bank uses a fixed or dynamic exchange rate system for international transactions?",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,10,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I'm looking for information on the exchange rates your bank uses for currency conversions. Could you please provide me with this information?
+2
+Could you clarify which currency conversion rates are applied by your institution? It would be helpful to know which rates I am using for my transactions.
+3
+I need to understand the specific exchange rates used by your bank for currency conversions. If you could provide details on these rates, it would greatly assist me in managing my finances.
+4
+Could you let me know the rates your bank employs for currency exchange? Understanding these rates will help me to make more informed decisions regarding my transactions.
+5
+I'm seeking clarification on the exchange rates utilized by your bank for converting between different currencies. Your assistance in providing this information would be very much appreciated.",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,10,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is a busy parent.
+Writing style: casual and colloquial.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a busy parent,casual and colloquial,medium (one sentence),"1. Hey there, just wondering what currency exchange rate your app uses for all those international transfers?
+2. I’ve got some business in Europe this week, could you remind me how you calculate the exchange rate?
+3. Remembering I’m juggling kids’ activities, I’m trying to keep track of these transfers. Any chance you could clear up how the rates work?
+4. Just checking; how’s your system set to convert rates for all transactions now?
+5. Quick question on my last few transfers; what exchange rate are you using specifically for international payments?",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,11,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Could you please provide information on the exchange rates your bank uses for currency conversions?
+2
+I would appreciate it if you could share the specific exchange rate formula or methodology used for currency conversions.
+3
+Is there a standard exchange rate that your bank applies for currency exchanges, or does it vary based on other factors?
+4
+Could you confirm the current official exchange rate used by your bank when converting currencies?
+5
+What is the basis for the exchange rates used in your bank's currency conversion services?",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,11,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is a self-employed craftsman.
+Writing style: frustrated and impatient.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a self-employed craftsman,frustrated and impatient,long (two to three sentences with context),"1
+I can't find any information on the currency conversion rates. Could you at least tell me if I should be using the interbank rate or the retail rate when selling my crafts online?
+2
+My accountant keeps sending me emails asking for the conversion details. I just need to know what rate I'm supposed to use! Can you clarify this for me already, please?
+3
+I've been trying to track down the correct exchange rate for months now. I don't have time for this anymore. Please help me by providing the accurate rate used for foreign currency transactions.
+4
+Every time I try to sell something in a different currency, I seem to get conflicting information. It's driving me crazy. What do you use for conversions? Either a fixed or fluctuating rate?
+5
+This has been such a hassle trying to stay up-to-date with these changes. If you could point me in the right direction for the conversion rate used, it would save me a lot of frustration. I'm running out of patience here.",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,12,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Could you please provide information on the exchange rates used for currency conversions?
+2
+I would appreciate it if you could tell me what specific rates your bank uses for foreign currency exchanges.
+3
+Is there a particular exchange rate formula or source that your bank utilizes for currency conversions?
+4
+I'm looking to understand the method by which your bank calculates and applies exchange rates during transactions.
+5
+Could you clarify which exchange rates your bank applies when converting from one currency to another?",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,12,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is a university student.
+Writing style: frustrated and impatient.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a university student,frustrated and impatient,medium (one sentence),"1. Hey, I've been trying to figure out the rates you use for currency conversion. Can you just tell me already?
+2. URGENT! What's the deal with these exchange rates? I'm so tired of waiting!
+3. Why do I always have to ask what rates are used? Can you please clarify this ASAP?
+4. Frustrated here - can someone finally explain the exact currency conversion rates you use?
+5. I'm really sick of not knowing these details. Just give me the simple answer on the exchange rates, please.",Qwen/Qwen2.5-3B-Instruct
+naive,exchange_rate,13,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I am looking for information on the specific currency conversion rates your bank uses for international transactions. Could you please provide me with details on the exchange rates?
+2
+I noticed that my recent international transactions use a different exchange rate than expected. Could you clarify which conversion rate is currently being applied by your bank?
+3
+Could you please tell me the exact formula or source of the foreign exchange rates that are used by your bank for conversions?
+4
+It seems there might be a discrepancy in the foreign currency exchange rates used by your bank. Can you confirm which rate your bank is using and how it is determined?
+5
+I have been trying to understand the process behind the exchange rates used for international currency transactions. Could you provide more information on this, including any rates or formulas you use?",Qwen/Qwen2.5-3B-Instruct
+diverse,exchange_rate,13,"Write 5 customer requests to a bank about the following topic: The customer asks which exchange rate is used when converting between currencies.
+
+The customer is an elderly man who is not tech-savvy.
+Writing style: neutral and matter-of-fact.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",an elderly man who is not tech-savvy,neutral and matter-of-fact,very short (3-6 words),"1. What is the exchange rate for converting from USD to EUR?
+2. Can you tell me how they calculate the exchange rate for my deposit?
+3. Is there a fixed exchange rate for currency conversion transactions?
+4. How does the bank determine the exchange rate for international money transfers?
+5. Could you explain the method used for calculating exchange rates for savings accounts?",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,0,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I'm having trouble adding money to my account today. I tried using my usual method and it didn't work. Could you please help diagnose this issue?
+2
+Good day, I attempted to add funds to my account but the transaction failed. Is there anything specific I need to check before trying again?
+3
+I’m encountering an issue where adding funds to my account is not succeeding. Could you assist me in resolving this problem, please?
+4
+Hello, I recently tried adding funds to my account but the process failed. Can you guide me on what might be wrong or what steps I should take to fix this?
+5
+Hi there, I just tried to add money to my account but encountered an error. Would it be possible for you to provide some troubleshooting tips or help me resolve this?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,0,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is a teenager with a first bank account.
+Writing style: extremely polite and formal.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a teenager with a first bank account,extremely polite and formal,very short (3-6 words),"1. Can you assist with my failed top-up attempt?
+2. Please check my recent top-up transaction issue.
+3. Is there anything wrong with my latest top-up request?
+4. My top-up didn't go through, could you help?
+5. I've had trouble with my top-up; can we resolve this?",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,1,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I attempted to top up my account today, but it didn't work. Could you help me resolve this issue?
+2
+Hello, I just tried to add some funds to my account, but the transaction failed. Is there anything specific I need to do or check?
+3
+I recently tried to top up my account, but the process didn't go through. Can you assist me in resolving this?
+4
+Good day, I tried to add money to my account, but the operation failed. Do you have any idea why this might be happening?
+5
+Hi, I just tried to top up my account, but the transaction was declined. Could you guide me on how to proceed?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,1,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is a university student.
+Writing style: casual and colloquial.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a university student,casual and colloquial,long (two to three sentences with context),"1
+Hey, I just tried adding some cash to my account but it didn't work out. My mom's been helping me manage the budget this semester and she's on cloud nine!
+2
+Yo, I just gave my bank an extra jolt to my account but it seems like it's stuck. My mom said we're tight on cash right now, so help would be super appreciated!
+3
+Hi there, I was trying to boost my account balance, but it’s like my bank put on the brakes! Our tuition fee deadline is approaching, could you please check what went wrong?
+4
+Hey there, I'm a bit lost here. I put some more money into my account, but the transaction kept bouncing. My mom and I are really stressed about paying for our course materials by next week!
+5
+Hey, I’m trying to get a bit of extra juice into my account but it’s not working. My mom’s been trying to keep us from overspending, so any help would be huge, especially with all the upcoming bills looming.",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,2,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1. Hello, I've been trying to add some funds to my account but keep getting an error message. Could you please look into why my top-up failed?
+2. Hi there, I attempted to deposit money into my account this morning, but it didn’t go through. Can you help diagnose what went wrong?
+3. Dear Support Team, I recently tried to add funds to my account, but the transaction was unsuccessful. Is there any chance you could assist me with resolving this issue?
+4. Good day, I just tried to do a top-up in my account, and it seems to be stuck. Would it be possible for you to check why my operation has not proceeded?
+5. Hi, I’ve been having trouble adding money to my account. My attempt to top-up failed. Could you please provide some guidance on how to resolve this problem?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,2,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is a retired woman.
+Writing style: neutral and matter-of-fact.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a retired woman,neutral and matter-of-fact,long (two to three sentences with context),"1
+Could you please help me understand why my recent attempt to add funds to my bank account didn’t go through? I’m quite concerned about this issue as it’s affecting my finances.
+2
+I recently attempted to fund my account with some additional funds, but it seems like the transaction didn’t complete successfully. Could you assist me in resolving this problem?
+3
+I’ve been trying to transfer more money into my account for several days now, but the transaction keeps failing. Is there any chance you could help diagnose what might be going wrong?
+4
+Last time, when I tried to add a certain amount to my account, the system seemed to reject it. Can you provide some guidance on how we can make this work or identify what may be preventing the transaction?
+5
+My last attempt to add more cash to my savings account was unsuccessful, and I’m struggling to see how to proceed. If you could guide me on next steps or potential issues, it would really help me move forward.",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,3,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I recently attempted to top up my account, but it didn't work. Can you please assist me with this issue?
+2
+Hi there, I've been trying to add funds to my account, but the transaction keeps failing. Could someone help resolve this problem?
+3
+Good day, I recently tried to add money to my account through your system, but the transaction was unsuccessful. Is there something specific I need to do or is there an issue on your end?
+4
+I'm having trouble adding money to my account. It seems like the top-up isn't going through. Is there anything unusual in the way I'm trying to add funds?
+5
+Hello, I just attempted to add money to my account, and the transaction was rejected. Would it be possible for you to check why this happened?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,3,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is an elderly man who is not tech-savvy.
+Writing style: neutral and matter-of-fact.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",an elderly man who is not tech-savvy,neutral and matter-of-fact,long (two to three sentences with context),"1
+I recently attempted to add some funds to my account, but it didn't work out. Could someone help me troubleshoot why it didn't go through?
+2
+I've been trying to top up my account several times now, but I keep getting an error message. Can you assist me with this issue, please?
+3
+Hello, I tried adding money to my account today, but it seems something went wrong. Would you be able to check on this for me, as I find technology quite challenging?
+4
+Earlier today, when I wanted to deposit money into my account, the transaction didn’t succeed. I’m having trouble understanding what went wrong; could you explain or help resolve this?
+5
+I recently made an attempt to load money onto my account, but unfortunately, the transaction was unsuccessful. Could someone guide me on how to fix this issue or understand its cause?",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,4,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi, I recently tried to add some funds to my account, but the transaction failed. Could you please look into this for me?
+2
+I attempted to deposit money into my account, but the process failed. Is there something specific I need to do or is there an issue on your end that needs to be addressed?
+3
+My attempt to top up my account did not go through. Could you assist me with resolving this?
+4
+Earlier today, I tried to add money to my account, and the transaction didn't work out. Can you help me understand what went wrong and how to fix it?
+5
+I tried adding funds to my account but the transaction failed. Is there anything specific I need to do, or should I wait for further instructions from your end?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,4,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is a self-employed craftsman.
+Writing style: casual and colloquial.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a self-employed craftsman,casual and colloquial,long (two to three sentences with context),"1
+Hey there, I just tried to add some cash to my account, but it didn’t work out. You know how much I rely on this for my Etsy sales!
+2
+Yo, I’m having a bit of trouble here. Added some funds to my account, but the process got stuck. Hoping it’s something simple you can sort out.
+3
+Hey, I’ve been trying to add a deposit to my account for weeks now, and no dice. It was supposed to be an easy transaction for my recent project.
+4
+Just had another go at adding some money into my account, and it still won’t let me through. My Etsy shop’s cash flow is getting pretty tight, man!
+5
+Hey, just gave it a shot to put some extra dough into my account, but the system won’t budge. Hope you can find a fix for this quick since I really need it!",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,5,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1. Hi, I'm having trouble adding money to my account today. My top-up transaction failed. Could you please help me resolve this issue?
+2. Dear support team, I recently tried to top up my account but the transaction didn't go through. Is there something specific I need to do or any errors I should check for?
+3. Hello, I just attempted to add funds to my account, and it seems that the operation was unsuccessful. Can you assist me in resolving this problem?
+4. Hi, I have been trying to top up my account several times, but each attempt has failed. Could you please investigate why this is happening?
+5. Hi, I've been trying to add some money to my account, but every time the process fails. Is there a specific reason for these failures, and can you help me understand what's going on?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,5,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is an elderly man who is not tech-savvy.
+Writing style: frustrated and impatient.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",an elderly man who is not tech-savvy,frustrated and impatient,very short (3-6 words),"1. Can't get money in; help!
+2. Account won't accept deposits; why?
+3. Why can't I add cash?
+4. Money top-up refused, fix please.
+5. Deposit failure; account blocked?",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,6,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I have been trying to add some funds to my account for the past few hours but it keeps failing. Is there something specific I need to do or can you help me resolve this issue?
+2
+Hi, I added money to my account earlier, but it didn't go through. Could you please assist me with this problem?
+3
+Good day, I attempted to top up my account just now and it was declined. Can you provide guidance on how to proceed or fix this issue?
+4
+I've been attempting to deposit money into my account, but the transaction is not going through. Would you be able to look into this for me?
+5
+Hello, I recently tried to add funds to my account, but the process seems stuck. Can you assist me with resolving this top-up failure?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,6,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is a business traveler.
+Writing style: frustrated and impatient.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a business traveler,frustrated and impatient,long (two to three sentences with context),"1
+Please, can you look into this issue right away? I was adding money to my account as usual, but it just won't go through. I've been traveling for days and my next trip depends on this!
+2
+Oh no, not again! I just tried topping up my account for the last time before my flight tomorrow. It's driving me crazy; please fix this ASAP.
+3
+I'm so frustrated! I added money to my account today, hoping to cover expenses at our next business meeting. It hasn't gone through yet. Can you help me?
+4
+I've been trying for over an hour now to add money to my account, but the transaction is stuck. This is really important – I have a deadline and no cash reserves.
+5
+Can you believe this? I need to top up my account right now to pay for the trip to the client's office this week. It keeps failing; please help me resolve this!",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,7,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Dear Bank Team, I recently attempted to top up my account but the transaction failed. Could you please help resolve this issue? I was expecting the funds to be immediately credited. Thanks.
+2
+Hi, I've been trying to top up my account for the past few days but every time it fails. Can you assist me with this problem? Your help is greatly appreciated.
+3
+I just tried to add some funds to my account but the transaction didn't go through. Is there something I need to do differently or can you guide me on how to resolve this?
+4
+Hello, I'm having trouble adding money to my account. The top-up has failed multiple times now. Could you look into this and let me know what I need to do?
+5
+Hi there, I've been trying to top up my account with new funds, but each attempt results in a failed transaction. Would you mind checking this out and letting me know what went wrong?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,7,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is a non-native English speaker.
+Writing style: casual and colloquial.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a non-native English speaker,casual and colloquial,long (two to three sentences with context),"1
+I'm trying to add some cash to my account but the system won't let me. I keep getting an error message. Is there anything specific I need to know?
+2
+When I was adding funds to my account today, it just wouldn't go through. There was a pop-up saying something was wrong, like a red X symbol. Could you help me out?
+3
+I've been trying to deposit money into my checking account, but every time I try, I get an error. Can you tell me what went wrong with my transaction?
+4
+Hey there, I can’t seem to finish uploading my deposit to my account. There’s a big red notice on the screen, like “Transaction Failed”. Do you think you could point me toward a fix for this?
+5
+It's been a real bummer trying to put more cash into my account today. Got an alert saying something went wrong? Any chance you might be able to help figure out what happened?",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,8,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hello, I'm trying to add some money to my account, but it's not going through. Could you please help me with this?
+2
+I've been trying to deposit funds into my account, but the transaction keeps failing. Do you have any idea what might be causing this issue?
+3
+I attempted to add money to my account, but the payment wasn't successful. Can you assist me in resolving this?
+4
+My attempt to top up my account failed. Is there something specific I need to do or check before trying again?
+5
+I'm having trouble adding funds to my account. It keeps failing. Is there a problem on your end that needs to be resolved?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,8,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is a busy parent.
+Writing style: as a direct question.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a busy parent,as a direct question,medium (one sentence),"1. Could you please assist me? I recently attempted to add funds to my account but it didn't go through. Can you help resolve this issue?
+2. Is there any way you can look into why my recent top-up attempt to my bank account failed? It's really important for me to get this sorted quickly.
+3. I'm facing an issue where my most recent top-up to my account didn't succeed. Could someone check what went wrong and fix it?
+4. My latest top-up to my account didn't work out; could you look into why and fix the problem so I can proceed with more transactions?
+5. I've had trouble topping up my account today – it seems like something isn't being processed correctly. Would you mind helping me understand and solve this?",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,9,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I'm having trouble adding money to my account today. My last attempt to top-up failed. Could you please assist me with this issue?
+2
+When I tried to add funds to my account earlier, the transaction failed. Can you look into why this happened and guide me through the process to resolve it?
+3
+I recently attempted to top up my account balance but the operation didn't complete successfully. Could you help me understand what went wrong and provide a solution?
+4
+My latest attempt to add money to my account failed. Is there something specific I need to do or a problem I need to address before I can proceed with another try?
+5
+This morning, I tried to make a top-up to my account, but the transaction failed. Could you please investigate this issue and inform me on how to proceed?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,9,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is a non-native English speaker.
+Writing style: as a direct question.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a non-native English speaker,as a direct question,long (two to three sentences with context),"1
+Could you please help me understand why my recent attempt to add funds to my account did not succeed?
+2
+I have been unable to deposit more money into my account. Could you assist me with this issue?
+3
+I've tried to put money into my bank account, but it didn't go through. Can you tell me what went wrong?
+4
+It seems I'm having trouble adding funds to my account. Is there any way you can explain why this happened?
+5
+When I tried to deposit money into my account, it didn't work out. How can I get assistance with this problem?",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,10,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I'm having trouble adding funds to my account. I tried to top it up today, but it didn't work. Could you please help me resolve this?
+2
+Hi there, I recently attempted to add some money to my account, but the transaction failed. Is there something specific I need to do differently or any issues you can identify?
+3
+The last time I tried to top up my account, the transaction failed. Can you assist me in resolving this issue? It's quite frustrating.
+4
+I just received an error message when trying to add money to my account. Could you help me understand why the transaction is failing and how to fix it?
+5
+I'm experiencing difficulties adding funds to my account. The transaction failed, but I'm not sure what went wrong. Can you provide guidance on how to proceed?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,10,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is a teenager with a first bank account.
+Writing style: with a few typos and no punctuation.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a teenager with a first bank account,with a few typos and no punctuation,long (two to three sentences with context),"1
+ya i try top it but it faile da deta is i add like $50 but its say wrong da dat is my card number its rite i dont know wht wrong
+2
+tryed top it witout enuff money it disply say insuf finanial balnce and i have a little bit so i think it was my fault
+3
+just now i try top it bu didnt work i try again and work fine now idk what happen last time
+4
+yesterday i try top it but show me error i donno wat its mean i got an eror code 101 or smthin like dat
+5
+when i try top it i get a popup say to try agen i didnt know wat it was saying i done try agin but still show me the poppup",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,11,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1. Hello, I recently attempted to add some funds to my account, but the transaction failed. Could you please assist me with this issue?
+2. Dear support, I tried topping up my account today but it didn't work. Is there a way to resolve this problem?
+3. Hi, I've been trying to add money to my account for a while now, but every attempt fails. Can you help me fix this?
+4. I just tried to top up my account, but the operation was unsuccessful. How can we proceed to make it work?
+5. Hi, I was trying to deposit funds into my account, but it keeps failing. Could you tell me what went wrong and how to correct it?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,11,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is an elderly man who is not tech-savvy.
+Writing style: neutral and matter-of-fact.
+Length of each request: very short (3-6 words).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",an elderly man who is not tech-savvy,neutral and matter-of-fact,very short (3-6 words),"1. I tried topping up my account today but it failed. Could you help?
+2. My recent top-up to the account didn't go through. Please assist.
+3. Account top-up has been unsuccessful; any solutions available?
+4. Payment to my account failed; need assistance now.
+5. Failed to top up my account balance; can you please look into it?",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,12,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+I'm experiencing some issues trying to add funds to my account. I've tried multiple times today and the transaction keeps failing. Is there a specific reason for this, and can you assist me?
+2
+I attempted to deposit money into my account, but it didn't go through. Could you please help resolve this issue and tell me what might have caused the failure?
+3
+When I tried to add funds to my account, the process was supposed to be quick and easy, but it has been stuck for over an hour. Can you provide some guidance on why this is happening and how we can fix it?
+4
+I recently tried to top up my account, but the transaction was unsuccessful. Is there any way you can guide me through troubleshooting or offer a solution to proceed with adding funds to my account?
+5
+The most recent attempt to add funds to my account did not succeed. I am unable to proceed further until this issue is resolved. Could you please assist me in troubleshooting the problem and helping me complete this transaction?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,12,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is a busy parent.
+Writing style: neutral and matter-of-fact.
+Length of each request: medium (one sentence).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a busy parent,neutral and matter-of-fact,medium (one sentence),"1. I encountered an issue while trying to add funds to my account today. Is there something specific I need to check?
+2. Can you help me understand why my recent attempt to add money to my account did not succeed?
+3. There was a problem when I tried to deposit money into my account earlier. Could you assist in resolving this?
+4. I recently attempted to add funds to my account, but it seems there was a failure. Any advice on what went wrong?
+5. My most recent try to add money to my account resulted in a failure. Would you please guide me on how to proceed?",Qwen/Qwen2.5-3B-Instruct
+naive,top_up_failed,13,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",,,,"1
+Hi there, I recently attempted to add some funds to my account but the transaction didn't go through. Could you please assist me with this issue?
+2
+Hello, I just tried to top up my account and it didn't work. Is there something specific I need to do differently or can you help resolve this?
+3
+Good day, I've been trying to add funds to my account but the process keeps failing. Can you guide me on what might be wrong or offer some solutions?
+4
+I'm having trouble topping up my account. It seems like the transaction is always denied. Do you have any idea why this might be happening?
+5
+Thank you for your assistance in advance. My attempt to add funds to my account failed. Could you please investigate this issue and provide an explanation or solution?",Qwen/Qwen2.5-3B-Instruct
+diverse,top_up_failed,13,"Write 5 customer requests to a bank about the following topic: The customer tried to top up (add money to) their account, but the top-up failed.
+
+The customer is a university student.
+Writing style: frustrated and impatient.
+Length of each request: long (two to three sentences with context).
+Make the 5 requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+Write in English. Return only a numbered list with one request per line, nothing else.",a university student,frustrated and impatient,long (two to three sentences with context),"1
+Hello, can I just get this over with? I've been trying to add some money to my account for ages now and nothing's happening. I really need the funds for next semester.
+2
+Hey there, I keep trying to load more cash into my student account. It won't go through and it's driving me crazy! What am I doing wrong?
+3
+Good morning or evening (whichever), I'm so stressed out right now. I wanted to put some extra funds into my account, but it keeps saying 'error'. Why won't it work?
+4
+Just a quick question here – I've been adding money to my bank account for months, but it keeps getting declined every time. Can someone finally make it work?
+5
+Hello again, I've had enough of these errors and delays. I need to add some money to my student account, but it’s just not cooperating. Can you help me with this issue?",Qwen/Qwen2.5-3B-Instruct
