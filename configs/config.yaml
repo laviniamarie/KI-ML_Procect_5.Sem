@@ -26,6 +26,8 @@ sizes:
   real_matched_per_intent: 50   # Referenz: echte Daten in gleicher Menge wie Synth
   synth_target_per_intent: 50   # nach Bereinigung, beide Bedingungen gleich gross
   synth_raw_per_intent: 70      # Ueberproduktion in Colab (Puffer fuer Duplikate)
+  mix_synth_per_intent: [0, 10, 25, 50]   # M9: real_small (10/Intent) + so viele synthetische pro Intent
+  learning_curve_real_per_intent: [10, 20, 30, 50]  # M9: Lernkurve nur echte Daten
 
 generation:
   model: Qwen/Qwen2.5-3B-Instruct
@@ -91,10 +93,20 @@ prompts:
 
     Write in English. Return only a numbered list with one request per line, nothing else.
 
+  # Paraphrasierung (vom Dozenten genannte Variante): pro Aufruf EIN real_small-Satz, n Umformulierungen.
+  # Quelle reihum aus den 10 real_small-Saetzen des Intents (Reihenfolge per Seed gemischt).
+  paraphrase: |-
+    Rewrite the following real customer message to a bank in {n} different ways. Keep the meaning and the intent exactly the same, but change the wording.
+    The message is about the following topic: {description}
+
+    Message: "{source}"
+
+    Write in English. Return only a numbered list with one request per line, nothing else.
+
 # Synthetische Bedingungen je Teil (Dateien: data/synthetic/synth_<name>.csv)
 synth_conditions:
   part1: [naive, diverse]
-  part2: [naive_fewshot, diverse_fewshot]
+  part2: [naive_fewshot, diverse_fewshot, paraphrase]
 
 embedding_model: sentence-transformers/all-MiniLM-L6-v2
 

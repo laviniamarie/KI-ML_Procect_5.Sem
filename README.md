@@ -48,9 +48,9 @@ Gleicher Ablauf wie oben, nur mit anderem Notebook und anderen Dateien:
 1. Notebook herunterladen: https://github.com/laviniamarie/KI-ML_Procect_5.Sem/blob/claude/zealous-volta-nmlccd/notebooks/generate_synthetic_colab_v2.ipynb → Download-Symbol („Download raw file“).
 2. In Colab: *Datei → Notebook hochladen* → `generate_synthetic_colab_v2.ipynb`.
 3. *Laufzeit → Laufzeittyp ändern → T4 GPU → Speichern*.
-4. *Laufzeit → Alle ausführen* → „Trotzdem ausführen“. Abschnitt 2 muss `device: cuda` zeigen, Abschnitt 3 `140 Aufrufe`.
-5. Am Ende werden **`synth_naive_fewshot.csv`, `synth_diverse_fewshot.csv`, `synth_raw_outputs_v2.csv`** heruntergeladen (Mehrfach-Download erlauben).
-6. Hochladen nach https://github.com/laviniamarie/KI-ML_Procect_5.Sem/tree/claude/zealous-volta-nmlccd/data/synthetic (Branch **`claude/zealous-volta-nmlccd`**) → *Add file → Upload files* → alle drei Dateien → *Commit directly to the `claude/zealous-volta-nmlccd` branch* → *Commit changes*.
+4. *Laufzeit → Alle ausführen* → „Trotzdem ausführen“. Abschnitt 2 muss `device: cuda` zeigen.
+5. Am Ende werden **`synth_naive_fewshot.csv`, `synth_diverse_fewshot.csv`, `synth_paraphrase.csv`, `synth_raw_outputs_v2.csv`** heruntergeladen (Mehrfach-Download erlauben). Abschnitt 3 zeigt `210 Aufrufe`.
+6. Hochladen nach https://github.com/laviniamarie/KI-ML_Procect_5.Sem/tree/claude/zealous-volta-nmlccd/data/synthetic (Branch **`claude/zealous-volta-nmlccd`**) → *Add file → Upload files* → alle vier Dateien → *Commit directly to the `claude/zealous-volta-nmlccd` branch* → *Commit changes*.
 7. Claude Bescheid geben → `git pull` und `make check`.
 
 Wichtig: Die Teil-1-Dateien (`synth_naive.csv`, `synth_diverse.csv`, `synth_raw_outputs.csv`) bitte **nicht** erneut hochladen oder überschreiben.

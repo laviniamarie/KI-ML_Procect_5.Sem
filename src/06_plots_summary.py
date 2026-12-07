@@ -30,12 +30,12 @@ from common import load_conditions, load_config, path
 COLORS = {
     "real_small": "#257de0", "real_matched": "#8a8a8a",
     "synth_naive": "#f47230", "synth_diverse": "#00b894",
-    "synth_naive_fewshot": "#f2a600", "synth_diverse_fewshot": "#ee7fac",
+    "synth_naive_fewshot": "#f2a600", "synth_diverse_fewshot": "#ee7fac", "synth_paraphrase": "#6a4ce2",
 }
 LABELS = {
     "real_small": "Echt, 10/Intent", "real_matched": "Echt, 50/Intent\n(Referenz)",
     "synth_naive": "Synth. naiv", "synth_diverse": "Synth. divers",
-    "synth_naive_fewshot": "Synth. naiv\n+ Beispiele", "synth_diverse_fewshot": "Synth. divers\n+ Beispiele",
+    "synth_naive_fewshot": "Synth. naiv\n+ Beispiele", "synth_diverse_fewshot": "Synth. divers\n+ Beispiele", "synth_paraphrase": "Synth.\nParaphrase",
 }
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 PAIR = ["card_arrival", "card_delivery_estimate"]

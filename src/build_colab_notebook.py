@@ -196,7 +196,7 @@ except ImportError:
 
 
 def build_v2(cfg: dict) -> dict:
-    """Teil 2 (Bank-Szenario): naive_fewshot / diverse_fewshot.
+    """Teil 2 (Bank-Szenario): naive_fewshot / diverse_fewshot / paraphrase.
 
     Wiederverwendet Setup-, Modell- und Generierungszellen von Teil 1 unveraendert; ersetzt Parameter,
     Prompt-Bau, Auswertung und Speichern. Eingebettet: real_small-Saetze (einzige Beispielquelle,
@@ -230,6 +230,7 @@ def build_v2(cfg: dict) -> dict:
         "SYSTEM_PROMPT": cfg["prompts"]["system"],
         "PROMPT_NAIVE_FEWSHOT": cfg["prompts"]["naive_fewshot"],
         "PROMPT_DIVERSE_FEWSHOT": cfg["prompts"]["diverse_fewshot"],
+        "PROMPT_PARAPHRASE": cfg["prompts"]["paraphrase"],
         "REAL_SMALL": {i: real_small.loc[real_small.intent == i, "text"].tolist() for i in intents},
         "DIVERSE_ATTRS": {i: attrs[i] for i in intents},
     }
@@ -240,14 +241,15 @@ def build_v2(cfg: dict) -> dict:
         md("""
 # Teil 2 (Bank-Szenario): synthetische Daten mit echten Beispielen im Prompt
 
-Erzeugt `synth_naive_fewshot.csv` und `synth_diverse_fewshot.csv` (+ `synth_raw_outputs_v2.csv`).
+Erzeugt `synth_naive_fewshot.csv`, `synth_diverse_fewshot.csv` und `synth_paraphrase.csv` (+ `synth_raw_outputs_v2.csv`).
 
 **Ablauf wie in Teil 1:** *Laufzeit → Laufzeittyp ändern → T4 GPU*, dann *Laufzeit → Alle ausführen*.
-Am Ende werden die drei CSVs automatisch heruntergeladen.
+Am Ende werden die vier CSVs automatisch heruntergeladen.
 
 Design: Die Prompts sind die Teil-1-Prompts plus **genau ein Block mit 3 echten Beispielen**
 (nur aus den 10 echten Sätzen pro Intent, die „die Bank“ hat). Pro Aufruf bekommen naiv und divers dieselben Beispiele;
 divers nutzt dieselbe Persona/Stil/Länge wie Teil 1 für denselben Aufruf. Modell, Temperatur usw. wie Teil 1.
+Zusätzlich **Paraphrasierung**: pro Aufruf wird ein echter Satz auf 5 Arten umformuliert.
 
 _Automatisch erzeugt aus `configs/config.yaml` (`make notebook`) – Parameter nicht hier ändern._
 """),
@@ -257,13 +259,22 @@ _Automatisch erzeugt aus `configs/config.yaml` (`make notebook`) – Parameter n
         v1[4],
         md("## 3. Prompts bauen"),
         code("""
-rng = random.Random(SEED + 1)
+rng = random.Random(SEED + 1)        # Beispiele fuer die Few-shot-Bedingungen
+rng_para = random.Random(SEED + 2)   # Reihenfolge der Paraphrase-Quellen
 jobs = []
 for intent, description in INTENTS.items():
+    order = rng_para.sample(REAL_SMALL[intent], len(REAL_SMALL[intent]))
     for call_id in range(calls_per_intent):
-        ex = rng.sample(REAL_SMALL[intent], N_EXAMPLES)          # gleiche Beispiele fuer beide Bedingungen
+        ex = rng.sample(REAL_SMALL[intent], N_EXAMPLES)          # gleiche Beispiele fuer beide Few-shot-Bedingungen
         examples = "\\n".join(f"- {e}" for e in ex)
         for condition in CONDITIONS:                               # verschraenkt
+            if condition == "paraphrase":
+                src = order[call_id % len(order)]                  # reihum, manche Saetze zweimal
+                meta = {"persona": "", "style": "", "length": ""}
+                user = PROMPT_PARAPHRASE.format(n=SENTENCES_PER_CALL, description=description, source=src)
+                jobs.append({"condition": condition, "intent": intent, "call_id": call_id, "prompt": user,
+                             "examples": src, **meta})
+                continue
             if condition == "naive_fewshot":
                 meta = {"persona": "", "style": "", "length": ""}
                 user = PROMPT_NAIVE_FEWSHOT.format(n=SENTENCES_PER_CALL, description=description, examples=examples)
@@ -276,7 +287,7 @@ for intent, description in INTENTS.items():
                          "examples": " || ".join(ex), **meta})
 
 print(f"{len(jobs)} Aufrufe -> max. {len(jobs) * SENTENCES_PER_CALL} Sätze")
-for j in [jobs[0], jobs[1], jobs[3]]:
+for j in jobs[:3] + [jobs[4]]:
     print(f"\\n===== {j['condition']} | {j['intent']} =====\\n{j['prompt']}")
 """),
         md("## 4. Modell laden"),

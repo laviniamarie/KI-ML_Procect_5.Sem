@@ -2,7 +2,7 @@
 
 ## Projektziel
 Uni-Experiment (DHBW, „Vertiefung KI und ML“, 10-min-Präsentation): Liefert ein auf Vielfalt ausgelegter Prompt bessere synthetische Trainingsdaten als ein naiver Prompt? Gemessen intrinsisch (Diversität) und extrinsisch (Macro-F1 auf echtem Banking77-Testset). Ein negatives Ergebnis ist gültig – dann erklären, warum.
-Teil 2 („Iteration 2“, Bank-Szenario): Die Bank reichert ihre wenigen echten Anfragen (real_small) mit synthetischen an; 2×2 Vielfalt × echte Beispiele im Prompt + Lernkurve. Bank-Regel: Few-shot-Beispiele und Prüf-Filter nur aus real_small. Teil-1-Dateien/Ergebnisse nie überschreiben. Ziel: schlank und präsentierbar, nicht vollständig.
+Teil 2 („Iteration 2“, Bank-Szenario): Die Bank reichert ihre wenigen echten Anfragen (real_small) mit synthetischen an; 2×2 Vielfalt × echte Beispiele im Prompt + Paraphrasierung + Mischanteile (0/10/25/50 synth. pro Intent) + Lernkurve. Grundlage: Hinweise des Dozenten (Varianten Zero-/Few-Shot/Paraphrase/Vielfalt; echtes Testset; Referenz nur echt; gemischte Daten in Anteilen; Vielfalt/Nähe/Fehlzuordnung messen; Generator/Klassifikator/Menge konstant). Bank-Regel: Few-shot-Beispiele und Prüf-Filter nur aus real_small. Teil-1-Dateien/Ergebnisse nie überschreiben. Ziel: schlank und präsentierbar, nicht vollständig.
 
 ## Arbeitsweise (vom Nutzer vorgegeben)
 - Immer nur EINEN Milestone abarbeiten → kurz testen → in ROADMAP.md abhaken → commit + push → Stichpunkt-Bericht → auf OK warten.
@@ -44,6 +44,6 @@ Teil 2 („Iteration 2“, Bank-Szenario): Die Bank reichert ihre wenigen echten
 - Roadmap um Teil 2 (M7–M10) erweitert.
 - M6 erledigt (`make plots`, ~2 min wegen UMAP): 6 PNGs in results/figures/, results/examples.md, results/SUMMARY.md (Teil 1). Farben/Labels pro Bedingung in COLORS/LABELS in src/06_plots_summary.py (Teil-2-Bedingungen schon vorbelegt).
   UMAP-Befund: synthetische Sätze bilden pro Intent eigene „Inseln“ neben den echten.
-- M7 teilweise: Prompts `naive_fewshot`/`diverse_fewshot` + `synth_conditions` in config.yaml; `make notebook` baut auch notebooks/generate_synthetic_colab_v2.ipynb (build_v2 in src/build_colab_notebook.py; Teil-1-Notebook byte-identisch). Smoke-Test ok (Paarung, Attribute = Teil 1, Beispiele nur aus real_small).
-  Wartet auf Upload von synth_naive_fewshot.csv / synth_diverse_fewshot.csv / synth_raw_outputs_v2.csv → dann pullen + `make check`.
-  Für M8 notiert: Markdown-Sternchen (**…**) in Ausgaben entfernen; real_small enthält Label-Rauschen (z. B. card_arrival-Beispiel „What is the expected delivery date for my card?“), das über die Few-shot-Beispiele weitergegeben wird.
+- M7 teilweise: Prompts `naive_fewshot`/`diverse_fewshot`/`paraphrase` + `synth_conditions` in config.yaml; `make notebook` baut auch notebooks/generate_synthetic_colab_v2.ipynb (build_v2 in src/build_colab_notebook.py; Teil-1-Notebook byte-identisch). Smoke-Test ok (Paarung, Attribute = Teil 1, Beispiele nur aus real_small).
+  Wartet auf Upload von synth_naive_fewshot.csv / synth_diverse_fewshot.csv / synth_paraphrase.csv / synth_raw_outputs_v2.csv → dann pullen + `make check`.
+  Für M8 notiert: Markdown-Sternchen (**…**) in Ausgaben entfernen; Label-Rauschen: Prüfer auf übrigen echten Daten widerspricht nur 2/50 real_small-Sätzen (beide card_delivery_estimate); 8/40 card_arrival-Testsätze fragen nach dem Zeitpunkt → Unschärfe liegt in Banking77 selbst, Beispiele bewusst nicht kuratiert.

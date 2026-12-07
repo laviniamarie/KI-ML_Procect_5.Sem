@@ -1,6 +1,6 @@
 """M2/M7: Pruefung der Synth-CSVs aller Bedingungen (Anzahl, Format, Beispiele).
 
-Fuer die Few-shot-Bedingungen (Teil 2) zusaetzlich die Kopierrate: exakte Kopien eines
+Fuer die Teil-2-Bedingungen (Few-shot, Paraphrase) zusaetzlich die Kopierrate: exakte Kopien eines
 real_small-Satzes und Saetze mit denselben ersten 5 Woertern wie ein real_small-Satz.
 
 Aufruf: python src/02_check_synthetic.py [ordner]   (Standard: data/synthetic)
@@ -58,7 +58,7 @@ def main() -> None:
         if empty:
             print(f"  Leere Texte: {empty}")
         print(f"  Mittlere Laenge: {df['text'].str.split().str.len().mean():.1f} Woerter")
-        if cond.endswith("fewshot"):
+        if part == "part2":
             keys = norm(df["text"])
             print(f"  Kopien echter Beispiele: exakt {keys.isin(real_keys).mean():.1%} | "
                   f"gleiche ersten 5 Woerter {keys.str.split().str[:5].str.join(' ').isin(real_first5).mean():.1%}")

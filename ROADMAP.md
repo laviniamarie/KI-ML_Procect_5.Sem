@@ -46,7 +46,8 @@ Fertig wenn: folientaugliche PNGs in results/figures/ und SUMMARY Teil 1 stehen.
 ---
 # Teil 2 – Bank-Szenario: echte Anfragen mit synthetischen anreichern
 Frage: Hilft es, die Generierung an echten Beispielen zu orientieren, wenn eine Bank ihre wenigen echten
-Anfragen (real_small, 10/Intent) mit synthetischen anreichert? Design 2×2: Vielfalt (naiv/divers) × echte Beispiele im Prompt (nein/ja).
+Anfragen (real_small, 10/Intent) mit synthetischen anreichert? Design 2×2: Vielfalt (naiv/divers) × echte Beispiele im Prompt (nein/ja),
+plus Paraphrasierung echter Sätze als 5. Variante.
 Regeln: Die Bank kennt nur real_small (Few-shot-Beispiele und Prüf-Filter nur daraus). Neue Prompts = Teil-1-Prompts + Beispiel-Block,
 sonst alles identisch (auch Personas/Stile). Gleiche Beispiele für naiv/divers pro (Intent, Aufruf). Teil 1 bleibt unverändert.
 Prompts werden vor dem Colab-Lauf festgelegt und nicht nachjustiert („Iteration 2“).
@@ -55,23 +56,26 @@ Prompts werden vor dem Colab-Lauf festgelegt und nicht nachjustiert („Iteratio
 - [x] config.yaml: `prompts.naive_fewshot`, `prompts.diverse_fewshot`, `generation.fewshot_examples: 3`, Liste der Synth-Bedingungen
 - [x] `build_colab_notebook.py` verallgemeinern: Notebook v2 erzeugt nur die 2 neuen Bedingungen (real_small eingebettet)
 - [x] Lokaler Smoke-Test (0.5B, CPU), 2–3 Beispiel-Prompts zeigen, README-Anleitung ergänzen
+- [x] Paraphrase-Variante ergänzt (`prompts.paraphrase`, Bedingung `paraphrase`), Smoke-Test ok
 - [ ] Colab-Lauf durch Nutzer, Upload, `make check`
-Fertig wenn: synth_naive_fewshot.csv / synth_diverse_fewshot.csv / synth_raw_outputs_v2.csv geprüft in data/synthetic/.
+Fertig wenn: synth_naive_fewshot.csv / synth_diverse_fewshot.csv / synth_paraphrase.csv / synth_raw_outputs_v2.csv geprüft in data/synthetic/.
 
 ## M8 – Teil 2: Prüfen & Bereinigen
 - [ ] 02_parse / 02_check / 03_clean auf alle Bedingungen aus der Config verallgemeinern
 - [ ] Neuer Filter `copy_of_example` (exakte Kopie eines real_small-Satzes); Kopier- und Fast-Kopierrate loggen
-- [ ] Neue Sets auf 50/Intent samplen; Metriken (M4) für alle 4 Synth-Sets
+- [ ] Neue Sets auf 50/Intent samplen; Metriken (M4) für alle 5 Synth-Sets
 Fertig wenn: data/processed/, duplicate_rates.csv und intrinsic_metrics.csv enthalten die neuen Sets.
 
 ## M9 – Teil 2: Anreicherung auswerten + Lernkurve
-- [ ] `src/07_augment.py` (`make augment`): real_small allein | real_small + jedes der 4 Synth-Sets | dito gefiltert (Prüfer nur auf real_small) | real_matched als Obergrenze
+- [ ] `src/07_augment.py` (`make augment`): real_small allein | real_small + jedes der 5 Synth-Sets | dito gefiltert (Prüfer nur auf real_small) | real_matched als Obergrenze
 - [ ] Macro-F1, 5 Seeds (Synth-Subsample + Klassifikator; real_small fest), Bootstrap-KI, gepaarter Bootstrap gegen real_small allein, F1 je Intent
+- [ ] Mischanteile: real_small (10/Intent) + 0/10/25/50 synthetische pro Intent, je Synth-Variante (Kurve)
 - [ ] Lernkurve echte 10/20/30/50 pro Intent → „entspricht ≈ N echten Sätzen/Intent“
-Fertig wenn: augment_f1.csv, augment_seeds.csv, augment_diff.json, learning_curve.csv, filter_stats.csv in results/.
+Fertig wenn: augment_f1.csv, augment_seeds.csv, augment_diff.json, mix_ratios.csv, learning_curve.csv, filter_stats.csv in results/.
 
 ## M10 – Plots & Zusammenfassung Teil 2 / Gesamt
-- [ ] 2×2-Grafik, Lernkurve mit Synth-Varianten, Kopierrate, UMAP mit allen Sets
+- [ ] 2×2-Grafik + Paraphrase, Mischanteil-Kurven, Lernkurve mit Synth-Varianten, Kopierrate, UMAP mit allen Sets
+- [ ] Kompakte Storyline (1 Folie Varianten, 1 F1, 1 Datenqualität, 1 Mischanteile)
 - [ ] SUMMARY.md um Teil 2 + 10-min-Storyline (Teil 1 ≈ 3 Folien, Teil 2 als Höhepunkt)
 Fertig wenn: alle PNGs folientauglich, SUMMARY vollständig.
 
@@ -95,3 +99,4 @@ Fertig wenn: alle PNGs folientauglich, SUMMARY vollständig.
 - Teil 2 ergänzt (M7–M10, Bank-Szenario, 2×2 + Lernkurve; mit Nutzer abgestimmt): Teil 1 zeigte, dass Vielfalt allein nicht reicht (mehr Abdeckung, aber weniger Label-Treue; beide Synth-Sets < 10 echte/Intent). Die alten optionalen M7-Punkte (gefiltertes Synth-Set, real_small + Synth) gehen in M9 auf. Teil 2 wird nach Kenntnis der Teil-1-Testergebnisse entworfen → transparent als „Iteration 2“.
 - M6: Zusätzliche Grafiken `label_fidelity.png` und `diversity_vs_realism.png` (Zielkonflikt Vielfalt vs. Realitätsnähe); UMAP mit real_matched (50/Intent) statt real_small, damit alle drei Gruppen gleich groß sind. Farben fest pro Bedingung (blau/orange/aqua per Validator geprüft; grau = Referenz).
 - M7: diverse_fewshot nutzt exakt dieselbe Persona/Stil/Länge wie Teil-1-diverse für dasselbe (Intent, Aufruf) (aus synth_raw_outputs.csv eingebettet); naive_fewshot und diverse_fewshot erhalten pro Aufruf dieselben 3 Beispiele → jede Zelle des 2×2 unterscheidet sich von ihrem Nachbarn nur in einem Faktor. 02_parse/02_check laufen über `synth_conditions` aus der Config; 02_check zeigt für Few-shot-Bedingungen die Kopierrate (Filter folgt in M8).
+- Nach Rückmeldung des Dozenten (Themenfreigabe mit Hinweisen; mit Nutzer abgestimmt): (a) **Paraphrasierung** als 5. Variante in Teil 2 (pro Aufruf 1 real_small-Satz → 5 Umformulierungen; Quellen reihum, Seed-gemischt; Bank-Regel eingehalten), noch vor dem Colab-Lauf eingebaut; (b) **Mischanteile** in M9 (real_small + 0/10/25/50 synthetische pro Intent), da der Dozent gemischte Daten in verschiedenen Anteilen fordert. Übrige Hinweise (echtes Testset, Referenz nur echt, Vielfalt/Nähe/Fehlzuordnung messen, Generator/Klassifikator/Menge konstant) waren bereits abgedeckt.
