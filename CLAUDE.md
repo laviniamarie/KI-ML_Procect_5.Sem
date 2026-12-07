@@ -1,7 +1,8 @@
 # CLAUDE.md
 
 ## Projektziel
-Uni-Experiment (DHBW, „Vertiefung KI und ML“, 10-min-Präsentation): Liefert ein auf Vielfalt ausgelegter Prompt bessere synthetische Trainingsdaten als ein naiver Prompt? Gemessen intrinsisch (Diversität) und extrinsisch (Macro-F1 auf echtem Banking77-Testset). Ein negatives Ergebnis ist gültig – dann erklären, warum. Ziel: schlank und präsentierbar, nicht vollständig.
+Uni-Experiment (DHBW, „Vertiefung KI und ML“, 10-min-Präsentation): Liefert ein auf Vielfalt ausgelegter Prompt bessere synthetische Trainingsdaten als ein naiver Prompt? Gemessen intrinsisch (Diversität) und extrinsisch (Macro-F1 auf echtem Banking77-Testset). Ein negatives Ergebnis ist gültig – dann erklären, warum.
+Teil 2 („Iteration 2“, Bank-Szenario): Die Bank reichert ihre wenigen echten Anfragen (real_small) mit synthetischen an; 2×2 Vielfalt × echte Beispiele im Prompt + Lernkurve. Bank-Regel: Few-shot-Beispiele und Prüf-Filter nur aus real_small. Teil-1-Dateien/Ergebnisse nie überschreiben. Ziel: schlank und präsentierbar, nicht vollständig.
 
 ## Arbeitsweise (vom Nutzer vorgegeben)
 - Immer nur EINEN Milestone abarbeiten → kurz testen → in ROADMAP.md abhaken → commit + push → Stichpunkt-Bericht → auf OK warten.
@@ -40,4 +41,5 @@ Uni-Experiment (DHBW, „Vertiefung KI und ML“, 10-min-Präsentation): Liefert
 - M5 erledigt (`make downstream`, ~30 s). Macro-F1 (Seed 42 / Seeds Ø±Std): real_small 0,88 / 0,82±0,02; real_matched 0,93 / 0,92±0,01; naiv 0,76 / 0,77±0,00; divers 0,78 / 0,79±0,02.
   divers − naiv = +0,023, 95%-KI [−0,03; +0,08], divers besser in 4/5 Seeds → Tendenz, nicht signifikant. Beide Synth < 10 echte/Intent.
   Label-Treue (Prüfer F1 0,95): naiv 79 %, divers 69 %; card_delivery_estimate nur 16 % (beide → als card_arrival erkannt), divers lost_or_stolen 60 % (Persona-Geschichten, Vokabular wie „misplaced/missing“).
-- Nächster Schritt: M6 (Plots + SUMMARY.md).
+- Roadmap um Teil 2 (M7–M10) erweitert.
+- Nächster Schritt: M6 (Plots + SUMMARY Teil 1, Skript generisch für Teil 2).

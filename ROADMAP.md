@@ -36,14 +36,44 @@ Fertig wenn: results/intrinsic_metrics.csv existiert.
 - [x] Label-Treue: Prüfer auf real_train_full ordnet Synth-Sätze zu
 Fertig wenn: results/downstream_f1.csv existiert.
 
-## M6 – Plots und Zusammenfassung
-- [ ] UMAP (real / naiv / divers), Balkendiagramm F1, Beispieltabelle, ggf. Confusion Matrix ähnliches Paar
-- [ ] results/SUMMARY.md
-Fertig wenn: folientaugliche PNGs in results/figures/.
+## M6 – Plots und Zusammenfassung Teil 1
+- [ ] `src/06_plots_summary.py` generisch (Bedingungen aus results-CSVs, Teil 2 läuft später mit)
+- [ ] UMAP (real / naiv / divers), F1-Balken mit KI, Beispieltabelle (3/Bedingung)
+- [ ] Konfusionsmatrix card_arrival vs. card_delivery_estimate, Streudiagramm Vielfalt vs. Realitätsnähe/Abdeckung
+- [ ] results/SUMMARY.md (Teil 1): Ergebnisse, Interpretation, Grenzen
+Fertig wenn: folientaugliche PNGs in results/figures/ und SUMMARY Teil 1 stehen.
 
-## M7 – Optional
-- [ ] synth_diverse_filtered (vom Prüfer falsch zugeordnete Sätze entfernen)
-- [ ] real_small + synth kombiniert
+---
+# Teil 2 – Bank-Szenario: echte Anfragen mit synthetischen anreichern
+Frage: Hilft es, die Generierung an echten Beispielen zu orientieren, wenn eine Bank ihre wenigen echten
+Anfragen (real_small, 10/Intent) mit synthetischen anreichert? Design 2×2: Vielfalt (naiv/divers) × echte Beispiele im Prompt (nein/ja).
+Regeln: Die Bank kennt nur real_small (Few-shot-Beispiele und Prüf-Filter nur daraus). Neue Prompts = Teil-1-Prompts + Beispiel-Block,
+sonst alles identisch (auch Personas/Stile). Gleiche Beispiele für naiv/divers pro (Intent, Aufruf). Teil 1 bleibt unverändert.
+Prompts werden vor dem Colab-Lauf festgelegt und nicht nachjustiert („Iteration 2“).
+
+## M7 – Teil 2: Prompts & Notebook v2
+- [ ] config.yaml: `prompts.naive_fewshot`, `prompts.diverse_fewshot`, `generation.fewshot_examples: 3`, Liste der Synth-Bedingungen
+- [ ] `build_colab_notebook.py` verallgemeinern: Notebook v2 erzeugt nur die 2 neuen Bedingungen (real_small eingebettet)
+- [ ] Lokaler Smoke-Test (0.5B, CPU), 2–3 Beispiel-Prompts zeigen, README-Anleitung ergänzen
+- [ ] Colab-Lauf durch Nutzer, Upload, `make check`
+Fertig wenn: synth_naive_fewshot.csv / synth_diverse_fewshot.csv / synth_raw_outputs_v2.csv geprüft in data/synthetic/.
+
+## M8 – Teil 2: Prüfen & Bereinigen
+- [ ] 02_parse / 02_check / 03_clean auf alle Bedingungen aus der Config verallgemeinern
+- [ ] Neuer Filter `copy_of_example` (exakte Kopie eines real_small-Satzes); Kopier- und Fast-Kopierrate loggen
+- [ ] Neue Sets auf 50/Intent samplen; Metriken (M4) für alle 4 Synth-Sets
+Fertig wenn: data/processed/, duplicate_rates.csv und intrinsic_metrics.csv enthalten die neuen Sets.
+
+## M9 – Teil 2: Anreicherung auswerten + Lernkurve
+- [ ] `src/07_augment.py` (`make augment`): real_small allein | real_small + jedes der 4 Synth-Sets | dito gefiltert (Prüfer nur auf real_small) | real_matched als Obergrenze
+- [ ] Macro-F1, 5 Seeds (Synth-Subsample + Klassifikator; real_small fest), Bootstrap-KI, gepaarter Bootstrap gegen real_small allein, F1 je Intent
+- [ ] Lernkurve echte 10/20/30/50 pro Intent → „entspricht ≈ N echten Sätzen/Intent“
+Fertig wenn: augment_f1.csv, augment_seeds.csv, augment_diff.json, learning_curve.csv, filter_stats.csv in results/.
+
+## M10 – Plots & Zusammenfassung Teil 2 / Gesamt
+- [ ] 2×2-Grafik, Lernkurve mit Synth-Varianten, Kopierrate, UMAP mit allen Sets
+- [ ] SUMMARY.md um Teil 2 + 10-min-Storyline (Teil 1 ≈ 3 Folien, Teil 2 als Höhepunkt)
+Fertig wenn: alle PNGs folientauglich, SUMMARY vollständig.
 
 ## Änderungen am ursprünglichen Plan
 - Prompts auf **Englisch** statt Deutsch: Banking77 ist englisch; deutsche Synth-Daten wären mit TF-IDF auf englischem Testset wertlos.
@@ -62,3 +92,4 @@ Fertig wenn: folientaugliche PNGs in results/figures/.
 - M4: Zusätzliche Metrik `cos_to_real_centroid` (Nähe zu echten Trainingssätzen desselben Intents, ohne die eigenen Sätze der Bedingung) – billig und nötig, um Vielfalt von „Realitätsnähe“ zu trennen. Längenkontrolle für distinct-2 (alle Sätze auf 10 Wörter gekürzt) geprüft: Rangfolge bleibt (divers 0,72 > real 0,61 > naiv 0,42).
 - M5: Neue Metrik `coverage` (Abdeckung, in M4/intrinsic_metrics.csv): für jeden echten Trainingssatz die Ähnlichkeit zum nächsten Satz der Bedingung – Gegenstück zur Nähe (`cos_to_real_centroid`), da diese breit gestreute Sets systematisch benachteiligt (Precision vs. Recall). Mit Nutzer abgestimmt.
 - M5: M3 speichert zusätzlich den bereinigten Pool (`synth_*_pool.csv`); pro Seed werden Synth (50/Intent aus Pool) sowie real_small/real_matched neu gezogen. Haupt-Seed 42 = die festen Dateien. Zusätzlich gepaarter Bootstrap für die Differenz divers − naiv.
+- Teil 2 ergänzt (M7–M10, Bank-Szenario, 2×2 + Lernkurve; mit Nutzer abgestimmt): Teil 1 zeigte, dass Vielfalt allein nicht reicht (mehr Abdeckung, aber weniger Label-Treue; beide Synth-Sets < 10 echte/Intent). Die alten optionalen M7-Punkte (gefiltertes Synth-Set, real_small + Synth) gehen in M9 auf. Teil 2 wird nach Kenntnis der Teil-1-Testergebnisse entworfen → transparent als „Iteration 2“.
