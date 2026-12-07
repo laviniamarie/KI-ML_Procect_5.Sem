@@ -31,9 +31,9 @@ Fertig wenn: bereinigte Sets in data/processed/, results/duplicate_rates.csv exi
 Fertig wenn: results/intrinsic_metrics.csv existiert.
 
 ## M5 – Downstream
-- [ ] TF-IDF + LogReg auf real_small, real_matched, synth_naive, synth_diverse
-- [ ] Macro-F1 auf identischem Testset, 5 Seeds + Bootstrap-KI
-- [ ] Label-Treue: Prüfer auf real_train_full ordnet Synth-Sätze zu
+- [x] TF-IDF + LogReg auf real_small, real_matched, synth_naive, synth_diverse
+- [x] Macro-F1 auf identischem Testset, 5 Seeds + Bootstrap-KI
+- [x] Label-Treue: Prüfer auf real_train_full ordnet Synth-Sätze zu
 Fertig wenn: results/downstream_f1.csv existiert.
 
 ## M6 – Plots und Zusammenfassung
@@ -60,3 +60,5 @@ Fertig wenn: folientaugliche PNGs in results/figures/.
 - M3: Heuristik „truncated“ (Satz ohne Schlusszeichen) entfernt – keine Ausgabe erreichte das Token-Limit (max. 333/350 Tokens, per Qwen-Tokenizer geprüft); die Heuristik traf fälschlich gültige Sätze im Stil „ohne Satzzeichen“ und hätte die diverse Bedingung benachteiligt.
 - M3: Neuer Filter „gibberish“ (Vokalanteil < 0,20; Minimum echter Sätze 0,21): Tippfehler-Stil erzeugte 7 unlesbare Sätze. Fast-Duplikate (gleiche erste 5 Wörter) nur gezählt, nicht entfernt.
 - M4: Zusätzliche Metrik `cos_to_real_centroid` (Nähe zu echten Trainingssätzen desselben Intents, ohne die eigenen Sätze der Bedingung) – billig und nötig, um Vielfalt von „Realitätsnähe“ zu trennen. Längenkontrolle für distinct-2 (alle Sätze auf 10 Wörter gekürzt) geprüft: Rangfolge bleibt (divers 0,72 > real 0,61 > naiv 0,42).
+- M5: Neue Metrik `coverage` (Abdeckung, in M4/intrinsic_metrics.csv): für jeden echten Trainingssatz die Ähnlichkeit zum nächsten Satz der Bedingung – Gegenstück zur Nähe (`cos_to_real_centroid`), da diese breit gestreute Sets systematisch benachteiligt (Precision vs. Recall). Mit Nutzer abgestimmt.
+- M5: M3 speichert zusätzlich den bereinigten Pool (`synth_*_pool.csv`); pro Seed werden Synth (50/Intent aus Pool) sowie real_small/real_matched neu gezogen. Haupt-Seed 42 = die festen Dateien. Zusätzlich gepaarter Bootstrap für die Differenz divers − naiv.

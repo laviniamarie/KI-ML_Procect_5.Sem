@@ -36,4 +36,8 @@ Uni-Experiment (DHBW, „Vertiefung KI und ML“, 10-min-Präsentation): Liefert
 - M4 erledigt (`make metrics`, results/intrinsic_metrics.csv). common.load_conditions() liefert alle Bedingungen (real_matched per Seed aus real_train_full).
   cos_within_intent: divers 0,56 < real_matched 0,60 < naiv 0,73 | distinct2: divers 0,70 > real 0,63 > naiv 0,46
   cos_to_real_centroid: real 0,77 > naiv 0,70 > divers 0,64 → divers am vielfältigsten, aber am weitesten weg von echten Daten.
-- Nächster Schritt: M5 (Downstream: TF-IDF+LogReg, Macro-F1, Seeds, Bootstrap, Label-Treue).
+  coverage (M5 ergänzt): real_matched 0,86 > divers 0,74 > naiv 0,70.
+- M5 erledigt (`make downstream`, ~30 s). Macro-F1 (Seed 42 / Seeds Ø±Std): real_small 0,88 / 0,82±0,02; real_matched 0,93 / 0,92±0,01; naiv 0,76 / 0,77±0,00; divers 0,78 / 0,79±0,02.
+  divers − naiv = +0,023, 95%-KI [−0,03; +0,08], divers besser in 4/5 Seeds → Tendenz, nicht signifikant. Beide Synth < 10 echte/Intent.
+  Label-Treue (Prüfer F1 0,95): naiv 79 %, divers 69 %; card_delivery_estimate nur 16 % (beide → als card_arrival erkannt), divers lost_or_stolen 60 % (Persona-Geschichten, Vokabular wie „misplaced/missing“).
+- Nächster Schritt: M6 (Plots + SUMMARY.md).

@@ -37,19 +37,29 @@ def sample_per_intent(df, n: int, seed: int):
 def load_conditions(cfg: dict, seed: int | None = None) -> dict:
     """Alle Trainingsbedingungen als DataFrames (text, intent).
 
-    real_matched wird mit `seed` aus real_train_full gezogen (gleiche Groesse wie Synth).
+    seed = cfg["seed"] (Standard): die festen Dateien aus M1/M3 (+ real_matched mit diesem Seed).
+    anderer seed: real_small / real_matched neu aus real_train_full und Synth neu aus dem
+    bereinigten Pool gezogen (gleiche Groessen) -> Variation fuer die Seeds in M5.
     """
     import pandas as pd
 
-    seed = cfg["seed"] if seed is None else seed
+    main_seed = cfg["seed"]
+    seed = main_seed if seed is None else seed
+    sz = cfg["sizes"]
     real, proc = path(cfg, "real_dir"), path(cfg, "processed_dir")
     full = pd.read_csv(real / "real_train_full.csv")
-    return {
-        "real_small": pd.read_csv(real / "real_small.csv"),
-        "real_matched": sample_per_intent(full, cfg["sizes"]["real_matched_per_intent"], seed),
-        "synth_naive": pd.read_csv(proc / "synth_naive.csv", keep_default_na=False),
-        "synth_diverse": pd.read_csv(proc / "synth_diverse.csv", keep_default_na=False),
-    }
+    out = {"real_matched": sample_per_intent(full, sz["real_matched_per_intent"], seed)}
+    if seed == main_seed:
+        out["real_small"] = pd.read_csv(real / "real_small.csv")
+        for c in ("naive", "diverse"):
+            out[f"synth_{c}"] = pd.read_csv(proc / f"synth_{c}.csv", keep_default_na=False)
+    else:
+        out["real_small"] = sample_per_intent(full, sz["real_small_per_intent"], seed)
+        for c in ("naive", "diverse"):
+            pool = pd.read_csv(proc / f"synth_{c}_pool.csv", keep_default_na=False)
+            out[f"synth_{c}"] = sample_per_intent(pool, sz["synth_target_per_intent"], seed)
+    order = ["real_small", "real_matched", "synth_naive", "synth_diverse"]
+    return {k: out[k] for k in order}
 
 
 if __name__ == "__main__":

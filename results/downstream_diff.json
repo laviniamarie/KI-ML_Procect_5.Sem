@@ -1,0 +1,8 @@
+{
+ "diff_diverse_minus_naive": 0.0234,
+ "ci95_low": -0.0315,
+ "ci95_high": 0.0778,
+ "share_boot_diverse_better": 0.786,
+ "seeds_wins_diverse": 4,
+ "n_seeds": 5
+}

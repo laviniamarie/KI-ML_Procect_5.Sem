@@ -91,6 +91,7 @@ def main() -> None:
         print("\nWARNUNG: weniger als", target, "pro Intent:", per_intent[per_intent < target].to_dict())
 
     for cond, d in clean.items():
+        d.drop(columns="reason").to_csv(out_dir / f"synth_{cond}_pool.csv", index=False)  # fuer Seeds in M5
         parts = [d[d["intent"] == i].sample(n=per_intent[i], random_state=seed) for i in intents]
         final = pd.concat(parts).drop(columns="reason").reset_index(drop=True)
         final.to_csv(out_dir / f"synth_{cond}.csv", index=False)
