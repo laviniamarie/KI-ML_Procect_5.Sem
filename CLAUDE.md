@@ -42,4 +42,6 @@ Teil 2 („Iteration 2“, Bank-Szenario): Die Bank reichert ihre wenigen echten
   divers − naiv = +0,023, 95%-KI [−0,03; +0,08], divers besser in 4/5 Seeds → Tendenz, nicht signifikant. Beide Synth < 10 echte/Intent.
   Label-Treue (Prüfer F1 0,95): naiv 79 %, divers 69 %; card_delivery_estimate nur 16 % (beide → als card_arrival erkannt), divers lost_or_stolen 60 % (Persona-Geschichten, Vokabular wie „misplaced/missing“).
 - Roadmap um Teil 2 (M7–M10) erweitert.
-- Nächster Schritt: M6 (Plots + SUMMARY Teil 1, Skript generisch für Teil 2).
+- M6 erledigt (`make plots`, ~2 min wegen UMAP): 6 PNGs in results/figures/, results/examples.md, results/SUMMARY.md (Teil 1). Farben/Labels pro Bedingung in COLORS/LABELS in src/06_plots_summary.py (Teil-2-Bedingungen schon vorbelegt).
+  UMAP-Befund: synthetische Sätze bilden pro Intent eigene „Inseln“ neben den echten.
+- Nächster Schritt: M7 (Teil 2: Few-shot-Prompts + Notebook v2).

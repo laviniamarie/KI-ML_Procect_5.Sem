@@ -37,10 +37,10 @@ Fertig wenn: results/intrinsic_metrics.csv existiert.
 Fertig wenn: results/downstream_f1.csv existiert.
 
 ## M6 – Plots und Zusammenfassung Teil 1
-- [ ] `src/06_plots_summary.py` generisch (Bedingungen aus results-CSVs, Teil 2 läuft später mit)
-- [ ] UMAP (real / naiv / divers), F1-Balken mit KI, Beispieltabelle (3/Bedingung)
-- [ ] Konfusionsmatrix card_arrival vs. card_delivery_estimate, Streudiagramm Vielfalt vs. Realitätsnähe/Abdeckung
-- [ ] results/SUMMARY.md (Teil 1): Ergebnisse, Interpretation, Grenzen
+- [x] `src/06_plots_summary.py` generisch (Bedingungen aus results-CSVs, Teil 2 läuft später mit)
+- [x] UMAP (real / naiv / divers), F1-Balken mit KI, Beispieltabelle (3/Bedingung)
+- [x] Konfusionsmatrix card_arrival vs. card_delivery_estimate, Streudiagramm Vielfalt vs. Realitätsnähe/Abdeckung
+- [x] results/SUMMARY.md (Teil 1): Ergebnisse, Interpretation, Grenzen
 Fertig wenn: folientaugliche PNGs in results/figures/ und SUMMARY Teil 1 stehen.
 
 ---
@@ -93,3 +93,4 @@ Fertig wenn: alle PNGs folientauglich, SUMMARY vollständig.
 - M5: Neue Metrik `coverage` (Abdeckung, in M4/intrinsic_metrics.csv): für jeden echten Trainingssatz die Ähnlichkeit zum nächsten Satz der Bedingung – Gegenstück zur Nähe (`cos_to_real_centroid`), da diese breit gestreute Sets systematisch benachteiligt (Precision vs. Recall). Mit Nutzer abgestimmt.
 - M5: M3 speichert zusätzlich den bereinigten Pool (`synth_*_pool.csv`); pro Seed werden Synth (50/Intent aus Pool) sowie real_small/real_matched neu gezogen. Haupt-Seed 42 = die festen Dateien. Zusätzlich gepaarter Bootstrap für die Differenz divers − naiv.
 - Teil 2 ergänzt (M7–M10, Bank-Szenario, 2×2 + Lernkurve; mit Nutzer abgestimmt): Teil 1 zeigte, dass Vielfalt allein nicht reicht (mehr Abdeckung, aber weniger Label-Treue; beide Synth-Sets < 10 echte/Intent). Die alten optionalen M7-Punkte (gefiltertes Synth-Set, real_small + Synth) gehen in M9 auf. Teil 2 wird nach Kenntnis der Teil-1-Testergebnisse entworfen → transparent als „Iteration 2“.
+- M6: Zusätzliche Grafiken `label_fidelity.png` und `diversity_vs_realism.png` (Zielkonflikt Vielfalt vs. Realitätsnähe); UMAP mit real_matched (50/Intent) statt real_small, damit alle drei Gruppen gleich groß sind. Farben fest pro Bedingung (blau/orange/aqua per Validator geprüft; grau = Referenz).
