@@ -22,8 +22,8 @@ Fertig wenn: CSVs in data/real/ und Beispiele gezeigt.
 Fertig wenn: beide CSVs geprüft in data/synthetic/.
 
 ## M3 – Bereinigen
-- [ ] Duplikate (normalisiert) und kaputte Ausgaben entfernen, Raten loggen
-- [ ] Beide Synth-Sets auf gleiche Größe pro Intent samplen
+- [x] Duplikate (normalisiert) und kaputte Ausgaben entfernen, Raten loggen
+- [x] Beide Synth-Sets auf gleiche Größe pro Intent samplen
 Fertig wenn: bereinigte Sets in data/processed/, results/duplicate_rates.csv existiert.
 
 ## M4 – Intrinsische Metriken
@@ -57,3 +57,5 @@ Fertig wenn: folientaugliche PNGs in results/figures/.
 - Stil „very short and terse“ durch „neutral and matter-of-fact“ ersetzt: widersprach sonst der Längenvorgabe „long“; Kürze steuert allein die Länge.
 - Zusätzlich `synth_raw_outputs.csv` (Rohausgaben pro Aufruf) zur Nachvollziehbarkeit.
 - Parser robuster gemacht (`src/synth_parsing.py`, auch ins Notebook eingebettet): Qwen2.5-3B schrieb die Nummer oft allein in eine Zeile („1\nText“), der alte Parser verwarf diese Sätze (nur 30 naive Sätze). Neu geparst wird lokal aus `synth_raw_outputs.csv` (`make check`), kein neuer Colab-Lauf nötig. Zusätzlich Spalte `truncated` für durch max_new_tokens abgeschnittene letzte Sätze.
+- M3: Heuristik „truncated“ (Satz ohne Schlusszeichen) entfernt – keine Ausgabe erreichte das Token-Limit (max. 333/350 Tokens, per Qwen-Tokenizer geprüft); die Heuristik traf fälschlich gültige Sätze im Stil „ohne Satzzeichen“ und hätte die diverse Bedingung benachteiligt.
+- M3: Neuer Filter „gibberish“ (Vokalanteil < 0,20; Minimum echter Sätze 0,21): Tippfehler-Stil erzeugte 7 unlesbare Sätze. Fast-Duplikate (gleiche erste 5 Wörter) nur gezählt, nicht entfernt.

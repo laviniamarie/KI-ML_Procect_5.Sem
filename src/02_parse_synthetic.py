@@ -19,10 +19,9 @@ def main() -> None:
 
     rows = []
     for _, j in raw.iterrows():
-        for k, (t, trunc) in enumerate(parse_items(j["raw_output"], n)):
+        for k, t in enumerate(parse_items(j["raw_output"], n)):
             rows.append({"text": t, "intent": j["intent"], "condition": j["condition"], "call_id": j["call_id"],
-                         "item_idx": k, "persona": j["persona"], "style": j["style"], "length": j["length"],
-                         "truncated": trunc, "model": j["model"]})
+                         "item_idx": k, "persona": j["persona"], "style": j["style"], "length": j["length"], "model": j["model"]})
     df = pd.DataFrame(rows)
     for cond in ("naive", "diverse"):
         df[df.condition == cond].to_csv(folder / f"synth_{cond}.csv", index=False)
@@ -30,7 +29,6 @@ def main() -> None:
     empty_calls = sum(1 for r in raw["raw_output"] if not parse_items(r, n))
     print(f"{len(raw)} Aufrufe -> {len(df)} Saetze | Aufrufe ohne Saetze: {empty_calls}")
     print("Saetze pro Aufruf:", df.groupby(["condition", "intent", "call_id"]).size().groupby("condition").mean().round(2).to_dict())
-    print("Abgeschnitten (truncated):", df.groupby("condition")["truncated"].sum().to_dict())
 
 
 if __name__ == "__main__":

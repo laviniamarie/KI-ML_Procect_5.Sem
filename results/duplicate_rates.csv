@@ -1,0 +1,3 @@
+condition,n_raw,removed_placeholder,removed_meta,removed_length,removed_non_english,removed_gibberish,removed_test_leak,removed_exact_dup,exact_dup_rate,near_dup_first5_rate,n_clean,n_final
+naive,350,11,0,0,0,0,0,0,0.0,0.2314,339,250
+diverse,345,1,0,0,0,7,0,0,0.0,0.0667,337,250

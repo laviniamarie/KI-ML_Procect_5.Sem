@@ -31,4 +31,6 @@ Uni-Experiment (DHBW, „Vertiefung KI und ML“, 10-min-Präsentation): Liefert
 - M2 erledigt: Qwen2.5-3B-Instruct in Colab, 140 Aufrufe. Referenz = data/synthetic/synth_raw_outputs.csv; synth_naive/diverse.csv werden daraus lokal geparst (`make check` = 02_parse + 02_check; Parser src/synth_parsing.py, auch ins Notebook eingebettet).
   Ergebnis: naive 350, diverse 345 Sätze (1 diverser Aufruf lieferte nur Zahlen), 0 exakte Duplikate, 4 abgeschnitten.
   Auffällig: Synth viel länger als real (naiv 27.5, divers 21.0, real 10.5 Wörter); naiv 36 % beginnen mit Hi/Hello/Dear; 11 naive Sätze mit [Platzhalter]; gleicher Satzanfang (5 Wörter): naiv 80, divers 22.
-- Nächster Schritt: M3 (Bereinigen).
+- M3 erledigt (`make clean`): entfernt naiv 11 Platzhalter; divers 1 Platzhalter + 7 Kauderwelsch. 0 exakte Duplikate, 0 Test-Leaks. Fast-Duplikate (erste 5 Wörter): naiv 23,1 %, divers 6,7 %.
+  data/processed/synth_{naive,diverse}.csv: je 250 (50/Intent). results/duplicate_rates.csv.
+- Nächster Schritt: M4 (intrinsische Metriken).

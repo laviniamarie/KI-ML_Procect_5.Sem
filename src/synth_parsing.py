@@ -14,11 +14,7 @@ _END_PUNCT = tuple(".?!)\"'”")
 
 
 def parse_items(raw, n):
-    """Gibt Liste von (text, truncated) zurueck, hoechstens n Eintraege.
-
-    truncated=True: letzter Eintrag der Ausgabe endet ohne Satzzeichen
-    (vermutlich durch max_new_tokens abgeschnitten) -> wird in M3 entfernt.
-    """
+    """Gibt die ersten n erkannten Eintraege als Liste von Strings zurueck."""
     items, cur = [], None
     for line in str(raw).splitlines():
         s = line.strip()
@@ -35,7 +31,4 @@ def parse_items(raw, n):
         items.append(cur)
     items = [t.strip().strip('"“”').strip() for t in items]
     items = [t for t in items if t]
-    out = [(t, False) for t in items[:n]]
-    if out and len(items) <= n and not items[-1].endswith(_END_PUNCT):
-        out[-1] = (out[-1][0], True)
-    return out
+    return items[:n]

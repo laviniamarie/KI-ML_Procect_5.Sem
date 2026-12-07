@@ -149,10 +149,9 @@ for start in range(0, len(jobs), BATCH_SIZE):
         code(PARSE_SRC + """
 rows = []
 for j in jobs:
-    for k, (t, trunc) in enumerate(parse_items(j["raw_output"], SENTENCES_PER_CALL)):
+    for k, t in enumerate(parse_items(j["raw_output"], SENTENCES_PER_CALL)):
         rows.append({"text": t, "intent": j["intent"], "condition": j["condition"], "call_id": j["call_id"],
-                     "item_idx": k, "persona": j["persona"], "style": j["style"], "length": j["length"],
-                     "truncated": trunc})
+                     "item_idx": k, "persona": j["persona"], "style": j["style"], "length": j["length"]})
 df = pd.DataFrame(rows)
 df["model"] = USED_MODEL
 
