@@ -1,4 +1,7 @@
-"""M2: Pruefung der hochgeladenen Synth-CSVs (Anzahl, Format, Beispiele).
+"""M2/M7: Pruefung der Synth-CSVs aller Bedingungen (Anzahl, Format, Beispiele).
+
+Fuer die Few-shot-Bedingungen (Teil 2) zusaetzlich die Kopierrate: exakte Kopien eines
+real_small-Satzes und Saetze mit denselben ersten 5 Woertern wie ein real_small-Satz.
 
 Aufruf: python src/02_check_synthetic.py [ordner]   (Standard: data/synthetic)
 """
@@ -21,12 +24,18 @@ def main() -> None:
     raw_target = cfg["sizes"]["synth_raw_per_intent"]
     target = cfg["sizes"]["synth_target_per_intent"]
     ok = True
+    real_small = pd.read_csv(path(cfg, "real_dir") / "real_small.csv")
+    norm = lambda s: s.str.lower().str.replace(r"[^\w\s]", "", regex=True).str.split().str.join(" ")
+    real_keys = set(norm(real_small["text"]))
+    real_first5 = set(norm(real_small["text"]).str.split().str[:5].str.join(" "))
 
-    for cond in ("naive", "diverse"):
+    for part, cond in [(p, c) for p, cs in cfg["synth_conditions"].items() for c in cs]:
         f = folder / f"synth_{cond}.csv"
         print(f"\n=== {f.name} ===")
         if not f.exists():
-            print("  FEHLT"); ok = False; continue
+            print("  FEHLT" + (" (Teil 2 noch nicht generiert)" if part == "part2" else ""))
+            ok = ok and part == "part2"
+            continue
         df = pd.read_csv(f, keep_default_na=False)
         missing_cols = [c for c in REQUIRED if c not in df.columns]
         if missing_cols:
@@ -49,12 +58,16 @@ def main() -> None:
         if empty:
             print(f"  Leere Texte: {empty}")
         print(f"  Mittlere Laenge: {df['text'].str.split().str.len().mean():.1f} Woerter")
-        if cond == "diverse":
+        if cond.endswith("fewshot"):
+            keys = norm(df["text"])
+            print(f"  Kopien echter Beispiele: exakt {keys.isin(real_keys).mean():.1%} | "
+                  f"gleiche ersten 5 Woerter {keys.str.split().str[:5].str.join(' ').isin(real_first5).mean():.1%}")
+        if cond.startswith("diverse"):
             print("  Personas genutzt:", df.drop_duplicates(["intent", "call_id"])["persona"].nunique(),
                   "| Stile:", df.drop_duplicates(["intent", "call_id"])["style"].nunique())
         print("  3 Beispiele:")
         for _, r in df.sample(3, random_state=cfg["seed"]).iterrows():
-            extra = f"  [{r.persona} | {r.style} | {r['length']}]" if cond == "diverse" else ""
+            extra = f"  [{r.persona} | {r.style} | {r['length']}]" if cond.startswith("diverse") else ""
             print(f"    - ({r.intent}) {r.text}{extra}")
 
     print("\nERGEBNIS:", "OK" if ok else "bitte Warnungen pruefen")

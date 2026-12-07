@@ -36,6 +36,7 @@ generation:
   sentences_per_call: 5         # gleich fuer naiv und divers
   calls_per_intent: 14          # 14 * 5 = 70 Roh-Saetze pro Intent und Bedingung
   batch_size: 16                # Aufrufe pro GPU-Batch (T4)
+  fewshot_examples: 3           # Teil 2: echte Beispiele (nur aus real_small) pro Aufruf
   diverse:
     personas: [a university student, a retired woman, a self-employed craftsman, a busy parent, a business traveler, a teenager with a first bank account, a non-native English speaker, an elderly man who is not tech-savvy]
     styles: [neutral and matter-of-fact, casual and colloquial, extremely polite and formal, with a few typos and no punctuation, frustrated and impatient, as a direct question]
@@ -59,6 +60,41 @@ prompts:
     Make the {n} requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
 
     Write in English. Return only a numbered list with one request per line, nothing else.
+
+  # --- Teil 2 ("Iteration 2", Bank-Szenario) -------------------------------
+  # = Teil-1-Prompt + genau dieser Block nach der Themenzeile; Rest wortgleich.
+  # {examples}: 3 real_small-Saetze des Intents als "- ..."-Zeilen (gleiche fuer naiv/divers je Aufruf).
+  # diverse_fewshot nutzt dieselbe Persona/Stil/Laenge wie Teil-1-diverse fuer dasselbe (Intent, call_id).
+  fewshot_block: |-
+    Here are some real messages that customers sent about this topic:
+    {examples}
+    Use them only as orientation for what real requests look like. Do not copy them; write new ones.
+  naive_fewshot: |-
+    Write {n} customer requests to a bank about the following topic: {description}
+
+    Here are some real messages that customers sent about this topic:
+    {examples}
+    Use them only as orientation for what real requests look like. Do not copy them; write new ones.
+
+    Write in English. Return only a numbered list with one request per line, nothing else.
+  diverse_fewshot: |-
+    Write {n} customer requests to a bank about the following topic: {description}
+
+    Here are some real messages that customers sent about this topic:
+    {examples}
+    Use them only as orientation for what real requests look like. Do not copy them; write new ones.
+
+    The customer is {persona}.
+    Writing style: {style}.
+    Length of each request: {length}.
+    Make the {n} requests clearly different from each other in wording and sentence structure, and do not start them all the same way.
+
+    Write in English. Return only a numbered list with one request per line, nothing else.
+
+# Synthetische Bedingungen je Teil (Dateien: data/synthetic/synth_<name>.csv)
+synth_conditions:
+  part1: [naive, diverse]
+  part2: [naive_fewshot, diverse_fewshot]
 
 embedding_model: sentence-transformers/all-MiniLM-L6-v2
 

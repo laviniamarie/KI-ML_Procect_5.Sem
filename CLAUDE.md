@@ -44,4 +44,6 @@ Teil 2 („Iteration 2“, Bank-Szenario): Die Bank reichert ihre wenigen echten
 - Roadmap um Teil 2 (M7–M10) erweitert.
 - M6 erledigt (`make plots`, ~2 min wegen UMAP): 6 PNGs in results/figures/, results/examples.md, results/SUMMARY.md (Teil 1). Farben/Labels pro Bedingung in COLORS/LABELS in src/06_plots_summary.py (Teil-2-Bedingungen schon vorbelegt).
   UMAP-Befund: synthetische Sätze bilden pro Intent eigene „Inseln“ neben den echten.
-- Nächster Schritt: M7 (Teil 2: Few-shot-Prompts + Notebook v2).
+- M7 teilweise: Prompts `naive_fewshot`/`diverse_fewshot` + `synth_conditions` in config.yaml; `make notebook` baut auch notebooks/generate_synthetic_colab_v2.ipynb (build_v2 in src/build_colab_notebook.py; Teil-1-Notebook byte-identisch). Smoke-Test ok (Paarung, Attribute = Teil 1, Beispiele nur aus real_small).
+  Wartet auf Upload von synth_naive_fewshot.csv / synth_diverse_fewshot.csv / synth_raw_outputs_v2.csv → dann pullen + `make check`.
+  Für M8 notiert: Markdown-Sternchen (**…**) in Ausgaben entfernen; real_small enthält Label-Rauschen (z. B. card_arrival-Beispiel „What is the expected delivery date for my card?“), das über die Few-shot-Beispiele weitergegeben wird.

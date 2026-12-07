@@ -5,8 +5,9 @@ PY ?= python
 install:
 	pip install -r requirements.txt
 
-notebook:   ## M2: Colab-Notebook aus der Config erzeugen
+notebook:   ## M2/M7: Colab-Notebooks (Teil 1 + Teil 2) aus der Config erzeugen
 	$(PY) src/build_colab_notebook.py
+	$(PY) src/build_colab_notebook.py --part 2
 
 config:
 	$(PY) src/common.py

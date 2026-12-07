@@ -52,9 +52,9 @@ sonst alles identisch (auch Personas/Stile). Gleiche Beispiele für naiv/divers 
 Prompts werden vor dem Colab-Lauf festgelegt und nicht nachjustiert („Iteration 2“).
 
 ## M7 – Teil 2: Prompts & Notebook v2
-- [ ] config.yaml: `prompts.naive_fewshot`, `prompts.diverse_fewshot`, `generation.fewshot_examples: 3`, Liste der Synth-Bedingungen
-- [ ] `build_colab_notebook.py` verallgemeinern: Notebook v2 erzeugt nur die 2 neuen Bedingungen (real_small eingebettet)
-- [ ] Lokaler Smoke-Test (0.5B, CPU), 2–3 Beispiel-Prompts zeigen, README-Anleitung ergänzen
+- [x] config.yaml: `prompts.naive_fewshot`, `prompts.diverse_fewshot`, `generation.fewshot_examples: 3`, Liste der Synth-Bedingungen
+- [x] `build_colab_notebook.py` verallgemeinern: Notebook v2 erzeugt nur die 2 neuen Bedingungen (real_small eingebettet)
+- [x] Lokaler Smoke-Test (0.5B, CPU), 2–3 Beispiel-Prompts zeigen, README-Anleitung ergänzen
 - [ ] Colab-Lauf durch Nutzer, Upload, `make check`
 Fertig wenn: synth_naive_fewshot.csv / synth_diverse_fewshot.csv / synth_raw_outputs_v2.csv geprüft in data/synthetic/.
 
@@ -94,3 +94,4 @@ Fertig wenn: alle PNGs folientauglich, SUMMARY vollständig.
 - M5: M3 speichert zusätzlich den bereinigten Pool (`synth_*_pool.csv`); pro Seed werden Synth (50/Intent aus Pool) sowie real_small/real_matched neu gezogen. Haupt-Seed 42 = die festen Dateien. Zusätzlich gepaarter Bootstrap für die Differenz divers − naiv.
 - Teil 2 ergänzt (M7–M10, Bank-Szenario, 2×2 + Lernkurve; mit Nutzer abgestimmt): Teil 1 zeigte, dass Vielfalt allein nicht reicht (mehr Abdeckung, aber weniger Label-Treue; beide Synth-Sets < 10 echte/Intent). Die alten optionalen M7-Punkte (gefiltertes Synth-Set, real_small + Synth) gehen in M9 auf. Teil 2 wird nach Kenntnis der Teil-1-Testergebnisse entworfen → transparent als „Iteration 2“.
 - M6: Zusätzliche Grafiken `label_fidelity.png` und `diversity_vs_realism.png` (Zielkonflikt Vielfalt vs. Realitätsnähe); UMAP mit real_matched (50/Intent) statt real_small, damit alle drei Gruppen gleich groß sind. Farben fest pro Bedingung (blau/orange/aqua per Validator geprüft; grau = Referenz).
+- M7: diverse_fewshot nutzt exakt dieselbe Persona/Stil/Länge wie Teil-1-diverse für dasselbe (Intent, Aufruf) (aus synth_raw_outputs.csv eingebettet); naive_fewshot und diverse_fewshot erhalten pro Aufruf dieselben 3 Beispiele → jede Zelle des 2×2 unterscheidet sich von ihrem Nachbarn nur in einem Faktor. 02_parse/02_check laufen über `synth_conditions` aus der Config; 02_check zeigt für Few-shot-Bedingungen die Kopierrate (Filter folgt in M8).
