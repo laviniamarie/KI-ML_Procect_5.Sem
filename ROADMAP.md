@@ -27,7 +27,7 @@ Fertig wenn: beide CSVs geprüft in data/synthetic/.
 Fertig wenn: bereinigte Sets in data/processed/, results/duplicate_rates.csv existiert.
 
 ## M4 – Intrinsische Metriken
-- [ ] Mittlere paarweise Cosine-Similarity innerhalb jedes Intents, distinct-2, mittlere Satzlänge
+- [x] Mittlere paarweise Cosine-Similarity innerhalb jedes Intents, distinct-2, mittlere Satzlänge
 Fertig wenn: results/intrinsic_metrics.csv existiert.
 
 ## M5 – Downstream
@@ -59,3 +59,4 @@ Fertig wenn: folientaugliche PNGs in results/figures/.
 - Parser robuster gemacht (`src/synth_parsing.py`, auch ins Notebook eingebettet): Qwen2.5-3B schrieb die Nummer oft allein in eine Zeile („1\nText“), der alte Parser verwarf diese Sätze (nur 30 naive Sätze). Neu geparst wird lokal aus `synth_raw_outputs.csv` (`make check`), kein neuer Colab-Lauf nötig. Zusätzlich Spalte `truncated` für durch max_new_tokens abgeschnittene letzte Sätze.
 - M3: Heuristik „truncated“ (Satz ohne Schlusszeichen) entfernt – keine Ausgabe erreichte das Token-Limit (max. 333/350 Tokens, per Qwen-Tokenizer geprüft); die Heuristik traf fälschlich gültige Sätze im Stil „ohne Satzzeichen“ und hätte die diverse Bedingung benachteiligt.
 - M3: Neuer Filter „gibberish“ (Vokalanteil < 0,20; Minimum echter Sätze 0,21): Tippfehler-Stil erzeugte 7 unlesbare Sätze. Fast-Duplikate (gleiche erste 5 Wörter) nur gezählt, nicht entfernt.
+- M4: Zusätzliche Metrik `cos_to_real_centroid` (Nähe zu echten Trainingssätzen desselben Intents, ohne die eigenen Sätze der Bedingung) – billig und nötig, um Vielfalt von „Realitätsnähe“ zu trennen. Längenkontrolle für distinct-2 (alle Sätze auf 10 Wörter gekürzt) geprüft: Rangfolge bleibt (divers 0,72 > real 0,61 > naiv 0,42).

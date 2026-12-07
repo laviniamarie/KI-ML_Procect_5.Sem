@@ -29,8 +29,11 @@ Uni-Experiment (DHBW, „Vertiefung KI und ML“, 10-min-Präsentation): Liefert
 - M1 erledigt: Banking77 über HF-Standardweg geladen. data/real/: real_train_full (604), real_small (50), test (200 = 40/Intent). Kein train/test-Overlap.
   Auffällig: card_arrival/card_delivery_estimate überlappen inhaltlich schon in den echten Labels (Label-Rauschen).
 - M2 erledigt: Qwen2.5-3B-Instruct in Colab, 140 Aufrufe. Referenz = data/synthetic/synth_raw_outputs.csv; synth_naive/diverse.csv werden daraus lokal geparst (`make check` = 02_parse + 02_check; Parser src/synth_parsing.py, auch ins Notebook eingebettet).
-  Ergebnis: naive 350, diverse 345 Sätze (1 diverser Aufruf lieferte nur Zahlen), 0 exakte Duplikate, 4 abgeschnitten.
+  Ergebnis: naive 350, diverse 345 Sätze (1 diverser Aufruf lieferte nur Zahlen), 0 exakte Duplikate (keine Ausgabe erreichte das Token-Limit).
   Auffällig: Synth viel länger als real (naiv 27.5, divers 21.0, real 10.5 Wörter); naiv 36 % beginnen mit Hi/Hello/Dear; 11 naive Sätze mit [Platzhalter]; gleicher Satzanfang (5 Wörter): naiv 80, divers 22.
 - M3 erledigt (`make clean`): entfernt naiv 11 Platzhalter; divers 1 Platzhalter + 7 Kauderwelsch. 0 exakte Duplikate, 0 Test-Leaks. Fast-Duplikate (erste 5 Wörter): naiv 23,1 %, divers 6,7 %.
   data/processed/synth_{naive,diverse}.csv: je 250 (50/Intent). results/duplicate_rates.csv.
-- Nächster Schritt: M4 (intrinsische Metriken).
+- M4 erledigt (`make metrics`, results/intrinsic_metrics.csv). common.load_conditions() liefert alle Bedingungen (real_matched per Seed aus real_train_full).
+  cos_within_intent: divers 0,56 < real_matched 0,60 < naiv 0,73 | distinct2: divers 0,70 > real 0,63 > naiv 0,46
+  cos_to_real_centroid: real 0,77 > naiv 0,70 > divers 0,64 → divers am vielfältigsten, aber am weitesten weg von echten Daten.
+- Nächster Schritt: M5 (Downstream: TF-IDF+LogReg, Macro-F1, Seeds, Bootstrap, Label-Treue).

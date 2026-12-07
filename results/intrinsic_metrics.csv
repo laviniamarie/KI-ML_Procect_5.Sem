@@ -1,0 +1,5 @@
+condition,n,cos_within_intent,distinct2,cos_to_real_centroid,words_mean,words_std
+real_small,50,0.6356,0.8637,0.7869,11.8,7.4
+real_matched,250,0.6034,0.6333,0.7697,10.6,6.7
+synth_naive,250,0.7281,0.4557,0.698,26.8,6.9
+synth_diverse,250,0.5616,0.6962,0.6428,20.3,9.8
