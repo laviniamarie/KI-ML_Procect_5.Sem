@@ -12,6 +12,8 @@ import pprint
 from common import ROOT, load_config
 
 NB_PATH = ROOT / "notebooks" / "generate_synthetic_colab.ipynb"
+# Parser woertlich aus src/synth_parsing.py einbetten (identisch zu lokal)
+PARSE_SRC = (ROOT / "src" / "synth_parsing.py").read_text(encoding="utf-8") + "\n\n"
 
 
 def md(src: str) -> dict:
@@ -144,30 +146,19 @@ for start in range(0, len(jobs), BATCH_SIZE):
     print(f"{min(start + BATCH_SIZE, len(jobs))}/{len(jobs)} Aufrufe, {time.time() - t0:.0f}s")
 """),
         md("## 6. Ausgaben parsen und prüfen"),
-        code("""
-ITEM_RE = re.compile(r"^\\s*(?:\\d+\\s*[.):]|[-*\\u2022])\\s*(.+?)\\s*$")
-
-def parse_items(raw):
-    items = []
-    for line in raw.splitlines():
-        m = ITEM_RE.match(line)
-        if m:
-            t = m.group(1).strip().strip('"\\u201c\\u201d').strip()
-            if t:
-                items.append(t)
-    return items[:SENTENCES_PER_CALL]
-
+        code(PARSE_SRC + """
 rows = []
 for j in jobs:
-    for k, t in enumerate(parse_items(j["raw_output"])):
+    for k, (t, trunc) in enumerate(parse_items(j["raw_output"], SENTENCES_PER_CALL)):
         rows.append({"text": t, "intent": j["intent"], "condition": j["condition"], "call_id": j["call_id"],
-                     "item_idx": k, "persona": j["persona"], "style": j["style"], "length": j["length"]})
+                     "item_idx": k, "persona": j["persona"], "style": j["style"], "length": j["length"],
+                     "truncated": trunc})
 df = pd.DataFrame(rows)
 df["model"] = USED_MODEL
 
 print("Sätze pro Intent und Bedingung:")
 print(df.groupby(["intent", "condition"]).size().unstack())
-print("\\nAufrufe ohne parsebare Sätze:", sum(1 for j in jobs if not parse_items(j["raw_output"])))
+print("\\nAufrufe ohne parsebare Sätze:", sum(1 for j in jobs if not parse_items(j["raw_output"], SENTENCES_PER_CALL)))
 for cond in ("naive", "diverse"):
     print(f"\\n--- 3 Beispiele {cond} ---")
     for t in df[df.condition == cond].sample(3, random_state=SEED)["text"]:

@@ -14,7 +14,8 @@ config:
 real:        ## M1: echte Daten laden und speichern
 	$(PY) src/01_prepare_real.py
 
-check:       ## M2: hochgeladene Synth-CSVs pruefen
+check:       ## M2: Rohausgaben parsen + Synth-CSVs pruefen
+	$(PY) src/02_parse_synthetic.py
 	$(PY) src/02_check_synthetic.py
 
 clean:       ## M3: Duplikate/kaputte Ausgaben entfernen, gleich gross samplen

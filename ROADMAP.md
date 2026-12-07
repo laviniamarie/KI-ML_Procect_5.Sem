@@ -18,7 +18,7 @@ Fertig wenn: CSVs in data/real/ und Beispiele gezeigt.
 - [x] Prompts (naiv, divers) schreiben, 2–3 Beispiel-Prompts zeigen
 - [x] Eigenständiges Colab-Notebook (kein Repo-Klon), 70 Roh-Sätze pro Intent und Bedingung (lokal mit 0.5B-Modell auf CPU getestet)
 - [x] README-Anleitung: hochladen, GPU, ausführen, CSVs herunterladen, auf GitHub in data/synthetic/ hochladen
-- [ ] Nach Upload: pullen, prüfen (Anzahl, Format, 3 Beispiele pro Bedingung)
+- [x] Nach Upload: pullen, prüfen (Anzahl, Format, 3 Beispiele pro Bedingung)
 Fertig wenn: beide CSVs geprüft in data/synthetic/.
 
 ## M3 – Bereinigen
@@ -56,3 +56,4 @@ Fertig wenn: folientaugliche PNGs in results/figures/.
 - Notebook wird per `make notebook` aus der Config erzeugt (statt Parameter von Hand zu duplizieren) → Config und Notebook können nicht auseinanderlaufen.
 - Stil „very short and terse“ durch „neutral and matter-of-fact“ ersetzt: widersprach sonst der Längenvorgabe „long“; Kürze steuert allein die Länge.
 - Zusätzlich `synth_raw_outputs.csv` (Rohausgaben pro Aufruf) zur Nachvollziehbarkeit.
+- Parser robuster gemacht (`src/synth_parsing.py`, auch ins Notebook eingebettet): Qwen2.5-3B schrieb die Nummer oft allein in eine Zeile („1\nText“), der alte Parser verwarf diese Sätze (nur 30 naive Sätze). Neu geparst wird lokal aus `synth_raw_outputs.csv` (`make check`), kein neuer Colab-Lauf nötig. Zusätzlich Spalte `truncated` für durch max_new_tokens abgeschnittene letzte Sätze.
