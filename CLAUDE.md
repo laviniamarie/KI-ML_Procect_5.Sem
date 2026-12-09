@@ -67,4 +67,5 @@ Teil 2 („Iteration 2“, Bank-Szenario): Die Bank reichert ihre wenigen echten
 - Alle Milestones (M0–M11) erledigt.
 - Präsentation: Plan in `PRESENTATION_PLAN.md` (11 Folien, ≈ 9:15 min, Kernbotschaft, Zahlen mit Quelle, offene Fallstricke wie f1_bars mit Seed-42-Werten und veraltete p2-Titel, Diskussionsfragen). Nächster Schritt: Folien bauen (neuer Chat).- Folien gebaut: `presentation/Praesentation_synthetische_Textdaten.pptx` (12 Folien + Backup B1–B9, Sprechernotizen), Generator `presentation/build_deck.js` (pptxgenjs). Alle Zahlen gegen results/ geprüft (Seed-Mittel).
   Fallstricke behoben: f1_bars.png zeigt jetzt Seed-Mittel + Einzelseeds; p2_f1_augment/p2_mix_ratios/p2_learning_curve/p2_filter-Titel mit „TF-IDF“ (nur diese Funktionen neu gerendert, UMAP/Beispiele unverändert).
+  Überarbeitet: Forschungsfrage = Titelfrage (Folie 3), Vielfalt nur Hypothese; Antwort „Verankerung statt Vielfalt“ auf Folie 10 (frei vs. verankert), 11 und 12; Klassifikator-Abhängigkeit nur Nebenbefund. PRESENTATION_PLAN.md Abschnitt 1 + Fragen 11/12 angepasst.
   Offen (Nutzerin): Name/Kurs/Datum auf Folie 1, Praxisbezug-Satz auf Folie 2.

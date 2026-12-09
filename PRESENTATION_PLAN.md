@@ -28,16 +28,32 @@ Dieses Dokument ist die Übergabe an einen neuen Chat, der die Folien erstellt. 
 
 ---
 
-## 1. Kernbotschaft
+## 1. Forschungsfrage und Kernbotschaft (überarbeitet)
 
-> **Ein Vielfalts-Prompt macht synthetische Trainingsdaten vielfältiger, aber nicht nützlicher. Welche Generierungsart hilft, hängt vom Klassifikator ab. Sicher hilft nur eines: mehr echte Daten.**
+**Forschungsfrage (= freigegebener Titel):** *Wie beeinflusst die Art der LLM-Generierung den Nutzen synthetischer Textdaten für die Textklassifikation?*
+- „Art der Generierung“ = naiver Prompt, Vielfalts-Prompt, beide jeweils mit echten Beispielen im Prompt (Few-Shot), Paraphrase echter Sätze.
+- „Nutzen“ = Macro-F1 auf echten Testdaten; ergänzend Datenqualität (Vielfalt, Nähe zu echten Daten, Label-Treue).
+- **Hypothese (Startpunkt):** Vielfältigere synthetische Daten führen zu einem besseren Klassifikator. → **nicht bestätigt.**
 
-Drei robuste Befunde, gültig bei beiden Klassifikatoren:
-1. Echte Daten schlagen synthetische deutlich, als Ersatz wie als Ergänzung.
-2. Vielfalt ohne Bezug zu echten Daten hilft nicht. Bei Embeddings schadet sie sogar.
-3. Echte Beispiele im Prompt helfen leicht. Kein Gewinn durch synthetische Daten ist statistisch gesichert.
+> **Antwort: Nicht Vielfalt, sondern die Verankerung in echten Daten bestimmt den Nutzen. Frei generierte Daten, ob naiv oder vielfältig, helfen nicht. Mit echten Beispielen oder als Paraphrase helfen sie höchstens leicht. Mehr echte Daten bringen deutlich mehr als jede Generierungsart.**
 
-Ein **nicht robuster** Befund, der als Lehrstück dient: Mit TF-IDF gewinnt Paraphrase, mit Embeddings verschwindet dieser Vorteil.
+Beleg (Δ Macro-F1 zu „nur 10 echte/Intent“, Seed-Mittel; `augment_f1.csv` / `augment_f1_emb.csv`, seeds_mean − real_small):
+
+| Generierungsart | TF-IDF | Embeddings |
+|---|---|---|
+| frei: naiv | −0,032 | −0,003 |
+| frei: divers | −0,004 | −0,024 |
+| verankert: naiv + Beispiele | −0,014 | +0,008 |
+| verankert: divers + Beispiele | +0,001 | −0,001 |
+| verankert: Paraphrase | +0,020 | −0,001 |
+| + 50 weitere echte (Vergleich) | +0,053 | +0,052 |
+
+Drei Aussagen, gültig bei beiden Klassifikatoren:
+1. Frei generierte Daten (naiv, divers) helfen bei keinem Klassifikator (alle Werte ≤ 0).
+2. Alle Gewinne kamen aus verankerten Varianten (nicht: „alle verankerten Varianten helfen“ – naiv + Beispiele ist bei TF-IDF −0,014, Paraphrase bei Embeddings ±0). Auch die Datenqualität ist mit Verankerung besser (Label-Treue beim ähnlichen Paar 16 % → 42–60 %).
+3. Der Einfluss der Generierungsart ist klein gegenüber echten Daten. Kein synthetischer Gewinn ist statistisch gesichert; gesichert ist nur der Gewinn durch echte Daten.
+
+**Nebenbefund (Robustheitsfolie):** Welche verankerte Variante am besten ist, hängt vom Klassifikator ab (TF-IDF: Paraphrase, Embeddings: naiv + Beispiele). Der Nutzen ist keine feste Eigenschaft der Daten → immer mit dem Ziel-Klassifikator testen.
 
 ## 2. Dramaturgie (roter Faden)
 
@@ -348,6 +364,9 @@ Kandidaten. Nur verwenden, was sich verifizieren lässt; maximal 2–3 Quellen a
 8. **„Hätte man die Labels in Banking77 bereinigen sollen?“** Das ähnliche Paar überschneidet sich schon in den echten Daten (z. B. fragen 8 von 40 card_arrival-Testsätzen nach dem Zeitpunkt). Bewusst nicht kuratiert, weil das Testset realistisch bleiben soll.
 9. **„Was würdest du in der Praxis tun?“** Echte Daten sammeln, synthetische höchstens als verankerten Zusatz einsetzen und mit dem Ziel-Klassifikator prüfen. Alternative: ein LLM direkt klassifizieren lassen.
 10. **„Warum filtert ihr die synthetischen Daten nicht einfach?“** Getestet (Backup B4): Ein Prüfer, der nur 50 echte Sätze kennt, wirft bei TF-IDF gerade die neue Information weg. Bei Embeddings hilft er teilweise. Kein einheitliches Bild.
+
+11. **„Ist ‚hängt vom Klassifikator ab‘ nicht eine Ausweich-Antwort auf deine Forschungsfrage?“** Nein. Die Antwort lautet: Verankerung statt Vielfalt. Vom Klassifikator hängt nur ab, welche verankerte Variante am besten ist. Hätte ich nur TF-IDF getestet, hätte ich fälschlich „Paraphrase ist am besten“ verkündet.
+12. **„War deine Frage nicht eigentlich naiv vs. divers?“** Das war meine Ausgangshypothese. Die Forschungsfrage war breiter: wie die Art der Generierung den Nutzen beeinflusst. Weil Vielfalt allein nicht half, habe ich in Iteration 2 weitere Generierungsarten getestet, nach den Hinweisen des Dozenten (Few-Shot, Paraphrase, Mischung mit echten Daten).
 
 ---
 
