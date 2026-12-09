@@ -1,0 +1,348 @@
+text,intent,condition,call_id,item_idx,persona,style,length,model
+When will my card arrive after placing the order a few days ago?,card_arrival,naive_fewshot,0,0,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me when I can expect to receive my newly ordered debit card?,card_arrival,naive_fewshot,0,1,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it usually take to receive a card once ordered?,card_arrival,naive_fewshot,0,2,,,,Qwen/Qwen2.5-3B-Instruct
+Why has my new credit card not been delivered yet?,card_arrival,naive_fewshot,0,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a new debit card last week, what is the estimated delivery time?",card_arrival,naive_fewshot,0,4,,,,Qwen/Qwen2.5-3B-Instruct
+"I'm expecting my new card, but it hasn't arrived. Is there any information on its expected delivery date?",card_arrival,naive_fewshot,1,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I just placed an order for a new card, but it hasn't been delivered yet. Could you please provide an estimated timeline for its arrival?",card_arrival,naive_fewshot,1,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I ordered a new card recently, but it hasn't shown up. Could you let me know when I should expect it?",card_arrival,naive_fewshot,1,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a new card, and I haven't received it yet. Can you tell me where it is or how long it might take to arrive?",card_arrival,naive_fewshot,1,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently applied for a new card, but it's still not here. Do you have any information on when I can expect to receive it?",card_arrival,naive_fewshot,1,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please tell me the estimated delivery date for my recently ordered card?,card_arrival,naive_fewshot,2,0,,,,Qwen/Qwen2.5-3B-Instruct
+Is there any tracking number available for the card I recently applied for?,card_arrival,naive_fewshot,2,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a new card last week, could you inform me about its current status?",card_arrival,naive_fewshot,2,2,,,,Qwen/Qwen2.5-3B-Instruct
+"After ordering my new card, I haven't received it yet. Can you let me know where it is or if there's any update on its delivery?",card_arrival,naive_fewshot,2,3,,,,Qwen/Qwen2.5-3B-Instruct
+How long do you expect it to take for my newly ordered card to be delivered?,card_arrival,naive_fewshot,2,4,,,,Qwen/Qwen2.5-3B-Instruct
+My recently ordered card hasn't shown up in my mailbox. How long should I expect it to take?,card_arrival,naive_fewshot,3,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a new card two weeks ago, but it hasn't arrived yet. Is there anything specific I need to do?",card_arrival,naive_fewshot,3,1,,,,Qwen/Qwen2.5-3B-Instruct
+"My new card was shipped a couple of weeks back, but it's nowhere to be found. When can I expect it to arrive?",card_arrival,naive_fewshot,3,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I just ordered a new card last month, and it hasn't been delivered. Could someone please check on its status?",card_arrival,naive_fewshot,3,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I received a confirmation of my card order almost three weeks ago, but I've yet to receive the card. Is there any update you could provide?",card_arrival,naive_fewshot,3,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please tell me the status of my recently ordered card? It hasn't shown up in the mailbox as expected.,card_arrival,naive_fewshot,4,0,,,,Qwen/Qwen2.5-3B-Instruct
+I recently placed an order for a new card but haven't received it yet. Is there any way to track its delivery?,card_arrival,naive_fewshot,4,1,,,,Qwen/Qwen2.5-3B-Instruct
+My newly ordered card hasn't been delivered by now. I believe it should have arrived two weeks ago. Can you assist me with finding out where it is?,card_arrival,naive_fewshot,4,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Two weeks after ordering, my new card still hasn't reached my address. Is there any possibility to check if it's somewhere along the route?",card_arrival,naive_fewshot,4,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a card a few weeks ago, but it hasn't appeared in my mailbox. How can I check the delivery status?",card_arrival,naive_fewshot,4,4,,,,Qwen/Qwen2.5-3B-Instruct
+When will my card arrive after placing the order last month?,card_arrival,naive_fewshot,5,0,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me if there's any delay in delivering my recently ordered card?,card_arrival,naive_fewshot,5,1,,,,Qwen/Qwen2.5-3B-Instruct
+It was just last week that I placed an order for a new card. How long should I expect to wait before receiving it?,card_arrival,naive_fewshot,5,2,,,,Qwen/Qwen2.5-3B-Instruct
+I placed an order for a new card two weeks ago but haven't received it. Can you assist me with this?,card_arrival,naive_fewshot,5,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a new card two weeks ago, but it hasn't been delivered yet. What can I do to resolve this issue?",card_arrival,naive_fewshot,5,4,,,,Qwen/Qwen2.5-3B-Instruct
+When will my new credit card arrive? I placed the order a couple of weeks ago.,card_arrival,naive_fewshot,6,0,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a way to check the status of my recently ordered card?,card_arrival,naive_fewshot,6,1,,,,Qwen/Qwen2.5-3B-Instruct
+"My application for a new debit card was processed two weeks ago. Where is my card, please?",card_arrival,naive_fewshot,6,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Two weeks have passed since I ordered my new debit card, and I haven't heard anything about it. Can you help me locate my card?",card_arrival,naive_fewshot,6,4,,,,Qwen/Qwen2.5-3B-Instruct
+"When will I receive my new card, or can you check its status?",card_arrival,naive_fewshot,7,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently ordered a new card, but I haven't received it. Could you tell me what's going on?",card_arrival,naive_fewshot,7,1,,,,Qwen/Qwen2.5-3B-Instruct
+My card hasn't been delivered yet. Can you help locate it or update my status?,card_arrival,naive_fewshot,7,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a new card, but it hasn't arrived. What is happening with my order?",card_arrival,naive_fewshot,7,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a new card, but it has not yet been shipped. Can you provide more information on its status?",card_arrival,naive_fewshot,7,4,,,,Qwen/Qwen2.5-3B-Instruct
+I ordered a new card but it hasn't arrived yet. Could you please update me on its status?,card_arrival,naive_fewshot,8,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I'm still waiting for my card, any updates on when it should reach my address?",card_arrival,naive_fewshot,8,1,,,,Qwen/Qwen2.5-3B-Instruct
+My new card order seems delayed. Is there any possibility of tracking its delivery?,card_arrival,naive_fewshot,8,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I recently placed an order for a new card, but haven't received it. Is there any way to track its whereabouts?",card_arrival,naive_fewshot,8,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a new card, and it hasn't shown up yet. Can you help me understand why?",card_arrival,naive_fewshot,8,4,,,,Qwen/Qwen2.5-3B-Instruct
+My card was scheduled to arrive a couple of weeks ago but it hasn't shown up. Is there anything you can do to track its status?,card_arrival,naive_fewshot,9,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a new card two weeks back, but it hasn't been delivered yet. Could you help me find out why?",card_arrival,naive_fewshot,9,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you provide me with an update on the delivery of my recently ordered card?,card_arrival,naive_fewshot,9,2,,,,Qwen/Qwen2.5-3B-Instruct
+"My card application was submitted two weeks ago, and it hasn't arrived. Could you assist in checking the status?",card_arrival,naive_fewshot,9,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I ordered a new card two weeks ago, but it hasn't been sent out yet. When should I expect it to be delivered?",card_arrival,naive_fewshot,9,4,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently placed an order for a new card, but I haven't received it yet. Could you please inform me if there's any tracking information available?",card_arrival,naive_fewshot,10,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I ordered a new card two weeks ago, but it hasn't shown up. Is there a specific reason for the delay, or could someone help me find out where it might be?",card_arrival,naive_fewshot,10,1,,,,Qwen/Qwen2.5-3B-Instruct
+I just got a notification from your system that my new card hasn't been delivered yet. I ordered it two weeks ago. Can you help me understand why?,card_arrival,naive_fewshot,10,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I placed an order for a new card several weeks back, but I haven't gotten it yet. Is there any chance of tracking its whereabouts?",card_arrival,naive_fewshot,10,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I've placed an order for a new card, but it hasn't reached me as of today. Two weeks have passed since placing the order. Is there any way to get more information on its status?",card_arrival,naive_fewshot,10,4,,,,Qwen/Qwen2.5-3B-Instruct
+When will I get my newly ordered card?,card_arrival,naive_fewshot,11,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I placed an order for a new card last week, but it hasn't arrived yet. Can you tell me what's happening?",card_arrival,naive_fewshot,11,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I just received my application confirmation for a new card, but it hasn't been shipped or delivered. Is there any update?",card_arrival,naive_fewshot,11,2,,,,Qwen/Qwen2.5-3B-Instruct
+I placed an order for a new card a few weeks ago. How long do I have to wait before I can expect it to be delivered?,card_arrival,naive_fewshot,11,3,,,,Qwen/Qwen2.5-3B-Instruct
+My new card hasn't arrived since ordering it a month ago. Could you please check on its status?,card_arrival,naive_fewshot,11,4,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently placed an order for a new card, but I haven't received it yet. Could you please tell me why it's taking so long?",card_arrival,naive_fewshot,12,0,,,,Qwen/Qwen2.5-3B-Instruct
+"My new card was ordered last week, can you provide me with an estimated delivery date?",card_arrival,naive_fewshot,12,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a new card, but it hasn't arrived. Is there any way to check the status of my package?",card_arrival,naive_fewshot,12,2,,,,Qwen/Qwen2.5-3B-Instruct
+I've been waiting for my new card for quite some time now. Is there any information on when or if it will be delivered?,card_arrival,naive_fewshot,12,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I just received an order confirmation for a new card, but haven't received it yet. How can I track its current location?",card_arrival,naive_fewshot,12,4,,,,Qwen/Qwen2.5-3B-Instruct
+When is my credit card expected to arrive?,card_arrival,naive_fewshot,13,0,,,,Qwen/Qwen2.5-3B-Instruct
+How can I check the status of my newly ordered card?,card_arrival,naive_fewshot,13,1,,,,Qwen/Qwen2.5-3B-Instruct
+Where is my recently ordered credit card located?,card_arrival,naive_fewshot,13,2,,,,Qwen/Qwen2.5-3B-Instruct
+Can you provide information on when I can expect my new card to be delivered?,card_arrival,naive_fewshot,13,3,,,,Qwen/Qwen2.5-3B-Instruct
+Where is the card that I ordered? It hasn't arrived yet.,card_arrival,naive_fewshot,13,4,,,,Qwen/Qwen2.5-3B-Instruct
+"I've recently applied for a new card, when can I expect it to be delivered to me?",card_delivery_estimate,naive_fewshot,0,0,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please provide an estimate on when I can expect my new card to arrive?,card_delivery_estimate,naive_fewshot,0,1,,,,Qwen/Qwen2.5-3B-Instruct
+When is the estimated delivery time for my card to reach the US address?,card_delivery_estimate,naive_fewshot,0,2,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me when to anticipate receiving my new card?,card_delivery_estimate,naive_fewshot,0,3,,,,Qwen/Qwen2.5-3B-Instruct
+Approximately how many business days will it take for my card to be shipped and arrive?,card_delivery_estimate,naive_fewshot,0,4,,,,Qwen/Qwen2.5-3B-Instruct
+When can I expect my new card to be delivered?,card_delivery_estimate,naive_fewshot,1,0,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it typically take for my card to arrive after application?,card_delivery_estimate,naive_fewshot,1,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you confirm if there is any flexibility in the delivery date?,card_delivery_estimate,naive_fewshot,1,2,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a way to specify preferred delivery dates for the new card?,card_delivery_estimate,naive_fewshot,1,3,,,,Qwen/Qwen2.5-3B-Instruct
+How many business days should I expect to wait for my card to be shipped?,card_delivery_estimate,naive_fewshot,1,4,,,,Qwen/Qwen2.5-3B-Instruct
+I need to know the expected timeframe for receiving my new card.,card_delivery_estimate,naive_fewshot,2,0,,,,Qwen/Qwen2.5-3B-Instruct
+When can I expect the delivery of my replacement credit card?,card_delivery_estimate,naive_fewshot,2,1,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please provide an estimate of how soon I might receive my new credit card?,card_delivery_estimate,naive_fewshot,2,2,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it typically take for my new credit card to be delivered?,card_delivery_estimate,naive_fewshot,2,3,,,,Qwen/Qwen2.5-3B-Instruct
+What is the expected delivery time for my updated card?,card_delivery_estimate,naive_fewshot,2,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you tell me approximately when I should expect my card delivery?,card_delivery_estimate,naive_fewshot,3,0,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a specific timeframe for receiving my new card?,card_delivery_estimate,naive_fewshot,3,1,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it typically take for my card to be delivered?,card_delivery_estimate,naive_fewshot,3,2,,,,Qwen/Qwen2.5-3B-Instruct
+Will my new card arrive before the end of the month?,card_delivery_estimate,naive_fewshot,3,3,,,,Qwen/Qwen2.5-3B-Instruct
+Could you provide an estimated delivery date for my replacement card?,card_delivery_estimate,naive_fewshot,3,4,,,,Qwen/Qwen2.5-3B-Instruct
+I placed an order last week and haven't received my card yet. Could you let me know the estimated delivery time?,card_delivery_estimate,naive_fewshot,4,0,,,,Qwen/Qwen2.5-3B-Instruct
+I am planning a business trip outside the country soon. Can you provide me with the usual timeframe for card delivery to international addresses?,card_delivery_estimate,naive_fewshot,4,1,,,,Qwen/Qwen2.5-3B-Instruct
+Delivery seems to be taking longer than expected. When can I expect to receive my new card?,card_delivery_estimate,naive_fewshot,4,2,,,,Qwen/Qwen2.5-3B-Instruct
+"For personal reasons, my availability is limited to certain weekdays. Is there flexibility in delivery days to accommodate this?",card_delivery_estimate,naive_fewshot,4,3,,,,Qwen/Qwen2.5-3B-Instruct
+I haven't received my new card as stated in my confirmation email. When can I expect it to arrive?,card_delivery_estimate,naive_fewshot,4,4,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a way to expedite the process and get my card sooner?,card_delivery_estimate,naive_fewshot,5,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me when I should expect my card to arrive at my address?,card_delivery_estimate,naive_fewshot,5,2,,,,Qwen/Qwen2.5-3B-Instruct
+How many days does it typically take for the card to reach me after placing the order?,card_delivery_estimate,naive_fewshot,5,3,,,,Qwen/Qwen2.5-3B-Instruct
+Could you provide an estimated delivery date for my new bank card?,card_delivery_estimate,naive_fewshot,5,4,,,,Qwen/Qwen2.5-3B-Instruct
+How many business days should I expect for my card to be shipped and delivered?,card_delivery_estimate,naive_fewshot,6,0,,,,Qwen/Qwen2.5-3B-Instruct
+When can I anticipate receiving my newly issued credit card?,card_delivery_estimate,naive_fewshot,6,1,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please provide an estimate on when I would receive my new debit card?,card_delivery_estimate,naive_fewshot,6,2,,,,Qwen/Qwen2.5-3B-Instruct
+I've placed an order for a new card but haven't received it yet. Can you tell me the expected delivery timeframe?,card_delivery_estimate,naive_fewshot,6,3,,,,Qwen/Qwen2.5-3B-Instruct
+How long typically does it take for a new card to be delivered after ordering online?,card_delivery_estimate,naive_fewshot,6,4,,,,Qwen/Qwen2.5-3B-Instruct
+How many days does it typically take for a new card to arrive by mail?,card_delivery_estimate,naive_fewshot,7,0,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a way to specify a preferred delivery date for my new card?,card_delivery_estimate,naive_fewshot,7,1,,,,Qwen/Qwen2.5-3B-Instruct
+Are there any flexibility options for the delivery dates of my new card?,card_delivery_estimate,naive_fewshot,7,2,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it usually take before the new card arrives after requesting a replacement?,card_delivery_estimate,naive_fewshot,7,3,,,,Qwen/Qwen2.5-3B-Instruct
+Can I choose the delivery day for my new bank card?,card_delivery_estimate,naive_fewshot,7,4,,,,Qwen/Qwen2.5-3B-Instruct
+When can I expect my new card to be shipped and delivered?,card_delivery_estimate,naive_fewshot,8,0,,,,Qwen/Qwen2.5-3B-Instruct
+How many business days does it typically take for the card to arrive after I apply?,card_delivery_estimate,naive_fewshot,8,1,,,,Qwen/Qwen2.5-3B-Instruct
+Is there any option to specify when the new credit card will be delivered?,card_delivery_estimate,naive_fewshot,8,2,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it usually take from application to receiving the physical card?,card_delivery_estimate,naive_fewshot,8,3,,,,Qwen/Qwen2.5-3B-Instruct
+When can I anticipate my new card to be delivered?,card_delivery_estimate,naive_fewshot,8,4,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it typically take for my new card to be delivered?,card_delivery_estimate,naive_fewshot,9,0,,,,Qwen/Qwen2.5-3B-Instruct
+Can you provide an estimated timeline for receiving my replacement card?,card_delivery_estimate,naive_fewshot,9,1,,,,Qwen/Qwen2.5-3B-Instruct
+When should I expect my new debit card to arrive at my address?,card_delivery_estimate,naive_fewshot,9,2,,,,Qwen/Qwen2.5-3B-Instruct
+When can I anticipate getting my new credit card in the mail?,card_delivery_estimate,naive_fewshot,9,3,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a way to expedite the process and know when to expect my new card?,card_delivery_estimate,naive_fewshot,9,4,,,,Qwen/Qwen2.5-3B-Instruct
+Can you provide an estimated timeframe for receiving my new card?,card_delivery_estimate,naive_fewshot,10,1,,,,Qwen/Qwen2.5-3B-Instruct
+When will I likely receive my replacement credit card?,card_delivery_estimate,naive_fewshot,10,2,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a specific timeline for when I should expect my new card?,card_delivery_estimate,naive_fewshot,10,3,,,,Qwen/Qwen2.5-3B-Instruct
+When can I anticipate my card to arrive in the mail?,card_delivery_estimate,naive_fewshot,10,4,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it typically take to receive my new bank card?,card_delivery_estimate,naive_fewshot,11,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently ordered a new card, could you please inform me on when it should arrive?",card_delivery_estimate,naive_fewshot,11,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you give me an idea of when my new card is expected to be delivered?,card_delivery_estimate,naive_fewshot,11,2,,,,Qwen/Qwen2.5-3B-Instruct
+How soon can I anticipate receiving my replacement bank card?,card_delivery_estimate,naive_fewshot,11,3,,,,Qwen/Qwen2.5-3B-Instruct
+When do you usually dispatch and deliver new cards to customers?,card_delivery_estimate,naive_fewshot,11,4,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it typically take for my new card to be delivered to my address in California?,card_delivery_estimate,naive_fewshot,12,0,,,,Qwen/Qwen2.5-3B-Instruct
+Is there any way to specify a preferred date for receiving my newly ordered card by mail?,card_delivery_estimate,naive_fewshot,12,1,,,,Qwen/Qwen2.5-3B-Instruct
+Could you provide an estimate of how soon I can expect to receive my new bank card?,card_delivery_estimate,naive_fewshot,12,2,,,,Qwen/Qwen2.5-3B-Instruct
+When can I anticipate receiving my new credit card after placing the order?,card_delivery_estimate,naive_fewshot,12,3,,,,Qwen/Qwen2.5-3B-Instruct
+How many business days does it usually take for me to get my replacement debit card after submitting the request?,card_delivery_estimate,naive_fewshot,12,4,,,,Qwen/Qwen2.5-3B-Instruct
+Will my new card be delivered within a week?,card_delivery_estimate,naive_fewshot,13,0,,,,Qwen/Qwen2.5-3B-Instruct
+When is the expected delivery time for the new card to my address in Florida?,card_delivery_estimate,naive_fewshot,13,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you provide an estimated delivery time for the new credit card?,card_delivery_estimate,naive_fewshot,13,2,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it usually take to receive the new debit card?,card_delivery_estimate,naive_fewshot,13,3,,,,Qwen/Qwen2.5-3B-Instruct
+Is there any way to expedite the delivery of the new card?,card_delivery_estimate,naive_fewshot,13,4,,,,Qwen/Qwen2.5-3B-Instruct
+I believe my debit card has been misplaced. Could you guide me on how to proceed with reporting it as lost?,lost_or_stolen_card,naive_fewshot,0,0,,,,Qwen/Qwen2.5-3B-Instruct
+Someone stole my credit card. Can you please assist me in blocking it immediately?,lost_or_stolen_card,naive_fewshot,0,1,,,,Qwen/Qwen2.5-3B-Instruct
+My ATM card is missing. What steps should I take to report it as lost?,lost_or_stolen_card,naive_fewshot,0,2,,,,Qwen/Qwen2.5-3B-Instruct
+The bank card I had used at home was taken. How can I proceed with reporting it as stolen?,lost_or_stolen_card,naive_fewshot,0,3,,,,Qwen/Qwen2.5-3B-Instruct
+There's a concern that my debit card may have been compromised. Is it possible to report it as lost?,lost_or_stolen_card,naive_fewshot,0,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I recently had my card stolen during my trip. Could you please assist me in blocking this account right away?",lost_or_stolen_card,naive_fewshot,1,0,,,,Qwen/Qwen2.5-3B-Instruct
+"My ATM card has been reported missing, what should I do?",lost_or_stolen_card,naive_fewshot,1,1,,,,Qwen/Qwen2.5-3B-Instruct
+I misplaced my card while traveling. How can I secure my account immediately?,lost_or_stolen_card,naive_fewshot,1,2,,,,Qwen/Qwen2.5-3B-Instruct
+I've misplaced my bank card. How can I prevent any unauthorized transactions?,lost_or_stolen_card,naive_fewshot,1,3,,,,Qwen/Qwen2.5-3B-Instruct
+"My card went missing last week, and I'm concerned about its security. Can you guide me through blocking it?",lost_or_stolen_card,naive_fewshot,1,4,,,,Qwen/Qwen2.5-3B-Instruct
+I suspect my debit card was stolen. Could you guide me through reporting it?,lost_or_stolen_card,naive_fewshot,2,0,,,,Qwen/Qwen2.5-3B-Instruct
+My credit card has been misplaced. How can I officially report it as lost or stolen?,lost_or_stolen_card,naive_fewshot,2,1,,,,Qwen/Qwen2.5-3B-Instruct
+I had a terrible experience and my purse was stolen. How can I secure my accounts by blocking my cards?,lost_or_stolen_card,naive_fewshot,2,2,,,,Qwen/Qwen2.5-3B-Instruct
+My ATM card was stolen from my bag at the airport. Can you help me report it?,lost_or_stolen_card,naive_fewshot,2,3,,,,Qwen/Qwen2.5-3B-Instruct
+I believe my card has been compromised. Where can I start to block and potentially cancel my account?,lost_or_stolen_card,naive_fewshot,2,4,,,,Qwen/Qwen2.5-3B-Instruct
+"I am unable to locate my bank card, which has been lost.",lost_or_stolen_card,naive_fewshot,3,0,,,,Qwen/Qwen2.5-3B-Instruct
+My purse was stolen yesterday and all of my cards were inside. Can you assist me in blocking these cards and initiating a replacement process?,lost_or_stolen_card,naive_fewshot,3,1,,,,Qwen/Qwen2.5-3B-Instruct
+My card is missing from my wallet. Could you guide me through the steps to secure my account and replace my lost card?,lost_or_stolen_card,naive_fewshot,3,2,,,,Qwen/Qwen2.5-3B-Instruct
+I have misplaced my bank card and suspect it may be stolen. Please advise how to report this and start the process of blocking and replacing my card.,lost_or_stolen_card,naive_fewshot,3,3,,,,Qwen/Qwen2.5-3B-Instruct
+"My card has disappeared from my bag, and I believe it might have been taken by someone else. What are the procedures I need to follow to block this card and obtain a new one?",lost_or_stolen_card,naive_fewshot,3,4,,,,Qwen/Qwen2.5-3B-Instruct
+My ATM card has been misplaced. Can you assist me with blocking it?,lost_or_stolen_card,naive_fewshot,4,0,,,,Qwen/Qwen2.5-3B-Instruct
+I suspect my credit card has been stolen. How should I proceed?,lost_or_stolen_card,naive_fewshot,4,1,,,,Qwen/Qwen2.5-3B-Instruct
+Lost my debit card. What steps do I need to take to secure my account?,lost_or_stolen_card,naive_fewshot,4,2,,,,Qwen/Qwen2.5-3B-Instruct
+My card has vanished from my wallet. Please guide me on blocking it.,lost_or_stolen_card,naive_fewshot,4,3,,,,Qwen/Qwen2.5-3B-Instruct
+My bank card has disappeared. How can I prevent unauthorized use?,lost_or_stolen_card,naive_fewshot,4,4,,,,Qwen/Qwen2.5-3B-Instruct
+I fear my debit card might have been stolen. Can you guide me on how to proceed with reporting it?,lost_or_stolen_card,naive_fewshot,5,0,,,,Qwen/Qwen2.5-3B-Instruct
+My credit card has vanished. How can I block it and secure my account?,lost_or_stolen_card,naive_fewshot,5,1,,,,Qwen/Qwen2.5-3B-Instruct
+I've misplaced my ATM card. Could you please assist me in blocking it?,lost_or_stolen_card,naive_fewshot,5,2,,,,Qwen/Qwen2.5-3B-Instruct
+My bank card is nowhere to be found. What steps should I take to protect my financial information?,lost_or_stolen_card,naive_fewshot,5,3,,,,Qwen/Qwen2.5-3B-Instruct
+I suspect my credit card was taken. Can you help me block it and prevent any misuse?,lost_or_stolen_card,naive_fewshot,5,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I urgently need assistance as I recently found out that my bank card has been misplaced. Could you please guide me on how to proceed with reporting it missing?",lost_or_stolen_card,naive_fewshot,6,0,,,,Qwen/Qwen2.5-3B-Instruct
+I am experiencing an issue with my bank card. It seems to have vanished. Can you provide me with the steps to take to secure it by blocking it?,lost_or_stolen_card,naive_fewshot,6,1,,,,Qwen/Qwen2.5-3B-Instruct
+My bank card has gone missing and I am in need of your immediate help to prevent any unauthorized transactions. How can I block my account until it's recovered?,lost_or_stolen_card,naive_fewshot,6,2,,,,Qwen/Qwen2.5-3B-Instruct
+I misplaced my bank card and now fear someone might misuse it. Can you assist me in blocking my account pending recovery?,lost_or_stolen_card,naive_fewshot,6,3,,,,Qwen/Qwen2.5-3B-Instruct
+My wallet was picked up by a stranger and now I realize my bank card is inside. I would appreciate your support in blocking my account while I look for another one.,lost_or_stolen_card,naive_fewshot,6,4,,,,Qwen/Qwen2.5-3B-Instruct
+I have misplaced my credit card. Can you please assist me in blocking it?,lost_or_stolen_card,naive_fewshot,7,0,,,,Qwen/Qwen2.5-3B-Instruct
+My debit card is no longer in my possession. How do I proceed to block it?,lost_or_stolen_card,naive_fewshot,7,1,,,,Qwen/Qwen2.5-3B-Instruct
+I suspect my debit card may have been stolen. Could you guide me on how to block it?,lost_or_stolen_card,naive_fewshot,7,2,,,,Qwen/Qwen2.5-3B-Instruct
+My credit card seems to be missing. What steps should I take to secure it?,lost_or_stolen_card,naive_fewshot,7,3,,,,Qwen/Qwen2.5-3B-Instruct
+My ATM card was likely taken by someone else. How can I block or freeze it?,lost_or_stolen_card,naive_fewshot,7,4,,,,Qwen/Qwen2.5-3B-Instruct
+I have recently misplaced my bank card. Can you assist me in blocking it?,lost_or_stolen_card,naive_fewshot,8,0,,,,Qwen/Qwen2.5-3B-Instruct
+My card vanished from my wallet. How do I proceed to secure it?,lost_or_stolen_card,naive_fewshot,8,1,,,,Qwen/Qwen2.5-3B-Instruct
+My debit card is nowhere to be found. Can you guide me on how to block it?,lost_or_stolen_card,naive_fewshot,8,2,,,,Qwen/Qwen2.5-3B-Instruct
+My credit card has disappeared. Could you please help me block it?,lost_or_stolen_card,naive_fewshot,8,3,,,,Qwen/Qwen2.5-3B-Instruct
+I suspect my ATM card might have been stolen. What steps should I take?,lost_or_stolen_card,naive_fewshot,8,4,,,,Qwen/Qwen2.5-3B-Instruct
+I suspect my debit card has been misplaced during my recent trip. Could you assist me in blocking this card please?,lost_or_stolen_card,naive_fewshot,9,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm worried my credit card might be stolen. How can I report my card as lost or stolen?,lost_or_stolen_card,naive_fewshot,9,1,,,,Qwen/Qwen2.5-3B-Instruct
+"My wallet was stolen yesterday, and my card inside is missing. Can someone help me block this card urgently?",lost_or_stolen_card,naive_fewshot,9,2,,,,Qwen/Qwen2.5-3B-Instruct
+I believe my ATM card was taken from my purse. How should I proceed to have it blocked?,lost_or_stolen_card,naive_fewshot,9,3,,,,Qwen/Qwen2.5-3B-Instruct
+I misplaced my ID today and found out my debit card is gone too. How do I report my card as lost?,lost_or_stolen_card,naive_fewshot,9,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Dear Customer Service, I have recently misplaced my debit card. Could you please assist me with blocking it immediately?",lost_or_stolen_card,naive_fewshot,10,0,,,,Qwen/Qwen2.5-3B-Instruct
+Help! My credit card is missing from my wallet. Can you please help me block it?,lost_or_stolen_card,naive_fewshot,10,1,,,,Qwen/Qwen2.5-3B-Instruct
+I can't seem to locate my ATM card anywhere. Would you be able to block it for me?,lost_or_stolen_card,naive_fewshot,10,2,,,,Qwen/Qwen2.5-3B-Instruct
+I'm afraid my credit card has been misplaced. Can you guide me on how to block it?,lost_or_stolen_card,naive_fewshot,10,3,,,,Qwen/Qwen2.5-3B-Instruct
+I recently discovered that my debit card is missing. How can I go about blocking it?,lost_or_stolen_card,naive_fewshot,10,4,,,,Qwen/Qwen2.5-3B-Instruct
+I believe my debit card is missing. Can you assist me in blocking it?,lost_or_stolen_card,naive_fewshot,11,0,,,,Qwen/Qwen2.5-3B-Instruct
+My credit card seems to be missing. Could you please guide me on how to block it?,lost_or_stolen_card,naive_fewshot,11,1,,,,Qwen/Qwen2.5-3B-Instruct
+I haven't been able to locate my ID and card together. Is it possible to block my account?,lost_or_stolen_card,naive_fewshot,11,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Unfortunately, my card has gone missing. Can you help me secure my account by blocking my card?",lost_or_stolen_card,naive_fewshot,11,3,,,,Qwen/Qwen2.5-3B-Instruct
+I have misplaced my ATM card. What steps do I need to take to block it?,lost_or_stolen_card,naive_fewshot,11,4,,,,Qwen/Qwen2.5-3B-Instruct
+I urgently need assistance. My credit card seems to have been misplaced. Can you guide me on how to proceed?,lost_or_stolen_card,naive_fewshot,12,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Please help, I can't locate my debit card. How should I proceed to secure my account?",lost_or_stolen_card,naive_fewshot,12,1,,,,Qwen/Qwen2.5-3B-Instruct
+My bank card is nowhere to be found. Can you assist me with reporting it as lost or stolen?,lost_or_stolen_card,naive_fewshot,12,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I am experiencing an issue where I cannot find my ATM card. What steps should I take to secure my funds?",lost_or_stolen_card,naive_fewshot,12,3,,,,Qwen/Qwen2.5-3B-Instruct
+I have lost my debit card. Could you provide instructions on how to report it as stolen or blocked?,lost_or_stolen_card,naive_fewshot,12,4,,,,Qwen/Qwen2.5-3B-Instruct
+"I have misplaced my bank card, can you assist me with blocking it?",lost_or_stolen_card,naive_fewshot,13,0,,,,Qwen/Qwen2.5-3B-Instruct
+Please help! My card is missing and needs to be blocked immediately.,lost_or_stolen_card,naive_fewshot,13,1,,,,Qwen/Qwen2.5-3B-Instruct
+My card is nowhere to be found. Can you please block it?,lost_or_stolen_card,naive_fewshot,13,2,,,,Qwen/Qwen2.5-3B-Instruct
+I've lost my bank card and need to report it right away.,lost_or_stolen_card,naive_fewshot,13,3,,,,Qwen/Qwen2.5-3B-Instruct
+Lost my debit card! Can you help me block it?,lost_or_stolen_card,naive_fewshot,13,4,,,,Qwen/Qwen2.5-3B-Instruct
+Can you clarify which exchange rate is used when converting between different currencies?,exchange_rate,naive_fewshot,0,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm interested in knowing more about the exchange rate that banks use for international transactions.,exchange_rate,naive_fewshot,0,1,,,,Qwen/Qwen2.5-3B-Instruct
+Could you provide details on how the interbank exchange rate is calculated and applied?,exchange_rate,naive_fewshot,0,2,,,,Qwen/Qwen2.5-3B-Instruct
+Please explain the process behind determining the exchange rate for currency conversions.,exchange_rate,naive_fewshot,0,3,,,,Qwen/Qwen2.5-3B-Instruct
+What is the specific exchange rate that is utilized for currency exchanges between different currencies?,exchange_rate,naive_fewshot,0,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please provide more details on the exchange rates used by your bank?,exchange_rate,naive_fewshot,1,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm curious about how your bank calculates and displays exchange rates.,exchange_rate,naive_fewshot,1,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you clarify the source of the interbank exchange rate that my transactions use?,exchange_rate,naive_fewshot,1,2,,,,Qwen/Qwen2.5-3B-Instruct
+How do you determine the exchange rates when converting currencies for my account?,exchange_rate,naive_fewshot,1,3,,,,Qwen/Qwen2.5-3B-Instruct
+What factors influence the exchange rates shown on my bank statement?,exchange_rate,naive_fewshot,1,4,,,,Qwen/Qwen2.5-3B-Instruct
+Can you provide more information on the interbank exchange rate used by your bank?,exchange_rate,naive_fewshot,2,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm interested in knowing the specific exchange rate formula your bank uses for currency conversions.,exchange_rate,naive_fewshot,2,1,,,,Qwen/Qwen2.5-3B-Instruct
+What factors does your bank consider when setting its exchange rates?,exchange_rate,naive_fewshot,2,2,,,,Qwen/Qwen2.5-3B-Instruct
+Could you share the methodology behind the exchange rates your bank applies to different transactions?,exchange_rate,naive_fewshot,2,3,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a particular interbank or market-driven exchange rate that your bank follows for all currency conversions?,exchange_rate,naive_fewshot,2,4,,,,Qwen/Qwen2.5-3B-Instruct
+What is the current exchange rate used for conversions?,exchange_rate,naive_fewshot,3,0,,,,Qwen/Qwen2.5-3B-Instruct
+Can you provide more details on your exchange rate methodology?,exchange_rate,naive_fewshot,3,1,,,,Qwen/Qwen2.5-3B-Instruct
+What factors do you consider when determining the exchange rate?,exchange_rate,naive_fewshot,3,2,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a specific rate that is applied during transactions?,exchange_rate,naive_fewshot,3,3,,,,Qwen/Qwen2.5-3B-Instruct
+Could you explain the calculation behind the exchange rates?,exchange_rate,naive_fewshot,3,4,,,,Qwen/Qwen2.5-3B-Instruct
+Can you please provide details on the current currency conversion rate?,exchange_rate,naive_fewshot,4,0,,,,Qwen/Qwen2.5-3B-Instruct
+I would appreciate it if you could share the latest exchange rate for conversions.,exchange_rate,naive_fewshot,4,1,,,,Qwen/Qwen2.5-3B-Instruct
+Could you tell me what exchange rate is being applied when converting currencies?,exchange_rate,naive_fewshot,4,2,,,,Qwen/Qwen2.5-3B-Instruct
+Kindly inform me of the specific exchange rate used for currency transactions.,exchange_rate,naive_fewshot,4,3,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a particular exchange rate that is typically used for conversions into different currencies?,exchange_rate,naive_fewshot,4,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please provide the exchange rate used for currency conversions?,exchange_rate,naive_fewshot,5,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm curious to know how the exchange rates are determined.,exchange_rate,naive_fewshot,5,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you share the current exchange rate for my transaction?,exchange_rate,naive_fewshot,5,2,,,,Qwen/Qwen2.5-3B-Instruct
+What method do you use to set the exchange rates?,exchange_rate,naive_fewshot,5,3,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a specific formula or source you refer to for determining exchange rates?,exchange_rate,naive_fewshot,5,4,,,,Qwen/Qwen2.5-3B-Instruct
+What method do you use to calculate currency conversion rates?,exchange_rate,naive_fewshot,6,0,,,,Qwen/Qwen2.5-3B-Instruct
+Can you explain how you determine the exchange rates for my transactions?,exchange_rate,naive_fewshot,6,1,,,,Qwen/Qwen2.5-3B-Instruct
+I need information on the methodology behind choosing the exchange rates.,exchange_rate,naive_fewshot,6,2,,,,Qwen/Qwen2.5-3B-Instruct
+Could you share how your system identifies and applies the latest exchange rates?,exchange_rate,naive_fewshot,6,3,,,,Qwen/Qwen2.5-3B-Instruct
+Please provide details on the factors considered when setting the exchange rates.,exchange_rate,naive_fewshot,6,4,,,,Qwen/Qwen2.5-3B-Instruct
+Can you please explain how you determine the exchange rates for different currencies?,exchange_rate,naive_fewshot,7,0,,,,Qwen/Qwen2.5-3B-Instruct
+What method do you use to calculate the exchange rates for currency conversions?,exchange_rate,naive_fewshot,7,1,,,,Qwen/Qwen2.5-3B-Instruct
+Could you share the formula or source from which you derive the exchange rates?,exchange_rate,naive_fewshot,7,2,,,,Qwen/Qwen2.5-3B-Instruct
+I noticed you offer different exchange rates for various transactions. How is this determined?,exchange_rate,naive_fewshot,7,3,,,,Qwen/Qwen2.5-3B-Instruct
+What factors influence the exchange rates provided by your bank?,exchange_rate,naive_fewshot,7,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please provide me with the exchange rate formula or source used by your bank?,exchange_rate,naive_fewshot,8,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm looking to understand the basis upon which your exchange rates are determined.,exchange_rate,naive_fewshot,8,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you share the methodology and sources you use to calculate your exchange rates?,exchange_rate,naive_fewshot,8,2,,,,Qwen/Qwen2.5-3B-Instruct
+What factors influence the exchange rates that your bank uses for currency conversions?,exchange_rate,naive_fewshot,8,3,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a specific formula or set of criteria used to determine the conversion rates for different currencies?,exchange_rate,naive_fewshot,8,4,,,,Qwen/Qwen2.5-3B-Instruct
+Can you please provide me with the specific exchange rate used for currency conversions?,exchange_rate,naive_fewshot,9,0,,,,Qwen/Qwen2.5-3B-Instruct
+Could you tell me what exchange rate my transactions will be based on?,exchange_rate,naive_fewshot,9,1,,,,Qwen/Qwen2.5-3B-Instruct
+What is the exchange rate you apply for international transfers?,exchange_rate,naive_fewshot,9,2,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a particular exchange rate you use when converting different currencies?,exchange_rate,naive_fewshot,9,3,,,,Qwen/Qwen2.5-3B-Instruct
+Can you give me an idea of the foreign exchange rate I should expect?,exchange_rate,naive_fewshot,9,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please clarify the specific currency conversion rate method you use?,exchange_rate,naive_fewshot,10,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm curious about how the exchange rates you offer compare to those available from other banks.,exchange_rate,naive_fewshot,10,1,,,,Qwen/Qwen2.5-3B-Instruct
+Our accountant would appreciate understanding the basis behind the currency conversion rates.,exchange_rate,naive_fewshot,10,2,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a particular formula or standard that your bank uses for these conversions?,exchange_rate,naive_fewshot,10,3,,,,Qwen/Qwen2.5-3B-Instruct
+Can you provide more information on the methodology used to determine the currency exchange rates?,exchange_rate,naive_fewshot,10,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please clarify what formula or method your bank uses to determine foreign currency exchange rates?,exchange_rate,naive_fewshot,11,0,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a specific benchmark or industry standard that influences the exchange rates offered by your bank?,exchange_rate,naive_fewshot,11,1,,,,Qwen/Qwen2.5-3B-Instruct
+I need information on the interbank exchange rate and how it affects the rates I receive when exchanging currencies.,exchange_rate,naive_fewshot,11,2,,,,Qwen/Qwen2.5-3B-Instruct
+Could you provide more details on the process your bank follows to calculate exchange rates for different currencies?,exchange_rate,naive_fewshot,11,3,,,,Qwen/Qwen2.5-3B-Instruct
+I'm interested in understanding the factors that determine the foreign exchange rates given to customers by your bank.,exchange_rate,naive_fewshot,11,4,,,,Qwen/Qwen2.5-3B-Instruct
+Can you please tell me the specific exchange rate applied during currency conversions?,exchange_rate,naive_fewshot,12,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm curious about the foreign exchange rate that my transactions will use.,exchange_rate,naive_fewshot,12,1,,,,Qwen/Qwen2.5-3B-Instruct
+Where can I find out the exact exchange rate that will be used for my upcoming currency conversion?,exchange_rate,naive_fewshot,12,2,,,,Qwen/Qwen2.5-3B-Instruct
+Could you clarify which exchange rate is utilized for converting different currencies in my account?,exchange_rate,naive_fewshot,12,3,,,,Qwen/Qwen2.5-3B-Instruct
+What is the exchange rate that will be applied when I transfer money from my account into another currency?,exchange_rate,naive_fewshot,12,4,,,,Qwen/Qwen2.5-3B-Instruct
+Can you please tell me what exchange rate your bank uses for currency conversions?,exchange_rate,naive_fewshot,13,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm curious about the exchange rate used by your bank for international transactions. Could you provide more information on that?,exchange_rate,naive_fewshot,13,1,,,,Qwen/Qwen2.5-3B-Instruct
+How does your bank calculate and display the exchange rate for currency conversions?,exchange_rate,naive_fewshot,13,2,,,,Qwen/Qwen2.5-3B-Instruct
+Would it be possible to share with me the formula or method behind the exchange rates used by your banking platform?,exchange_rate,naive_fewshot,13,3,,,,Qwen/Qwen2.5-3B-Instruct
+Could you explain the process your bank follows to determine the exchange rate for foreign currency transactions?,exchange_rate,naive_fewshot,13,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I've been unable to complete a top-up to my account. Could someone assist me with this issue?",top_up_failed,naive_fewshot,0,0,,,,Qwen/Qwen2.5-3B-Instruct
+My recent attempt to add funds to my account failed. I'm wondering if there's any information you can provide to help resolve this.,top_up_failed,naive_fewshot,0,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently tried to top up my card, but the transaction was declined. Is there anything specific I need to do correctly for the top-up to go through?",top_up_failed,naive_fewshot,0,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently attempted to add funds to my account, but the process did not succeed. Can you guide me on what might be causing this problem?",top_up_failed,naive_fewshot,0,3,,,,Qwen/Qwen2.5-3B-Instruct
+I'm having trouble completing a top-up to my account. Could you check if there's an issue with my account balance or any recent changes that might affect this?,top_up_failed,naive_fewshot,0,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Can you assist me with the issue where my top-up attempt did not go through? I tried using both online banking and at an ATM, but neither method succeeded.",top_up_failed,naive_fewshot,1,0,,,,Qwen/Qwen2.5-3B-Instruct
+I encountered a problem while trying to add funds to my account. It seems to have failed each time I attempted it. What could be causing this issue?,top_up_failed,naive_fewshot,1,1,,,,Qwen/Qwen2.5-3B-Instruct
+I'm having trouble with adding money to my account. The transaction has not been completed successfully either via internet banking or by cash depositing. Would you be able to help me resolve this?,top_up_failed,naive_fewshot,1,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Recently, I attempted to top up my account but the transaction was declined. I’m confused because other methods still work fine. Could you provide guidance on what might be the issue?",top_up_failed,naive_fewshot,1,3,,,,Qwen/Qwen2.5-3B-Instruct
+I’ve been trying to add money to my account multiple times but it’s failing each time. Is there something specific I need to do differently to ensure the top-up goes through smoothly?,top_up_failed,naive_fewshot,1,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Dear Support Team, I've been trying to add funds to my account today, but the transaction keeps failing. Could you assist me with this issue or suggest any solutions?",top_up_failed,naive_fewshot,2,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, I recently attempted to top up my account, but my transaction was denied. Is there something specific I need to do differently to successfully complete this process?",top_up_failed,naive_fewshot,2,1,,,,Qwen/Qwen2.5-3B-Instruct
+My attempt to add money to my account through your service has repeatedly failed. Is this a temporary glitch or do I need to provide additional information before the transaction can be processed?,top_up_failed,naive_fewshot,2,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I'm encountering issues with adding funds to my account. Has this happened to other customers too, or is my recent transaction unique in this regard?",top_up_failed,naive_fewshot,2,3,,,,Qwen/Qwen2.5-3B-Instruct
+Trying to top up my account has become frustrating due to unsuccessful attempts. Is there a different method I can use to safely transfer funds into my account?,top_up_failed,naive_fewshot,2,4,,,,Qwen/Qwen2.5-3B-Instruct
+I'm experiencing issues with adding funds to my account. It seems like my top-up attempt has been declined.,top_up_failed,naive_fewshot,3,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I tried to add money to my account today, but the transaction was refused. Could you provide more information on why this didn't work?",top_up_failed,naive_fewshot,3,1,,,,Qwen/Qwen2.5-3B-Instruct
+My recent attempt to deposit funds into my account failed. Is there any reason you could share for this failure?,top_up_failed,naive_fewshot,3,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I've attempted to top up my account, but it's not working. Would you be able to explain why this transaction was declined?",top_up_failed,naive_fewshot,3,3,,,,Qwen/Qwen2.5-3B-Instruct
+"There appears to be an issue with adding funds to my account. When I tried to top up, the request was rejected. Could you assist me in understanding what went wrong?",top_up_failed,naive_fewshot,3,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I'm having trouble adding funds to my account today. It seems I can add money successfully via another method, but the top-up isn't working. Is there a specific issue you think might be causing this problem?",top_up_failed,naive_fewshot,4,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I noticed my attempt to top up my debit card failed. My previous attempts using the same method were successful, but this time it didn't go through. Could there be a temporary glitch in the system that's affecting the top-up function?",top_up_failed,naive_fewshot,4,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I'm experiencing an issue where my top-up attempt has failed, but I've had no problem doing it before. Can you explain why this top-up wouldn't go through?",top_up_failed,naive_fewshot,4,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, my most recent attempt to top up my account through the app ended in failure, even though I've been able to do so without issues previously. Could you investigate why this failed top-up happened?",top_up_failed,naive_fewshot,4,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I'm unable to add funds to my account right now, although I usually manage to do it successfully. Is the top-up process facing any technical difficulties or could there be something wrong with the operation?",top_up_failed,naive_fewshot,4,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I recently tried to add money to my account, but the transaction failed. Could you assist me in resolving this issue?",top_up_failed,naive_fewshot,5,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I was attempting to top up my balance but encountered an error. Everything else seems to be working fine, except for this specific transaction. Can you tell me what might have caused it to fail?",top_up_failed,naive_fewshot,5,1,,,,Qwen/Qwen2.5-3B-Instruct
+"When I tried to deposit funds into my account today, it didn't go through successfully. Is there something specific I need to check or do differently next time?",top_up_failed,naive_fewshot,5,2,,,,Qwen/Qwen2.5-3B-Instruct
+My attempt to top up my account just now did not complete. I'm wondering if you could help me understand why this happened and how I can resolve it?,top_up_failed,naive_fewshot,5,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I tried to put additional funds into my account but received a notification that the top-up failed. If you could provide any insights or solutions, that would be greatly appreciated.",top_up_failed,naive_fewshot,5,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I'm having trouble adding funds to my account this morning. It didn't work when I tried, but it did last time I attempted. Is there something specific I need to do differently?",top_up_failed,naive_fewshot,6,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi there, I just tried to deposit money into my account, but it didn't go through. Earlier today, it worked fine, so I'm not sure what's causing this issue.",top_up_failed,naive_fewshot,6,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you explain why my recent attempt to add funds to my account failed?,top_up_failed,naive_fewshot,6,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Good day, I have been trying to deposit money into my account, but the process is failing. It worked perfectly yesterday, so I don't understand why it's not working now.",top_up_failed,naive_fewshot,6,3,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I've been attempting to add funds to my account, but the transaction keeps failing. However, I managed to successfully deposit money just moments ago. What could be the problem?",top_up_failed,naive_fewshot,6,4,,,,Qwen/Qwen2.5-3B-Instruct
+I'm having trouble adding funds to my account today. My card was declined during the process. Could you provide an explanation for this issue?,top_up_failed,naive_fewshot,7,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Earlier today, I tried to add money to my account but the transaction failed. It worked before when I used a different method. Is there any specific reason for this failure?",top_up_failed,naive_fewshot,7,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently attempted to top up my account using a debit card, but the transaction did not go through. Would you be able to clarify what caused this to happen?",top_up_failed,naive_fewshot,7,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I tried to add funds to my account, but unfortunately, my card was declined. Is there any specific information you could provide regarding this issue?",top_up_failed,naive_fewshot,7,3,,,,Qwen/Qwen2.5-3B-Instruct
+"Recently, I tried to top up my account by card but the transaction did not succeed. Could you help me understand why this happened?",top_up_failed,naive_fewshot,7,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please explain why my recent attempt to add money to my account failed?,top_up_failed,naive_fewshot,8,0,,,,Qwen/Qwen2.5-3B-Instruct
+"When I tried to top-up using my debit card, it got declined. Could you clarify the issue?",top_up_failed,naive_fewshot,8,1,,,,Qwen/Qwen2.5-3B-Instruct
+I keep encountering issues when trying to transfer funds to add to my account. What might be causing these problems?,top_up_failed,naive_fewshot,8,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I attempted to deposit money into my account today, but the process didn't complete successfully. Is there an error on my part?",top_up_failed,naive_fewshot,8,3,,,,Qwen/Qwen2.5-3B-Instruct
+My recent attempt at adding funds to my account through my checking account was unsuccessful. Would you be able to help diagnose the problem?,top_up_failed,naive_fewshot,8,4,,,,Qwen/Qwen2.5-3B-Instruct
+My recent top-up attempt has been unsuccessful. Could you assist in understanding what might have gone wrong?,top_up_failed,naive_fewshot,9,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Why did my top-up fail? There were no issues when attempting the transaction before, so I'm not sure what changed.",top_up_failed,naive_fewshot,9,1,,,,Qwen/Qwen2.5-3B-Instruct
+I just received an error message saying my top-up failed. Would you be able to provide details on why this is happening?,top_up_failed,naive_fewshot,9,2,,,,Qwen/Qwen2.5-3B-Instruct
+My card was declined during a top-up process. Could you help explain if there are any specific rules or actions my side needs to take before successfully adding funds?,top_up_failed,naive_fewshot,9,3,,,,Qwen/Qwen2.5-3B-Instruct
+"This morning, my top-up process ended in failure. Could you provide information on what caused this issue and what steps I should consider taking to resolve it?",top_up_failed,naive_fewshot,9,4,,,,Qwen/Qwen2.5-3B-Instruct
+I keep receiving errors when attempting to add funds to my account. Could you help me understand why it's not working?,top_up_failed,naive_fewshot,10,0,,,,Qwen/Qwen2.5-3B-Instruct
+My recent attempt to top up failed. Can you provide any information on why this happened?,top_up_failed,naive_fewshot,10,1,,,,Qwen/Qwen2.5-3B-Instruct
+There seems to be an issue with my top-up transaction. Could you assist me in resolving this?,top_up_failed,naive_fewshot,10,2,,,,Qwen/Qwen2.5-3B-Instruct
+The process to add funds to my account just failed. Is there anything specific I need to do differently?,top_up_failed,naive_fewshot,10,3,,,,Qwen/Qwen2.5-3B-Instruct
+"When I tried to top up my account, the transaction was declined. Could you explain why and how to proceed?",top_up_failed,naive_fewshot,10,4,,,,Qwen/Qwen2.5-3B-Instruct
+I am having trouble adding money to my account today; it seems to have been rejected.,top_up_failed,naive_fewshot,11,0,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please explain why my recent top-up attempt didn't work?,top_up_failed,naive_fewshot,11,1,,,,Qwen/Qwen2.5-3B-Instruct
+My top-up was declined despite using my valid credit card. Can you provide more information on what went wrong?,top_up_failed,naive_fewshot,11,2,,,,Qwen/Qwen2.5-3B-Instruct
+Why is my attempted deposit to my account failing?,top_up_failed,naive_fewshot,11,3,,,,Qwen/Qwen2.5-3B-Instruct
+I've had issues with adding funds to my account today; can you help me understand what went wrong?,top_up_failed,naive_fewshot,11,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, I'm having trouble with adding money to my account today. It seems to be failing every time I try. Is there any reason for this to happen?",top_up_failed,naive_fewshot,12,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently attempted to add funds to my account, but the transaction failed. Could it be an issue with my payment method? Or is there a problem with the system itself?",top_up_failed,naive_fewshot,12,1,,,,Qwen/Qwen2.5-3B-Instruct
+"Dear support, I've been trying to top up my account, but it keeps failing. Is it possible there's something wrong with my input details? Or do you think there's an error on your side?",top_up_failed,naive_fewshot,12,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I tried to add money to my account, but the process failed. Did the amount I entered have any special characters that might have caused the issue?",top_up_failed,naive_fewshot,12,3,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I've been unsuccessful in adding funds to my account. What could cause this, and how can I resolve the issue?",top_up_failed,naive_fewshot,12,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I recently tried to add funds to my account, but the transaction was unsuccessful. It seems to work when I try it on my own device, so could you assist me in understanding why this occurred?",top_up_failed,naive_fewshot,13,0,,,,Qwen/Qwen2.5-3B-Instruct
+My attempt to top up my account didn't go through. Could you please help me understand why this failed?,top_up_failed,naive_fewshot,13,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I've been trying to add money to my account, but the top-up has failed. Is there any specific issue causing this problem?",top_up_failed,naive_fewshot,13,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I attempted to deposit funds into my account, but the transaction was rejected. Could you please guide me on how to resolve this issue?",top_up_failed,naive_fewshot,13,3,,,,Qwen/Qwen2.5-3B-Instruct
+"For some reason, my most recent attempt to add money to my account failed. I'm unsure of what went wrong. Could you please provide some assistance?",top_up_failed,naive_fewshot,13,4,,,,Qwen/Qwen2.5-3B-Instruct

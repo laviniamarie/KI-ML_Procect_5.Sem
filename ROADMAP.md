@@ -61,9 +61,9 @@ Prompts werden vor dem Colab-Lauf festgelegt und nicht nachjustiert („Iteratio
 Fertig wenn: synth_naive_fewshot.csv / synth_diverse_fewshot.csv / synth_paraphrase.csv / synth_raw_outputs_v2.csv geprüft in data/synthetic/.
 
 ## M8 – Teil 2: Prüfen & Bereinigen
-- [ ] 02_parse / 02_check / 03_clean auf alle Bedingungen aus der Config verallgemeinern
-- [ ] Neuer Filter `copy_of_example` (exakte Kopie eines real_small-Satzes); Kopier- und Fast-Kopierrate loggen
-- [ ] Neue Sets auf 50/Intent samplen; Metriken (M4) für alle 5 Synth-Sets
+- [x] 02_parse / 02_check / 03_clean auf alle Bedingungen aus der Config verallgemeinern
+- [x] Neuer Filter `copy_of_example` (exakte Kopie eines real_small-Satzes); Kopier- und Fast-Kopierrate loggen
+- [x] Neue Sets auf 50/Intent samplen; Metriken (M4) für alle 5 Synth-Sets
 Fertig wenn: data/processed/, duplicate_rates.csv und intrinsic_metrics.csv enthalten die neuen Sets.
 
 ## M9 – Teil 2: Anreicherung auswerten + Lernkurve
@@ -101,3 +101,4 @@ Fertig wenn: alle PNGs folientauglich, SUMMARY vollständig.
 - M7: diverse_fewshot nutzt exakt dieselbe Persona/Stil/Länge wie Teil-1-diverse für dasselbe (Intent, Aufruf) (aus synth_raw_outputs.csv eingebettet); naive_fewshot und diverse_fewshot erhalten pro Aufruf dieselben 3 Beispiele → jede Zelle des 2×2 unterscheidet sich von ihrem Nachbarn nur in einem Faktor. 02_parse/02_check laufen über `synth_conditions` aus der Config; 02_check zeigt für Few-shot-Bedingungen die Kopierrate (Filter folgt in M8).
 - Nach Rückmeldung des Dozenten (Themenfreigabe mit Hinweisen; mit Nutzer abgestimmt): (a) **Paraphrasierung** als 5. Variante in Teil 2 (pro Aufruf 1 real_small-Satz → 5 Umformulierungen; Quellen reihum, Seed-gemischt; Bank-Regel eingehalten), noch vor dem Colab-Lauf eingebaut; (b) **Mischanteile** in M9 (real_small + 0/10/25/50 synthetische pro Intent), da der Dozent gemischte Daten in verschiedenen Anteilen fordert. Übrige Hinweise (echtes Testset, Referenz nur echt, Vielfalt/Nähe/Fehlzuordnung messen, Generator/Klassifikator/Menge konstant) waren bereits abgedeckt.
 - M7: Parser-Rückfall ergänzt: Im Stil „typos and no punctuation“ ließ das Modell in 3 Aufrufen (diverse_fewshot) auch die Nummerierung weg → Sätze wurden verworfen (Benachteiligung genau dieses Stils). Enthält eine Ausgabe gar keine Nummer/Aufzählung, gilt jetzt jede Zeile mit Buchstaben als Satz. Teil-1-Daten bleiben dadurch unverändert (geprüft); beide Notebooks neu gebaut (eingebetteter Parser).
+- M8: Gleiche Menge pro Intent wird **je Teil** bestimmt (Teil 1 und Teil 2 haben je 50/Intent) → Teil-1-Dateien und -Ergebnisse bleiben byte-identisch (geprüft per git diff; M5-Ausgaben neu gerechnet, unverändert). `load_conditions(parts=…)`: Standard nur Teil 1 (M5/M6 unverändert), M4 rechnet über alle Teile. Neue Spalte `label_fidelity` in intrinsic_metrics.csv (gleicher Prüfer wie M5) → „Fehlzuordnung“ laut Dozent für alle Synth-Sets an einer Stelle. `make_clf` nach common.py verschoben (für M9 wiederverwendet).

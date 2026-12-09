@@ -1,6 +1,6 @@
 """M4: Intrinsische Qualitaetsmetriken (ohne Training).
 
-Pro Bedingung (real_small, real_matched, synth_naive, synth_diverse):
+Pro Bedingung (real_small, real_matched und alle Synth-Sets aus config synth_conditions, Teil 1 + 2):
   cos_within_intent   mittlere paarweise Cosine-Similarity der MiniLM-Embeddings
                       INNERHALB eines Intents, dann ueber Intents gemittelt
                       (niedriger = vielfaeltiger)
@@ -14,6 +14,8 @@ Pro Bedingung (real_small, real_matched, synth_naive, synth_diverse):
                       Gegenstueck zu cos_to_real_centroid (~Precision vs. Recall).
                       Haengt von der Menge ab -> real_small (10/Intent) nicht direkt vergleichbar.
   words_mean/std      Satzlaenge in Woertern
+  label_fidelity      nur Synth: Anteil Saetze, die ein Pruefer (TF-IDF+LogReg auf allen echten
+                      Trainingssaetzen, wie M5) dem vorgesehenen Intent zuordnet (niedrig = Fehlzuordnung)
 Achtung: distinct2 haengt von der Datenmenge ab -> real_small (10/Intent) nur bedingt
 mit den 50/Intent-Sets vergleichbar.
 """
@@ -23,7 +25,7 @@ import numpy as np
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 
-from common import load_conditions, load_config, path, set_seed
+from common import load_conditions, load_config, make_clf, path, set_seed
 
 
 def distinct_n(texts, n: int = 2) -> float:
@@ -46,9 +48,11 @@ def main() -> None:
 
     full = pd.read_csv(path(cfg, "real_dir") / "real_train_full.csv")
     full_emb = enc(full["text"])
+    # Label-Treue (wie M5): Pruefer auf allen echten Trainingssaetzen -> Anteil richtig zugeordneter Synth-Saetze
+    checker = make_clf(cfg, cfg["seed"]).fit(full["text"], full["intent"])
 
     rows = []
-    for name, df in load_conditions(cfg).items():
+    for name, df in load_conditions(cfg, parts=tuple(cfg["synth_conditions"])).items():
         # Mittelpunkt ohne die eigenen Saetze der Bedingung (sonst waeren echte Sets bevorteilt)
         own = full["text"].isin(set(df["text"])).to_numpy()
         centroids = {}
@@ -71,6 +75,8 @@ def main() -> None:
             "cos_to_real_centroid": round(per["cen"].mean(), 4),
             "coverage": round(per["cov"].mean(), 4),
             "words_mean": round(words.mean(), 1), "words_std": round(words.std(), 1),
+            "label_fidelity": (round(float((checker.predict(df["text"]) == df["intent"].to_numpy()).mean()), 4)
+                               if name.startswith("synth_") else np.nan),
         })
 
     out = pd.DataFrame(rows)

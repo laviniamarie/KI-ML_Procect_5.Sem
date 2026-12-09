@@ -1,5 +1,8 @@
-condition,n,cos_within_intent,distinct2,cos_to_real_centroid,coverage,words_mean,words_std
-real_small,50,0.6356,0.8637,0.7869,0.8021,11.8,7.4
-real_matched,250,0.6034,0.6333,0.7697,0.8556,10.6,6.7
-synth_naive,250,0.7281,0.4557,0.698,0.6974,26.8,6.9
-synth_diverse,250,0.5616,0.6962,0.6428,0.7404,20.3,9.8
+condition,n,cos_within_intent,distinct2,cos_to_real_centroid,coverage,words_mean,words_std,label_fidelity
+real_small,50,0.6356,0.8637,0.7869,0.8021,11.8,7.4,
+real_matched,250,0.6034,0.6333,0.7697,0.8556,10.6,6.7,
+synth_naive,250,0.7281,0.4557,0.698,0.6974,26.8,6.9,0.792
+synth_diverse,250,0.5616,0.6962,0.6428,0.7404,20.3,9.8,0.692
+synth_naive_fewshot,250,0.657,0.4957,0.7123,0.754,18.0,6.4,0.796
+synth_diverse_fewshot,250,0.518,0.7089,0.6442,0.7689,15.9,9.0,0.712
+synth_paraphrase,250,0.6424,0.5432,0.7142,0.783,16.7,6.8,0.816

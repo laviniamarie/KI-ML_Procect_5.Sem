@@ -1,3 +1,6 @@
-condition,n_raw,removed_placeholder,removed_meta,removed_length,removed_non_english,removed_gibberish,removed_test_leak,removed_exact_dup,exact_dup_rate,near_dup_first5_rate,n_clean,n_final
-naive,350,11,0,0,0,0,0,0,0.0,0.2314,339,250
-diverse,345,1,0,0,0,7,0,0,0.0,0.0667,337,250
+condition,part,n_raw,removed_placeholder,removed_meta,removed_length,removed_non_english,removed_gibberish,removed_test_leak,removed_copy_of_example,removed_exact_dup,exact_dup_rate,near_dup_first5_rate,near_copy_first5_rate,n_clean,n_final
+naive,part1,350,11,0,0,0,0,0,0,0,0.0,0.2314,0.0057,339,250
+diverse,part1,345,1,0,0,0,7,0,0,0,0.0,0.0667,0.0087,337,250
+naive_fewshot,part2,350,1,0,0,0,0,0,0,2,0.0057,0.22,0.0114,347,250
+diverse_fewshot,part2,350,1,0,0,2,0,0,0,1,0.0029,0.06,0.0229,346,250
+paraphrase,part2,350,0,0,0,0,0,1,0,2,0.0057,0.2143,0.0114,347,250

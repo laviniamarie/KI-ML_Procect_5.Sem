@@ -48,4 +48,9 @@ Teil 2 („Iteration 2“, Bank-Szenario): Die Bank reichert ihre wenigen echten
   Parser-Rückfall für unnummerierte Ausgaben (Tippfehler-Stil) ergänzt; Teil-1-Daten unverändert.
   Auffällig: Few-shot/Paraphrase deutlich kürzer (naive_fewshot 18,0 / diverse_fewshot ~16,5 / paraphrase 16,9 Wörter vs. Teil 1 27,5 / 21,0; echt 10,5); Hi/Hello/Dear nur noch 4–7 % (Teil 1 naiv 36 %).
   Für M8 notiert: Label-Rauschen liegt in Banking77 selbst (Prüfer auf übrigen echten Daten widerspricht nur 2/50 real_small-Sätzen; 8/40 card_arrival-Testsätze fragen nach dem Zeitpunkt) → Beispiele bewusst nicht kuratiert.
-- Nächster Schritt: M8 (Bereinigen Teil 2, Kopier-Filter, Metriken für 5 Synth-Sets).
+- M8 erledigt (`make clean`, `make metrics`): 03_clean über alle synth_conditions, neuer Filter copy_of_example (0 Treffer), Größe je Teil → Teil 1 byte-identisch. Alle 5 Synth-Sets je 250 in data/processed/.
+  Entfernt Teil 2: naive_fewshot 1 Platzh. + 2 Dup; diverse_fewshot 1 Platzh. + 2 nicht-englisch (kyrillisch) + 1 Dup; paraphrase 1 Test-Leak + 2 Dup. Fast-Kopie (erste 5 Wörter wie real_small) 1–2 %.
+  `load_conditions(cfg, seed, parts=("part1",))` – Standard Teil 1; `make_clf` jetzt in common. intrinsic_metrics.csv hat Spalte label_fidelity.
+  Metriken (cos_within / distinct2 / Nähe / coverage / Label-Treue): naive_fewshot 0,66/0,50/0,71/0,75/80 %; diverse_fewshot 0,52/0,71/0,64/0,77/71 %; paraphrase 0,64/0,54/0,71/0,78/82 %.
+  Few-shot hebt coverage (naiv 0,70→0,75, divers 0,74→0,77) und card_delivery_estimate-Treue (16 %→42–60 %), senkt lost_or_stolen (58–70 %).
+- Nächster Schritt: M9 (07_augment: real_small + Synth, Filter, Mischanteile, Lernkurve).

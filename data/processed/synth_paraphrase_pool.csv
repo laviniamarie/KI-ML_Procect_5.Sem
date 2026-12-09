@@ -1,0 +1,348 @@
+text,intent,condition,call_id,item_idx,persona,style,length,model
+"I placed an order for my card two weeks ago, but it hasn't been delivered yet. Can you help me find out what's happening?",card_arrival,paraphrase,0,0,,,,Qwen/Qwen2.5-3B-Instruct
+My card hasn't come by mail as expected. I ordered it two weeks back. Could you tell me why it's late and what I should do?,card_arrival,paraphrase,0,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently placed an order for my new card two weeks ago, but it seems to have gotten lost in the mail. What should I do now?",card_arrival,paraphrase,0,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Since ordering my card two weeks ago, it has not arrived. Is there anything you can do to track its whereabouts or resolve this issue?",card_arrival,paraphrase,0,3,,,,Qwen/Qwen2.5-3B-Instruct
+I've been waiting for my newly ordered card for two weeks now. It hasn't reached me despite the order being placed. How can I get it?,card_arrival,paraphrase,0,4,,,,Qwen/Qwen2.5-3B-Instruct
+I have not received my new card at my home address. Could you please inform me of the status?,card_arrival,paraphrase,1,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, I recently ordered a new card, but it hasn't arrived. Where can I find its current status?",card_arrival,paraphrase,1,1,,,,Qwen/Qwen2.5-3B-Instruct
+"Dear Customer Support, my new card order hasn't been delivered. Can you tell me what's happening?",card_arrival,paraphrase,1,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a new card, but it hasn't been sent yet. How long does the process usually take, and where is my card?",card_arrival,paraphrase,1,3,,,,Qwen/Qwen2.5-3B-Instruct
+My recently ordered new card has not arrived. Could someone please assist me and check where my card is?,card_arrival,paraphrase,1,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me where my recently ordered card is?,card_arrival,paraphrase,2,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I have recently placed an order for a new card, where can I find it now?",card_arrival,paraphrase,2,1,,,,Qwen/Qwen2.5-3B-Instruct
+"My new card hasn't arrived yet, could you guide me on how to track it or its whereabouts?",card_arrival,paraphrase,2,2,,,,Qwen/Qwen2.5-3B-Instruct
+Is there any update on the status of my recently ordered card? Where might it be?,card_arrival,paraphrase,2,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I ordered a new card some time ago, but it hasn't come through yet. Could you provide me with its current location?",card_arrival,paraphrase,2,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me on the expected delivery date for my new card?,card_arrival,paraphrase,3,0,,,,Qwen/Qwen2.5-3B-Instruct
+I have been anticipating my new card for some time now. Is there any update on its arrival schedule?,card_arrival,paraphrase,3,1,,,,Qwen/Qwen2.5-3B-Instruct
+"My order of a new card has been placed, but I haven't received it yet. Could you assist in figuring out when it will be dispatched?",card_arrival,paraphrase,3,2,,,,Qwen/Qwen2.5-3B-Instruct
+I am eager to receive my recently ordered card. May I please inquire about its estimated delivery time?,card_arrival,paraphrase,3,3,,,,Qwen/Qwen2.5-3B-Instruct
+I ordered a new card and have been waiting a while. Is there any information regarding when it will be delivered?,card_arrival,paraphrase,3,4,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a card recently, but haven't received it yet. Could you provide me with a tracking number?",card_arrival,paraphrase,4,0,,,,Qwen/Qwen2.5-3B-Instruct
+I just checked my account and realized I ordered a new card. It hasn’t arrived. Can you give me the tracking number for this item?,card_arrival,paraphrase,4,1,,,,Qwen/Qwen2.5-3B-Instruct
+"Dear Support, I ordered a card yesterday, but haven't gotten it. Is there any chance you can give me a tracking number to keep track of its status?",card_arrival,paraphrase,4,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi there, I recently ordered a new card, but it hasn't shown up in my mailbox. Would you be able to provide me with a tracking number so I know where my card is?",card_arrival,paraphrase,4,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I have been awaiting my new card for some time now, but it has not been delivered. Could you please inform me if you have dispatched a tracking number for my order?",card_arrival,paraphrase,4,4,,,,Qwen/Qwen2.5-3B-Instruct
+Can you guide me on how to check the status of my recently dispatched card?,card_arrival,paraphrase,5,0,,,,Qwen/Qwen2.5-3B-Instruct
+Is there any way to track the delivery of my new card?,card_arrival,paraphrase,5,1,,,,Qwen/Qwen2.5-3B-Instruct
+I've placed an order for a new card. Could you assist me in tracking its delivery?,card_arrival,paraphrase,5,2,,,,Qwen/Qwen2.5-3B-Instruct
+How can I monitor the progress of my card order that's currently being processed?,card_arrival,paraphrase,5,3,,,,Qwen/Qwen2.5-3B-Instruct
+May I know if there's a section in your system where I can track the shipment of my newly ordered card?,card_arrival,paraphrase,5,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me if there's any delay regarding my recently ordered card?,card_arrival,paraphrase,6,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm just curious; do you have any update on when my card will be delivered?,card_arrival,paraphrase,6,1,,,,Qwen/Qwen2.5-3B-Instruct
+Has my card shipment experienced any unforeseen issues or delays?,card_arrival,paraphrase,6,2,,,,Qwen/Qwen2.5-3B-Instruct
+There's a slight concern that my ordered card might still be in transit. Could you clarify its status?,card_arrival,paraphrase,6,3,,,,Qwen/Qwen2.5-3B-Instruct
+I noticed my card wasn't received as expected. Can you provide an update on its whereabouts?,card_arrival,paraphrase,6,4,,,,Qwen/Qwen2.5-3B-Instruct
+I placed an order for my new card last week. Could you please inform me when I can expect to receive it?,card_arrival,paraphrase,7,0,,,,Qwen/Qwen2.5-3B-Instruct
+I placed an order for my new card on last week. How much longer do I have to wait for it to arrive?,card_arrival,paraphrase,7,1,,,,Qwen/Qwen2.5-3B-Instruct
+I recently ordered my new card. When should I expect it to be delivered?,card_arrival,paraphrase,7,2,,,,Qwen/Qwen2.5-3B-Instruct
+My new card was ordered last week. Can you tell me when I can anticipate receiving it?,card_arrival,paraphrase,7,3,,,,Qwen/Qwen2.5-3B-Instruct
+I ordered my new card last week. When can I expect to get it?,card_arrival,paraphrase,7,4,,,,Qwen/Qwen2.5-3B-Instruct
+I haven't received my new card yet. Could you please tell me when it will arrive?,card_arrival,paraphrase,8,0,,,,Qwen/Qwen2.5-3B-Instruct
+My order for a new card hasn't been delivered. When do you expect it to be shipped?,card_arrival,paraphrase,8,1,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, I've placed an order for a new card, but I haven't gotten it. How long until it's shipped?",card_arrival,paraphrase,8,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently ordered a new card, but it hasn't arrived. When can I expect it to be delivered?",card_arrival,paraphrase,8,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I have a new card order, but I haven't seen it yet. When is it expected to be dispatched?",card_arrival,paraphrase,8,4,,,,Qwen/Qwen2.5-3B-Instruct
+When will I receive my card?,card_arrival,paraphrase,9,0,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please confirm when I should expect my new card to arrive?,card_arrival,paraphrase,9,1,,,,Qwen/Qwen2.5-3B-Instruct
+I just placed an order for a card; when can I expect it to be delivered?,card_arrival,paraphrase,9,2,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me when I should start looking for my recently ordered card?,card_arrival,paraphrase,9,3,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it usually take to get my card after ordering?,card_arrival,paraphrase,9,4,,,,Qwen/Qwen2.5-3B-Instruct
+I haven't received my new card. I placed an order two weeks ago. Could you please assist me with this?,card_arrival,paraphrase,10,0,,,,Qwen/Qwen2.5-3B-Instruct
+My recently ordered card hasn't been delivered. I placed the order two weeks back. Can you help me locate it?,card_arrival,paraphrase,10,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I ordered a new card two weeks ago, but it hasn't arrived. Is there something I can do?",card_arrival,paraphrase,10,2,,,,Qwen/Qwen2.5-3B-Instruct
+My card hasn't come through as expected. It was ordered two weeks ago. Any suggestions on what to do next?,card_arrival,paraphrase,10,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I've been waiting for my card since ordering it two weeks ago, but it's still missing. Do you have any information on its whereabouts?",card_arrival,paraphrase,10,4,,,,Qwen/Qwen2.5-3B-Instruct
+I haven't received my new card at my home. Could you please let me know what's happening?,card_arrival,paraphrase,11,0,,,,Qwen/Qwen2.5-3B-Instruct
+My new card has yet to arrive at my address. Can you tell me why this might be?,card_arrival,paraphrase,11,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I am awaiting my new card at home, but it hasn't been delivered. Do you have any update on its status?",card_arrival,paraphrase,11,2,,,,Qwen/Qwen2.5-3B-Instruct
+My new card hasn't shown up at my home. I was expecting it by now. Is everything okay with the delivery process?,card_arrival,paraphrase,11,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a new card, but it hasn't reached my home as scheduled. Could you give me some information on where it is?",card_arrival,paraphrase,11,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please tell me when I will receive my new card?,card_arrival,paraphrase,12,0,,,,Qwen/Qwen2.5-3B-Instruct
+I recently ordered a new card. When can I expect it to arrive?,card_arrival,paraphrase,12,1,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I placed an order for a new card yesterday. Where is it at?",card_arrival,paraphrase,12,2,,,,Qwen/Qwen2.5-3B-Instruct
+My recent card order seems delayed. Could you provide an update on its status?,card_arrival,paraphrase,12,3,,,,Qwen/Qwen2.5-3B-Instruct
+Thank you for your assistance. I placed an application for a new card. Where is it right now?,card_arrival,paraphrase,12,4,,,,Qwen/Qwen2.5-3B-Instruct
+"I placed an order for a card a few days ago, could you please inform me on when it is expected to arrive?",card_arrival,paraphrase,13,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently ordered a new card, how can I check the estimated delivery date?",card_arrival,paraphrase,13,1,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I placed an order for a card a couple of days back. Is there any chance you could let me know when it should arrive?",card_arrival,paraphrase,13,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I ordered a card some time ago, could you please confirm the estimated delivery time for my order?",card_arrival,paraphrase,13,3,,,,Qwen/Qwen2.5-3B-Instruct
+I placed an order for a new card a couple of days back. Is it possible to know when it will be delivered?,card_arrival,paraphrase,13,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me on when I should anticipate receiving my new card?,card_delivery_estimate,paraphrase,0,0,,,,Qwen/Qwen2.5-3B-Instruct
+I was wondering when I can expect to receive my replacement card.,card_delivery_estimate,paraphrase,0,1,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it typically take for my new card to be delivered?,card_delivery_estimate,paraphrase,0,2,,,,Qwen/Qwen2.5-3B-Instruct
+When will I be able to obtain my new card?,card_delivery_estimate,paraphrase,0,3,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me when to expect my new card to arrive?,card_delivery_estimate,paraphrase,0,4,,,,Qwen/Qwen2.5-3B-Instruct
+When can I expect my card to be delivered to a US address?,card_delivery_estimate,paraphrase,1,0,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it take for the new card to reach a US customer?,card_delivery_estimate,paraphrase,1,1,,,,Qwen/Qwen2.5-3B-Instruct
+How many business days does it typically take for a new card to be delivered to a US customer?,card_delivery_estimate,paraphrase,1,2,,,,Qwen/Qwen2.5-3B-Instruct
+When will the card from my new account be delivered to a US address?,card_delivery_estimate,paraphrase,1,3,,,,Qwen/Qwen2.5-3B-Instruct
+How many days does it usually take for a new card to arrive at a US customer's address?,card_delivery_estimate,paraphrase,1,4,,,,Qwen/Qwen2.5-3B-Instruct
+How soon after applying can I anticipate getting my replacement card?,card_delivery_estimate,paraphrase,2,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me the earliest possible timeframe for receiving my card?,card_delivery_estimate,paraphrase,2,2,,,,Qwen/Qwen2.5-3B-Instruct
+What's the latest expected delivery date for my new credit/debit card?,card_delivery_estimate,paraphrase,2,3,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it typically take to receive my newly issued card?,card_delivery_estimate,paraphrase,2,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please tell me the estimated time it takes for a new card to be delivered by mail?,card_delivery_estimate,paraphrase,3,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm curious about the timeline for receiving my new card via regular mail. Could you provide some information on this?,card_delivery_estimate,paraphrase,3,1,,,,Qwen/Qwen2.5-3B-Instruct
+What's the typical duration for a new card to reach me by post?,card_delivery_estimate,paraphrase,3,2,,,,Qwen/Qwen2.5-3B-Instruct
+Can you inform me when I can expect my new card to arrive by mail?,card_delivery_estimate,paraphrase,3,3,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it generally take for a new card to arrive by mail?,card_delivery_estimate,paraphrase,3,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me on how long it typically takes for a new card to be delivered?,card_delivery_estimate,paraphrase,4,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm still awaiting my new card. Could you tell me approximately how much time it usually takes to receive one?,card_delivery_estimate,paraphrase,4,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently ordered a new card, but haven't received it yet. How long does it usually take to get the card shipped out?",card_delivery_estimate,paraphrase,4,2,,,,Qwen/Qwen2.5-3B-Instruct
+I haven't received my new card as yet. Could you kindly let me know what timeframe I should expect for delivery?,card_delivery_estimate,paraphrase,4,3,,,,Qwen/Qwen2.5-3B-Instruct
+There's been a delay in receiving my new card. When can I anticipate getting the card?,card_delivery_estimate,paraphrase,4,4,,,,Qwen/Qwen2.5-3B-Instruct
+When can I expect my card to be delivered by a specific date?,card_delivery_estimate,paraphrase,5,0,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me when I should receive my new card within a certain timeframe?,card_delivery_estimate,paraphrase,5,1,,,,Qwen/Qwen2.5-3B-Instruct
+"How long does it typically take for my card to be sent out, and when should I anticipate receiving it by a particular date?",card_delivery_estimate,paraphrase,5,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Is there an estimated delivery date for my new card, please?",card_delivery_estimate,paraphrase,5,3,,,,Qwen/Qwen2.5-3B-Instruct
+Can you let me know the usual timeline for delivering my card and when I can expect it to arrive?,card_delivery_estimate,paraphrase,5,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please let me know if there's a particular delivery date?,card_delivery_estimate,paraphrase,6,0,,,,Qwen/Qwen2.5-3B-Instruct
+How soon can I expect my new card to arrive?,card_delivery_estimate,paraphrase,6,1,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a set date for my card to be delivered to me?,card_delivery_estimate,paraphrase,6,2,,,,Qwen/Qwen2.5-3B-Instruct
+When can I anticipate receiving my new card?,card_delivery_estimate,paraphrase,6,3,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it typically take for my card to be delivered?,card_delivery_estimate,paraphrase,6,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you let me know if delivery days are flexible? I need to make plans according to certain availability dates.,card_delivery_estimate,paraphrase,7,0,,,,Qwen/Qwen2.5-3B-Instruct
+Is it possible to deliver on less than the usual days? I'm only available on specific dates.,card_delivery_estimate,paraphrase,7,1,,,,Qwen/Qwen2.5-3B-Instruct
+I'm hoping the delivery days can be more flexible. I'm looking for a delivery date within my availability window.,card_delivery_estimate,paraphrase,7,2,,,,Qwen/Qwen2.5-3B-Instruct
+Would it be possible to accommodate my scheduling needs? I'd like to know what the delivery timeframe might be.,card_delivery_estimate,paraphrase,7,3,,,,Qwen/Qwen2.5-3B-Instruct
+Can you provide information on whether the delivery schedule is adaptable? I'm needing deliveries to align with my availability dates.,card_delivery_estimate,paraphrase,7,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you tell me what time frame card delivery typically occurs?,card_delivery_estimate,paraphrase,8,0,,,,Qwen/Qwen2.5-3B-Instruct
+How soon can I expect my card to be shipped out?,card_delivery_estimate,paraphrase,8,1,,,,Qwen/Qwen2.5-3B-Instruct
+Is there a way to specify when I want my new card to be delivered?,card_delivery_estimate,paraphrase,8,2,,,,Qwen/Qwen2.5-3B-Instruct
+When can I anticipate receiving my new credit/debit card?,card_delivery_estimate,paraphrase,8,3,,,,Qwen/Qwen2.5-3B-Instruct
+Can you provide an estimated timeline for card dispatch?,card_delivery_estimate,paraphrase,8,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please tell me how many days it typically takes for delivery to the United States?,card_delivery_estimate,paraphrase,9,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I'm curious, approximately how soon can I expect my card to be delivered to the US?",card_delivery_estimate,paraphrase,9,1,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it usually take for your cards to reach destinations in the US?,card_delivery_estimate,paraphrase,9,2,,,,Qwen/Qwen2.5-3B-Instruct
+Can you inform me on the average time frame for delivering cards to addresses in the US?,card_delivery_estimate,paraphrase,9,3,,,,Qwen/Qwen2.5-3B-Instruct
+How many business days do you estimate it takes for the card to be shipped to the US?,card_delivery_estimate,paraphrase,9,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me on the estimated timeline for receiving my new card?,card_delivery_estimate,paraphrase,10,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm curious about the delivery time for my upcoming replacement card. Could you clarify this for me?,card_delivery_estimate,paraphrase,10,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me when I should expect my new card to arrive at my address?,card_delivery_estimate,paraphrase,10,3,,,,Qwen/Qwen2.5-3B-Instruct
+When is usually the case for the arrival of my new card?,card_delivery_estimate,paraphrase,10,4,,,,Qwen/Qwen2.5-3B-Instruct
+When will my card be delivered for a US address?,card_delivery_estimate,paraphrase,11,0,,,,Qwen/Qwen2.5-3B-Instruct
+Could you tell me the estimated delivery time for a US location?,card_delivery_estimate,paraphrase,11,1,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it usually take for your cards to reach a customer in the US?,card_delivery_estimate,paraphrase,11,2,,,,Qwen/Qwen2.5-3B-Instruct
+How many business days does it typically take for a card to be shipped to a US address?,card_delivery_estimate,paraphrase,11,3,,,,Qwen/Qwen2.5-3B-Instruct
+Can you provide an estimated timeline for receiving a new card at a US address?,card_delivery_estimate,paraphrase,11,4,,,,Qwen/Qwen2.5-3B-Instruct
+When can I expect to get my new card?,card_delivery_estimate,paraphrase,12,0,,,,Qwen/Qwen2.5-3B-Instruct
+How soon should I anticipate receiving my card?,card_delivery_estimate,paraphrase,12,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me when my card will be delivered?,card_delivery_estimate,paraphrase,12,2,,,,Qwen/Qwen2.5-3B-Instruct
+What is the estimated time for my new card to arrive?,card_delivery_estimate,paraphrase,12,3,,,,Qwen/Qwen2.5-3B-Instruct
+Could you let me know when I can expect my card?,card_delivery_estimate,paraphrase,12,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me about the typical time frame for receiving a new card via postal mail?,card_delivery_estimate,paraphrase,13,0,,,,Qwen/Qwen2.5-3B-Instruct
+How many days does it typically take for my new card to be shipped and delivered by mail?,card_delivery_estimate,paraphrase,13,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me what's the average wait time before I should expect a new card in the mail?,card_delivery_estimate,paraphrase,13,2,,,,Qwen/Qwen2.5-3B-Instruct
+What is the usual shipping duration before I receive my new card in the post?,card_delivery_estimate,paraphrase,13,3,,,,Qwen/Qwen2.5-3B-Instruct
+How long does it generally take for a new card to be delivered by mail?,card_delivery_estimate,paraphrase,13,4,,,,Qwen/Qwen2.5-3B-Instruct
+I have misplaced my debit card. Can you assist me with blocking it?,lost_or_stolen_card,paraphrase,0,0,,,,Qwen/Qwen2.5-3B-Instruct
+My credit card seems to be gone. Could you guide me on how to block it?,lost_or_stolen_card,paraphrase,0,1,,,,Qwen/Qwen2.5-3B-Instruct
+I've had trouble locating my ATM card. Would you be able to help me block it?,lost_or_stolen_card,paraphrase,0,2,,,,Qwen/Qwen2.5-3B-Instruct
+I believe my payment card is missing. How can I go about blocking it?,lost_or_stolen_card,paraphrase,0,3,,,,Qwen/Qwen2.5-3B-Instruct
+The card that was sent for my account appears to be missing. Do you have any advice on blocking it?,lost_or_stolen_card,paraphrase,0,4,,,,Qwen/Qwen2.5-3B-Instruct
+I suspect my card might have been stolen. Can you guide me on how to proceed?,lost_or_stolen_card,paraphrase,1,0,,,,Qwen/Qwen2.5-3B-Instruct
+One of my cards is missing or potentially stolen. Could you please tell me what steps I should take?,lost_or_stolen_card,paraphrase,1,1,,,,Qwen/Qwen2.5-3B-Instruct
+"Recently, I had my credit/debit card stolen. How can I report this to your bank?",lost_or_stolen_card,paraphrase,1,2,,,,Qwen/Qwen2.5-3B-Instruct
+"My card has gone missing, and I'm concerned it may be stolen. What are the necessary actions I need to take?",lost_or_stolen_card,paraphrase,1,3,,,,Qwen/Qwen2.5-3B-Instruct
+A theft incident involving my card has occurred. Could you provide instructions on blocking or reporting the card?,lost_or_stolen_card,paraphrase,1,4,,,,Qwen/Qwen2.5-3B-Instruct
+I haven't been able to locate my card.,lost_or_stolen_card,paraphrase,2,0,,,,Qwen/Qwen2.5-3B-Instruct
+My card seems to be missing.,lost_or_stolen_card,paraphrase,2,1,,,,Qwen/Qwen2.5-3B-Instruct
+I am unable to locate my debit card.,lost_or_stolen_card,paraphrase,2,2,,,,Qwen/Qwen2.5-3B-Instruct
+I can't seem to find my credit card anywhere.,lost_or_stolen_card,paraphrase,2,3,,,,Qwen/Qwen2.5-3B-Instruct
+"My wallet has been misplaced, and I can't find my card.",lost_or_stolen_card,paraphrase,2,4,,,,Qwen/Qwen2.5-3B-Instruct
+I believe my card is missing.,lost_or_stolen_card,paraphrase,3,0,,,,Qwen/Qwen2.5-3B-Instruct
+I need to inform you that my credit/debit card is lost/stolen.,lost_or_stolen_card,paraphrase,3,1,,,,Qwen/Qwen2.5-3B-Instruct
+My recent inquiry shows that my credit card seems to have vanished.,lost_or_stolen_card,paraphrase,3,2,,,,Qwen/Qwen2.5-3B-Instruct
+There appears to be an issue with my account as I can't locate my card.,lost_or_stolen_card,paraphrase,3,3,,,,Qwen/Qwen2.5-3B-Instruct
+Can you please assist me with blocking my card as it has been reported missing?,lost_or_stolen_card,paraphrase,3,4,,,,Qwen/Qwen2.5-3B-Instruct
+I misplaced my card during my recent trip. I'm not sure where it went. Could you assist me in resolving this urgently?,lost_or_stolen_card,paraphrase,4,0,,,,Qwen/Qwen2.5-3B-Instruct
+My credit card vanished while I was on holiday. Do you have the capability to address this issue as soon as possible?,lost_or_stolen_card,paraphrase,4,1,,,,Qwen/Qwen2.5-3B-Instruct
+I believe my debit card might have been snatched during my trip. Is it possible to get this taken care of immediately?,lost_or_stolen_card,paraphrase,4,2,,,,Qwen/Qwen2.5-3B-Instruct
+I've misplaced my card from our vacation. Can you please guide me through reporting this and ensuring my account safety?,lost_or_stolen_card,paraphrase,4,3,,,,Qwen/Qwen2.5-3B-Instruct
+"While I was on vacation, it seems my card could have been picked up. Would you be able to help me block or report this as soon as possible?",lost_or_stolen_card,paraphrase,4,4,,,,Qwen/Qwen2.5-3B-Instruct
+"My credit/debit card seems to be missing, can you assist with blocking it?",lost_or_stolen_card,paraphrase,5,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I have misplaced my card, please help me block it.",lost_or_stolen_card,paraphrase,5,1,,,,Qwen/Qwen2.5-3B-Instruct
+I cannot locate my credit card; could you guide me on how to block it?,lost_or_stolen_card,paraphrase,5,2,,,,Qwen/Qwen2.5-3B-Instruct
+"My card has vanished, do you have the option to block it for security?",lost_or_stolen_card,paraphrase,5,3,,,,Qwen/Qwen2.5-3B-Instruct
+I haven't been able to find my card; may I request for it to be blocked?,lost_or_stolen_card,paraphrase,5,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please guide me on how to report my card as lost or stolen?,lost_or_stolen_card,paraphrase,6,0,,,,Qwen/Qwen2.5-3B-Instruct
+I need assistance in reporting my card as lost or stolen. Could you help?,lost_or_stolen_card,paraphrase,6,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me what steps I should take to report my card as lost or stolen?,lost_or_stolen_card,paraphrase,6,2,,,,Qwen/Qwen2.5-3B-Instruct
+I am looking for information on how to block or report my lost/stolen card.,lost_or_stolen_card,paraphrase,6,3,,,,Qwen/Qwen2.5-3B-Instruct
+How can I proceed with reporting my lost or stolen card?,lost_or_stolen_card,paraphrase,6,4,,,,Qwen/Qwen2.5-3B-Instruct
+Need assistance as I misplaced my card.,lost_or_stolen_card,paraphrase,7,0,,,,Qwen/Qwen2.5-3B-Instruct
+I am experiencing an issue as my card has been stolen.,lost_or_stolen_card,paraphrase,7,1,,,,Qwen/Qwen2.5-3B-Instruct
+"Help, my card seems to be missing or stolen.",lost_or_stolen_card,paraphrase,7,2,,,,Qwen/Qwen2.5-3B-Instruct
+I urgently require help since my card has gone missing.,lost_or_stolen_card,paraphrase,7,3,,,,Qwen/Qwen2.5-3B-Instruct
+"Lost my card. Need to block or report it, please.",lost_or_stolen_card,paraphrase,7,4,,,,Qwen/Qwen2.5-3B-Instruct
+"I believe my wallet might have been pilfered and some cards inside were compromised. Could you guide me on how to secure my remaining cards by placing a freeze on them, as well as ordering a replacement?",lost_or_stolen_card,paraphrase,8,0,,,,Qwen/Qwen2.5-3B-Instruct
+My purse seems to be missing and among the items taken were several of my cards. Can you assist me in securing my account by blocking these cards and then helping me initiate a process for a new card?,lost_or_stolen_card,paraphrase,8,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I've got reason to believe my wallet has been taken, and unfortunately, my cards were also part of the theft. Could you please advise on how to prevent any unauthorized use of my other cards and help me get a fresh set?",lost_or_stolen_card,paraphrase,8,2,,,,Qwen/Qwen2.5-3B-Instruct
+"My wallet went missing and when I looked into it, I realized the cards inside were gone too. What steps should I take to secure my account now? Specifically, I need information on freezing my cards and ordering a replacement.",lost_or_stolen_card,paraphrase,8,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I fear that my wallet may have been stolen, and as a result, my cards are not available anymore. Could you please tell me what needs to be done to secure my finances by freezing my current cards and initiating the process for a new set?",lost_or_stolen_card,paraphrase,8,4,,,,Qwen/Qwen2.5-3B-Instruct
+I'm very concerned as I recently lost my card. Can you assist me with blocking it?,lost_or_stolen_card,paraphrase,9,0,,,,Qwen/Qwen2.5-3B-Instruct
+Please help! My card has been misplaced. How can I block it?,lost_or_stolen_card,paraphrase,9,1,,,,Qwen/Qwen2.5-3B-Instruct
+My card went missing and I'm afraid it may be compromised. Could you please guide me on how to block it?,lost_or_stolen_card,paraphrase,9,2,,,,Qwen/Qwen2.5-3B-Instruct
+I've had an unfortunate experience with losing my card. Is there a way to block it immediately?,lost_or_stolen_card,paraphrase,9,3,,,,Qwen/Qwen2.5-3B-Instruct
+I urgently need assistance to prevent potential fraud. How do I go about blocking my lost card?,lost_or_stolen_card,paraphrase,9,4,,,,Qwen/Qwen2.5-3B-Instruct
+I have misplaced my credit/debit card. Can you assist me with reporting it?,lost_or_stolen_card,paraphrase,10,0,,,,Qwen/Qwen2.5-3B-Instruct
+My bank card seems to be gone. Could you guide me on how to block it?,lost_or_stolen_card,paraphrase,10,1,,,,Qwen/Qwen2.5-3B-Instruct
+I believe my ATM card is missing. Is there a way to secure it?,lost_or_stolen_card,paraphrase,10,2,,,,Qwen/Qwen2.5-3B-Instruct
+My bank card has apparently been taken. How do I proceed to block it?,lost_or_stolen_card,paraphrase,10,3,,,,Qwen/Qwen2.5-3B-Instruct
+I need to report that my financial card is lost. What steps should I take?,lost_or_stolen_card,paraphrase,10,4,,,,Qwen/Qwen2.5-3B-Instruct
+I think my card might have been compromised. Could you guide me on how to report this?,lost_or_stolen_card,paraphrase,11,0,,,,Qwen/Qwen2.5-3B-Instruct
+My credit/debit card seems to be missing. How can I proceed with blocking it?,lost_or_stolen_card,paraphrase,11,1,,,,Qwen/Qwen2.5-3B-Instruct
+Someone has stolen my card. What steps should I take to secure my account?,lost_or_stolen_card,paraphrase,11,2,,,,Qwen/Qwen2.5-3B-Instruct
+My card has gone missing. Can you help me block it and report the theft?,lost_or_stolen_card,paraphrase,11,3,,,,Qwen/Qwen2.5-3B-Instruct
+I suspect my card has been taken by someone else. What's the process to block it?,lost_or_stolen_card,paraphrase,11,4,,,,Qwen/Qwen2.5-3B-Instruct
+I can't locate my card.,lost_or_stolen_card,paraphrase,12,0,,,,Qwen/Qwen2.5-3B-Instruct
+My card has seemingly gone missing.,lost_or_stolen_card,paraphrase,12,1,,,,Qwen/Qwen2.5-3B-Instruct
+I'm unable to find my credit/debit card.,lost_or_stolen_card,paraphrase,12,2,,,,Qwen/Qwen2.5-3B-Instruct
+There's no trace of my bank card.,lost_or_stolen_card,paraphrase,12,3,,,,Qwen/Qwen2.5-3B-Instruct
+I seem to have misplaced my payment card.,lost_or_stolen_card,paraphrase,12,4,,,,Qwen/Qwen2.5-3B-Instruct
+I have misplaced my card.,lost_or_stolen_card,paraphrase,13,0,,,,Qwen/Qwen2.5-3B-Instruct
+My credit/debit card seems to be misplaced.,lost_or_stolen_card,paraphrase,13,1,,,,Qwen/Qwen2.5-3B-Instruct
+I believe my bank card went missing.,lost_or_stolen_card,paraphrase,13,2,,,,Qwen/Qwen2.5-3B-Instruct
+I am reporting my card as lost.,lost_or_stolen_card,paraphrase,13,3,,,,Qwen/Qwen2.5-3B-Instruct
+My bank card has vanished.,lost_or_stolen_card,paraphrase,13,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please tell me what criteria your bank uses to determine the exchange rates?,exchange_rate,paraphrase,0,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm curious about how you set the exchange rates. Could you explain that to me?,exchange_rate,paraphrase,0,1,,,,Qwen/Qwen2.5-3B-Instruct
+What factors do you consider when deciding on the currency conversion rates?,exchange_rate,paraphrase,0,2,,,,Qwen/Qwen2.5-3B-Instruct
+Could you clarify for me what basis your bank uses for setting the exchange rates?,exchange_rate,paraphrase,0,3,,,,Qwen/Qwen2.5-3B-Instruct
+I'm wondering what standards your bank follows to establish the rates when converting currencies.,exchange_rate,paraphrase,0,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you tell me what exchange rate your bank uses for currency conversions?,exchange_rate,paraphrase,1,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Which currency conversion rate do you apply, and is it the most favorable?",exchange_rate,paraphrase,1,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you provide details on the exchange rates you use for inter-currency transactions?,exchange_rate,paraphrase,1,2,,,,Qwen/Qwen2.5-3B-Instruct
+I need information on the current exchange rate used in your banking system.,exchange_rate,paraphrase,1,3,,,,Qwen/Qwen2.5-3B-Instruct
+Could you specify the exchange rate formula or method your bank employs for converting different currencies?,exchange_rate,paraphrase,1,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me on the basis for your currency conversion rates?,exchange_rate,paraphrase,2,0,,,,Qwen/Qwen2.5-3B-Instruct
+What criteria do you use to determine your exchange rates?,exchange_rate,paraphrase,2,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you explain how your exchange rates are calculated?,exchange_rate,paraphrase,2,2,,,,Qwen/Qwen2.5-3B-Instruct
+Which factors do you consider when setting your currency conversion rates?,exchange_rate,paraphrase,2,3,,,,Qwen/Qwen2.5-3B-Instruct
+Could you clarify the methodology behind your currency exchange rates?,exchange_rate,paraphrase,2,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you clarify what the interbank exchange rate is?,exchange_rate,paraphrase,3,0,,,,Qwen/Qwen2.5-3B-Instruct
+What is the interbank exchange rate used for currency conversion?,exchange_rate,paraphrase,3,1,,,,Qwen/Qwen2.5-3B-Instruct
+I need information on how the interbank exchange rate works. Could you explain it?,exchange_rate,paraphrase,3,2,,,,Qwen/Qwen2.5-3B-Instruct
+Could you tell me what the interbank exchange rate means in terms of currency conversions?,exchange_rate,paraphrase,3,3,,,,Qwen/Qwen2.5-3B-Instruct
+Please explain the concept and use of the interbank exchange rate.,exchange_rate,paraphrase,3,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me on what exchange rate I would receive?,exchange_rate,paraphrase,4,0,,,,Qwen/Qwen2.5-3B-Instruct
+Which exchange rate will I be using for currency conversions?,exchange_rate,paraphrase,4,1,,,,Qwen/Qwen2.5-3B-Instruct
+I'm curious about the exchange rate that will apply during currency exchanges.,exchange_rate,paraphrase,4,2,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me the specific exchange rate for currency conversions?,exchange_rate,paraphrase,4,3,,,,Qwen/Qwen2.5-3B-Instruct
+What exchange rate will I be charged when converting one currency to another?,exchange_rate,paraphrase,4,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me how exchange rates are set?,exchange_rate,paraphrase,5,0,,,,Qwen/Qwen2.5-3B-Instruct
+What formula is applied to determine the currency conversion rates?,exchange_rate,paraphrase,5,1,,,,Qwen/Qwen2.5-3B-Instruct
+Kindly explain the method by which your bank calculates foreign currency conversions.,exchange_rate,paraphrase,5,2,,,,Qwen/Qwen2.5-3B-Instruct
+I am curious about the algorithm used for currency exchange rates. Could you clarify that for me?,exchange_rate,paraphrase,5,3,,,,Qwen/Qwen2.5-3B-Instruct
+What criteria do you use to establish the exchange rates between different currencies?,exchange_rate,paraphrase,5,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please tell me what exchange rates you use for currency conversion?,exchange_rate,paraphrase,6,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I need to know the specific exchange rates your bank applies for currency exchanges, could you provide that information?",exchange_rate,paraphrase,6,1,,,,Qwen/Qwen2.5-3B-Instruct
+What rates do you apply for currency conversions? Kindly share the details.,exchange_rate,paraphrase,6,2,,,,Qwen/Qwen2.5-3B-Instruct
+Can you clarify the exchange rates you apply when converting between different currencies?,exchange_rate,paraphrase,6,3,,,,Qwen/Qwen2.5-3B-Instruct
+Which exchange rates do you use for the conversion between various currencies?,exchange_rate,paraphrase,6,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please share your thoughts on the current exchange rate?,exchange_rate,paraphrase,7,0,,,,Qwen/Qwen2.5-3B-Instruct
+I wonder what your perspective is regarding the currency conversion rate.,exchange_rate,paraphrase,7,1,,,,Qwen/Qwen2.5-3B-Instruct
+What do you believe is the most accurate exchange rate?,exchange_rate,paraphrase,7,2,,,,Qwen/Qwen2.5-3B-Instruct
+Can you provide your insights into the rate used for currency exchange?,exchange_rate,paraphrase,7,3,,,,Qwen/Qwen2.5-3B-Instruct
+What’s your view on the exchange rate at this moment?,exchange_rate,paraphrase,7,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me on the current exchange rate?,exchange_rate,paraphrase,8,0,,,,Qwen/Qwen2.5-3B-Instruct
+What is the latest exchange rate being applied?,exchange_rate,paraphrase,8,1,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me the rate used for currency conversion?,exchange_rate,paraphrase,8,2,,,,Qwen/Qwen2.5-3B-Instruct
+I need to know the exact exchange rate being used.,exchange_rate,paraphrase,8,3,,,,Qwen/Qwen2.5-3B-Instruct
+Please provide the most recent exchange rate.,exchange_rate,paraphrase,8,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please tell me how the exchange rates are determined?,exchange_rate,paraphrase,9,0,,,,Qwen/Qwen2.5-3B-Instruct
+What formula do you use to calculate the conversion rates between different currencies?,exchange_rate,paraphrase,9,1,,,,Qwen/Qwen2.5-3B-Instruct
+I need to know how you determine the exchange rates for my transactions.,exchange_rate,paraphrase,9,2,,,,Qwen/Qwen2.5-3B-Instruct
+Can you explain the method you employ to convert currency values into equivalent amounts?,exchange_rate,paraphrase,9,3,,,,Qwen/Qwen2.5-3B-Instruct
+Could you inform me about the process you follow to update and display exchange rates?,exchange_rate,paraphrase,9,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me on how the exchange rate is determined?,exchange_rate,paraphrase,10,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm curious about your method for setting the currency conversion rates. Could you clarify that for me?,exchange_rate,paraphrase,10,1,,,,Qwen/Qwen2.5-3B-Instruct
+What factors do you consider when calculating the exchange rates?,exchange_rate,paraphrase,10,2,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me how the exchange rates are calculated by your bank?,exchange_rate,paraphrase,10,3,,,,Qwen/Qwen2.5-3B-Instruct
+I would appreciate it if you could explain the process your bank uses to set currency conversion rates.,exchange_rate,paraphrase,10,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me about the exchange rate utilized for currency conversion?,exchange_rate,paraphrase,11,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm curious about the current exchange rate used for currency conversions. Could you clarify this for me?,exchange_rate,paraphrase,11,1,,,,Qwen/Qwen2.5-3B-Instruct
+Which specific exchange rate do you apply when converting between different currencies?,exchange_rate,paraphrase,11,2,,,,Qwen/Qwen2.5-3B-Instruct
+What's the exchange rate being used now for currency exchange transactions?,exchange_rate,paraphrase,11,3,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me the latest exchange rate that's applied during currency exchanges?,exchange_rate,paraphrase,11,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me on the basis of your exchange rates?,exchange_rate,paraphrase,12,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I'm curious as to what factors influence your currency conversion rates, could you clarify that for me?",exchange_rate,paraphrase,12,1,,,,Qwen/Qwen2.5-3B-Instruct
+May I ask how you determine the exchange rates used for conversions?,exchange_rate,paraphrase,12,2,,,,Qwen/Qwen2.5-3B-Instruct
+What criteria do you use to set your exchange rates when moving between different currencies?,exchange_rate,paraphrase,12,3,,,,Qwen/Qwen2.5-3B-Instruct
+I'd appreciate it if you could tell me the principles behind the exchange rates you apply during currency conversions.,exchange_rate,paraphrase,12,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please clarify the interbank exchange rate?,exchange_rate,paraphrase,13,0,,,,Qwen/Qwen2.5-3B-Instruct
+I need to understand how the interbank exchange rate works. Could you explain?,exchange_rate,paraphrase,13,1,,,,Qwen/Qwen2.5-3B-Instruct
+What does the interbank exchange rate mean? Could you provide some information on this?,exchange_rate,paraphrase,13,2,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me what the interbank exchange rate is based on?,exchange_rate,paraphrase,13,3,,,,Qwen/Qwen2.5-3B-Instruct
+Could you explain the basis for the interbank exchange rate?,exchange_rate,paraphrase,13,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, when I tried to add funds to my card today, something went wrong. It worked successfully when I added funds the other way around. Can you assist me in understanding why this happened?",top_up_failed,paraphrase,0,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Good day, I recently tried to deposit money onto my card, but the transaction didn't go through. The previous method of adding funds succeeded. Could you advise on what might be causing this issue?",top_up_failed,paraphrase,0,1,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I've been trying to fund my card, but the transaction seems to be failing. However, the opposite process was successful. Is there any chance you could look into this for me?",top_up_failed,paraphrase,0,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Dear service team, I attempted to top up my card and encountered an error. The funds addition works perfectly when done another way. Can you investigate why this is not working for me?",top_up_failed,paraphrase,0,3,,,,Qwen/Qwen2.5-3B-Instruct
+"Hey, I just tried to deposit money onto my card, but it didn't complete. Interestingly, I can do it when I use a different method. Could you tell me what's going on?",top_up_failed,paraphrase,0,4,,,,Qwen/Qwen2.5-3B-Instruct
+My recent attempt to add funds to my account did not go through.,top_up_failed,paraphrase,1,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Unfortunately, my top-up for adding money to my account has been declined.",top_up_failed,paraphrase,1,1,,,,Qwen/Qwen2.5-3B-Instruct
+It seems like my transaction to load more funds into my account was unsuccessful.,top_up_failed,paraphrase,1,2,,,,Qwen/Qwen2.5-3B-Instruct
+My attempt to make a deposit into my account failed to process.,top_up_failed,paraphrase,1,3,,,,Qwen/Qwen2.5-3B-Instruct
+The addition of funds to my account via this method didn't work.,top_up_failed,paraphrase,1,4,,,,Qwen/Qwen2.5-3B-Instruct
+"When I attempted to add funds to my account, my credit card was declined. Could you explain what might have caused this issue?",top_up_failed,paraphrase,2,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm having trouble adding money to my account; it seems my credit card was rejected. Do you have any idea why this happened?,top_up_failed,paraphrase,2,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I recently tried to deposit more funds into my account, but my credit card was denied. Could you provide some insight into what went wrong?",top_up_failed,paraphrase,2,2,,,,Qwen/Qwen2.5-3B-Instruct
+Attempting to add funds to my account using my credit card resulted in a declined transaction. Is there any reason for this failure?,top_up_failed,paraphrase,2,3,,,,Qwen/Qwen2.5-3B-Instruct
+I've been trying to make a deposit into my account but encountered a declined payment. Might you be able to clarify why this is happening?,top_up_failed,paraphrase,2,4,,,,Qwen/Qwen2.5-3B-Instruct
+I'm having trouble transferring funds to add to my card. It seems like the transaction isn't completing properly. Could it be that I'm making a mistake?,top_up_failed,paraphrase,3,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I'm trying to deposit money onto my card account, but it's failing. Have I missed any steps in the process?",top_up_failed,paraphrase,3,1,,,,Qwen/Qwen2.5-3B-Instruct
+"When I attempted to add funds to my account, it appeared to fail. Is there a procedure I'm neglecting?",top_up_failed,paraphrase,3,2,,,,Qwen/Qwen2.5-3B-Instruct
+I'm unable to complete the top-up for my card. Can you help me understand what might be causing this issue?,top_up_failed,paraphrase,3,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I've been trying to fund my card account, but the transaction keeps failing. Is there a way I can resolve this?",top_up_failed,paraphrase,3,4,,,,Qwen/Qwen2.5-3B-Instruct
+I'm not sure why my credit card was declined when I was attempting to add funds. Was this due to something on my side or was there an issue with the top-up process?,top_up_failed,paraphrase,4,0,,,,Qwen/Qwen2.5-3B-Instruct
+Can you tell me why my credit card was rejected during the attempt to add money? Is it because of something on my part or was there a problem with the top-up feature?,top_up_failed,paraphrase,4,1,,,,Qwen/Qwen2.5-3B-Instruct
+"My credit card was declined while I was trying to add funds. Could it be due to something on my end, or was there a malfunction with the top-up function?",top_up_failed,paraphrase,4,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I've been unable to add funds using my credit card. Could this be because of an issue with my side, or was it a problem with the top-up system?",top_up_failed,paraphrase,4,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I encountered a problem with my credit card when trying to add funds. Is the issue because of something on my part, or is the top-up function not functioning properly?",top_up_failed,paraphrase,4,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please let me know why my recent top-up didn't go through?,top_up_failed,paraphrase,5,0,,,,Qwen/Qwen2.5-3B-Instruct
+I'm having trouble with my latest attempt to add funds; could you help me understand why it failed?,top_up_failed,paraphrase,5,1,,,,Qwen/Qwen2.5-3B-Instruct
+I've been trying to deposit more money into my account but keep getting an error. What's causing this issue?,top_up_failed,paraphrase,5,2,,,,Qwen/Qwen2.5-3B-Instruct
+My most recent top-up was unsuccessful. Could you provide some details on why this happened?,top_up_failed,paraphrase,5,3,,,,Qwen/Qwen2.5-3B-Instruct
+Why did my recent attempt to put funds into my account not succeed?,top_up_failed,paraphrase,5,4,,,,Qwen/Qwen2.5-3B-Instruct
+I received a denial from my credit card for trying to add funds. Could you please explain why this occurred and what's happening?,top_up_failed,paraphrase,6,0,,,,Qwen/Qwen2.5-3B-Instruct
+My attempt to deposit money onto my account was declined with my credit card. Would you be able to clarify why this didn't work and provide further information?,top_up_failed,paraphrase,6,1,,,,Qwen/Qwen2.5-3B-Instruct
+There seems to be an issue with adding funds to my account using my credit card as it got denied. Can you give me insight into what's taking place?,top_up_failed,paraphrase,6,2,,,,Qwen/Qwen2.5-3B-Instruct
+I've encountered a problem when attempting to top up my account using my credit card. Could you inform me why the transaction has failed and the next steps?,top_up_failed,paraphrase,6,3,,,,Qwen/Qwen2.5-3B-Instruct
+Trying to fund my account through my credit card resulted in a failure. I would appreciate it if you could let me know the reason behind this and how to proceed.,top_up_failed,paraphrase,6,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please explain why my recent top-up didn't go through?,top_up_failed,paraphrase,7,0,,,,Qwen/Qwen2.5-3B-Instruct
+"I've been trying to add funds to my account, but it seems to be unsuccessful. Can you help me understand why?",top_up_failed,paraphrase,7,1,,,,Qwen/Qwen2.5-3B-Instruct
+It's disappointing that my latest top-up attempt was unsuccessful. Could you assist me with this issue?,top_up_failed,paraphrase,7,2,,,,Qwen/Qwen2.5-3B-Instruct
+I've encountered a problem with adding money to my account – could you let me know what went wrong?,top_up_failed,paraphrase,7,3,,,,Qwen/Qwen2.5-3B-Instruct
+I'm encountering difficulties with topping up my account – any insights into what might be causing the failure?,top_up_failed,paraphrase,7,4,,,,Qwen/Qwen2.5-3B-Instruct
+"I was trying to add funds to my account earlier, but it didn't work. Can you help explain why?",top_up_failed,paraphrase,8,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I attempted to top up my account today, but there seemed to be an issue. Do you have any idea what went wrong?",top_up_failed,paraphrase,8,2,,,,Qwen/Qwen2.5-3B-Instruct
+"When I tried to add money to my account, it didn't complete. Could you clarify why this happened?",top_up_failed,paraphrase,8,3,,,,Qwen/Qwen2.5-3B-Instruct
+I'm having trouble adding funds to my account. Could you provide information on why my most recent top-up attempt failed?,top_up_failed,paraphrase,8,4,,,,Qwen/Qwen2.5-3B-Instruct
+I urgently need to add funds to my account today as my attempts are being declined repeatedly. Could you assist me with this issue or suggest any other options?,top_up_failed,paraphrase,9,0,,,,Qwen/Qwen2.5-3B-Instruct
+"My card has been declining every time I try to top up my account. Is there any assistance you can provide, or do you have alternative solutions I could use?",top_up_failed,paraphrase,9,1,,,,Qwen/Qwen2.5-3B-Instruct
+"I need to quickly deposit money into my account today, but my attempts keep failing. Would you be able to help resolve this problem, or do you have any other methods of adding funds?",top_up_failed,paraphrase,9,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I'm in a rush to add money to my account, but my attempts are consistently getting declined. Could you assist with resolving this issue or offer any alternative ways to fund my account?",top_up_failed,paraphrase,9,3,,,,Qwen/Qwen2.5-3B-Instruct
+My attempts to top up my account are continually being declined. Is it possible for you to help fix this problem or recommend an alternative method to add funds?,top_up_failed,paraphrase,9,4,,,,Qwen/Qwen2.5-3B-Instruct
+"Hello, I tried to add funds to my account via a recent transaction, but it failed. However, when I added funds in a different method, it went through successfully. Could you assist me in understanding what's causing this issue?",top_up_failed,paraphrase,10,0,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi there, I recently attempted to deposit money into my account, but it seems to be not functioning. In contrast, adding funds another time succeeded without any issues. Would you be able to assist me in resolving this problem?",top_up_failed,paraphrase,10,1,,,,Qwen/Qwen2.5-3B-Instruct
+"Good day, I recently faced an issue while trying to add money to my account. Unfortunately, this attempt failed, whereas another method managed to do it. Could you guide me on how to fix this?",top_up_failed,paraphrase,10,2,,,,Qwen/Qwen2.5-3B-Instruct
+"Hi, I'm having trouble adding funds to my card today. It didn't work as expected, but I was able to successfully add money using a different approach. Could you provide some insight into why this happened?",top_up_failed,paraphrase,10,3,,,,Qwen/Qwen2.5-3B-Instruct
+"Dear customer service, I've been unable to add money to my account today. However, adding funds via another method did succeed. Can you help me understand why adding via my card failed?",top_up_failed,paraphrase,10,4,,,,Qwen/Qwen2.5-3B-Instruct
+Could you please inform me why my recent top-up attempt was unsuccessful?,top_up_failed,paraphrase,11,0,,,,Qwen/Qwen2.5-3B-Instruct
+I encountered an issue when trying to add funds to my account. Can you assist with this?,top_up_failed,paraphrase,11,1,,,,Qwen/Qwen2.5-3B-Instruct
+My attempted deposit did not go through. Could you let me know what went wrong?,top_up_failed,paraphrase,11,2,,,,Qwen/Qwen2.5-3B-Instruct
+I'm having trouble with adding money to my account. It seems to have been rejected. What happened?,top_up_failed,paraphrase,11,3,,,,Qwen/Qwen2.5-3B-Instruct
+"I've tried to top up my account before, but it appears that transaction has been declined. Is there any update available?",top_up_failed,paraphrase,11,4,,,,Qwen/Qwen2.5-3B-Instruct
+"I attempted to add funds to my account, but my credit card was declined. Could you let me know the reason for this failure?",top_up_failed,paraphrase,12,0,,,,Qwen/Qwen2.5-3B-Instruct
+"While attempting to deposit more funds into my account, my credit card was rejected. May I please inquire about the cause of this issue?",top_up_failed,paraphrase,12,1,,,,Qwen/Qwen2.5-3B-Instruct
+"When I tried to load additional money onto my account, my credit card was not accepted. Could you explain what went wrong?",top_up_failed,paraphrase,12,2,,,,Qwen/Qwen2.5-3B-Instruct
+I recently tried to top-up my account but my credit card was declined. Might you be able to inform me as to why this happened?,top_up_failed,paraphrase,12,3,,,,Qwen/Qwen2.5-3B-Instruct
+Attempting to add funds to my account resulted in my credit card being declined. Is there any way you could inform me as to why this occurred?,top_up_failed,paraphrase,12,4,,,,Qwen/Qwen2.5-3B-Instruct
+I'm having trouble transferring funds to add to my card balance. Do I need to do something differently?,top_up_failed,paraphrase,13,0,,,,Qwen/Qwen2.5-3B-Instruct
+I keep getting an error when trying to add money to my account. Could it be due to incorrect information?,top_up_failed,paraphrase,13,1,,,,Qwen/Qwen2.5-3B-Instruct
+My attempt to charge my card has failed. What details might I have input incorrectly?,top_up_failed,paraphrase,13,2,,,,Qwen/Qwen2.5-3B-Instruct
+"I've been trying to top up my card, but the process keeps failing. Am I missing any steps?",top_up_failed,paraphrase,13,3,,,,Qwen/Qwen2.5-3B-Instruct
+I can't seem to complete the fund addition to my account. Is there a specific procedure I might be overlooking?,top_up_failed,paraphrase,13,4,,,,Qwen/Qwen2.5-3B-Instruct

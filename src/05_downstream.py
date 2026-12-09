@@ -21,22 +21,11 @@ import json
 
 import numpy as np
 import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix, f1_score
-from sklearn.pipeline import make_pipeline
 
-from common import load_conditions, load_config, path, set_seed
+from common import load_conditions, load_config, make_clf, path, set_seed
 
 N_BOOT = 2000
-
-
-def make_clf(cfg: dict, seed: int):
-    c = cfg["classifier"]
-    return make_pipeline(
-        TfidfVectorizer(ngram_range=tuple(c["tfidf_ngram_range"]), lowercase=True),
-        LogisticRegression(C=c["logreg_C"], max_iter=c["logreg_max_iter"], random_state=seed),
-    )
 
 
 def macro_f1(y, p, labels) -> float:
