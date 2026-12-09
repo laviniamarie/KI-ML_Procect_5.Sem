@@ -26,6 +26,7 @@ make config   # prüft, ob die Config lädt
 | M4 Metriken | `make metrics` | `results/intrinsic_metrics.csv` |
 | M5 Downstream | `make downstream` | `results/downstream_f1.csv` |
 | M6 Plots | `make plots` | `results/figures/*.png`, `results/SUMMARY.md` |
+| M9 Anreicherung (Teil 2) | `make augment` (~2 min) | `results/augment_f1.csv`, `mix_ratios.csv`, `learning_curve.csv`, `filter_stats.csv` |
 
 Alle Parameter stehen in `configs/config.yaml`. Fortschritt: siehe `ROADMAP.md`.
 

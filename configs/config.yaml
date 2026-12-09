@@ -27,7 +27,7 @@ sizes:
   synth_target_per_intent: 50   # nach Bereinigung, beide Bedingungen gleich gross
   synth_raw_per_intent: 70      # Ueberproduktion in Colab (Puffer fuer Duplikate)
   mix_synth_per_intent: [0, 10, 25, 50]   # M9: real_small (10/Intent) + so viele synthetische pro Intent
-  learning_curve_real_per_intent: [10, 20, 30, 50]  # M9: Lernkurve nur echte Daten
+  learning_curve_real_per_intent: [10, 20, 30, 50, 60]  # M9: Lernkurve nur echte (real_small + weitere echte); 60 = Obergrenze aug_real
 
 generation:
   model: Qwen/Qwen2.5-3B-Instruct

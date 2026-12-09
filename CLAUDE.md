@@ -53,4 +53,9 @@ Teil 2 („Iteration 2“, Bank-Szenario): Die Bank reichert ihre wenigen echten
   `load_conditions(cfg, seed, parts=("part1",))` – Standard Teil 1; `make_clf` jetzt in common. intrinsic_metrics.csv hat Spalte label_fidelity.
   Metriken (cos_within / distinct2 / Nähe / coverage / Label-Treue): naive_fewshot 0,66/0,50/0,71/0,75/80 %; diverse_fewshot 0,52/0,71/0,64/0,77/71 %; paraphrase 0,64/0,54/0,71/0,78/82 %.
   Few-shot hebt coverage (naiv 0,70→0,75, divers 0,74→0,77) und card_delivery_estimate-Treue (16 %→42–60 %), senkt lost_or_stolen (58–70 %).
-- Nächster Schritt: M9 (07_augment: real_small + Synth, Filter, Mischanteile, Lernkurve).
+- M9 erledigt (`make augment`, ~2 min, src/07_augment.py). real_small fest; Seeds variieren Synth-Teilmenge. Obergrenze aug_real = real_small + 50 weitere echte.
+  Macro-F1 Seed-Mittel (real_small 0,876): naiv 0,844 | divers 0,872 | naive_fewshot 0,862 | diverse_fewshot 0,878 | paraphrase 0,896 (5/5 Seeds besser, ≈ 23 echte/Intent) | aug_real 0,930.
+  Nur aug_real signifikant (Δ +0,059, KI [0,017; 0,104]); Paraphrase Δ +0,018 KI [−0,009; 0,047]. Naiv schadet (Mischkurve fällt mit mehr Synth), Paraphrase steigt.
+  Filter (Prüfer auf real_small) hilft nicht (außer naiv leicht): wirft genau die Sätze weg, die real_small noch nicht abdeckt. 2×2: Few-shot +0,012, Vielfalt +0,022, Interaktion −0,014.
+  Lernkurve echt: 10→0,876, 20→0,894, 30→0,893, 50→0,920, 60→0,930.
+- Nächster Schritt: M10 (Plots + SUMMARY Teil 2 + Storyline).

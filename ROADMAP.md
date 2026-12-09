@@ -67,10 +67,10 @@ Fertig wenn: synth_naive_fewshot.csv / synth_diverse_fewshot.csv / synth_paraphr
 Fertig wenn: data/processed/, duplicate_rates.csv und intrinsic_metrics.csv enthalten die neuen Sets.
 
 ## M9 – Teil 2: Anreicherung auswerten + Lernkurve
-- [ ] `src/07_augment.py` (`make augment`): real_small allein | real_small + jedes der 5 Synth-Sets | dito gefiltert (Prüfer nur auf real_small) | real_matched als Obergrenze
-- [ ] Macro-F1, 5 Seeds (Synth-Subsample + Klassifikator; real_small fest), Bootstrap-KI, gepaarter Bootstrap gegen real_small allein, F1 je Intent
-- [ ] Mischanteile: real_small (10/Intent) + 0/10/25/50 synthetische pro Intent, je Synth-Variante (Kurve)
-- [ ] Lernkurve echte 10/20/30/50 pro Intent → „entspricht ≈ N echten Sätzen/Intent“
+- [x] `src/07_augment.py` (`make augment`): real_small allein | real_small + jedes der 5 Synth-Sets | dito gefiltert (Prüfer nur auf real_small) | real_matched als Obergrenze
+- [x] Macro-F1, 5 Seeds (Synth-Subsample + Klassifikator; real_small fest), Bootstrap-KI, gepaarter Bootstrap gegen real_small allein, F1 je Intent
+- [x] Mischanteile: real_small (10/Intent) + 0/10/25/50 synthetische pro Intent, je Synth-Variante (Kurve)
+- [x] Lernkurve echte 10/20/30/50 pro Intent → „entspricht ≈ N echten Sätzen/Intent“
 Fertig wenn: augment_f1.csv, augment_seeds.csv, augment_diff.json, mix_ratios.csv, learning_curve.csv, filter_stats.csv in results/.
 
 ## M10 – Plots & Zusammenfassung Teil 2 / Gesamt
@@ -102,3 +102,4 @@ Fertig wenn: alle PNGs folientauglich, SUMMARY vollständig.
 - Nach Rückmeldung des Dozenten (Themenfreigabe mit Hinweisen; mit Nutzer abgestimmt): (a) **Paraphrasierung** als 5. Variante in Teil 2 (pro Aufruf 1 real_small-Satz → 5 Umformulierungen; Quellen reihum, Seed-gemischt; Bank-Regel eingehalten), noch vor dem Colab-Lauf eingebaut; (b) **Mischanteile** in M9 (real_small + 0/10/25/50 synthetische pro Intent), da der Dozent gemischte Daten in verschiedenen Anteilen fordert. Übrige Hinweise (echtes Testset, Referenz nur echt, Vielfalt/Nähe/Fehlzuordnung messen, Generator/Klassifikator/Menge konstant) waren bereits abgedeckt.
 - M7: Parser-Rückfall ergänzt: Im Stil „typos and no punctuation“ ließ das Modell in 3 Aufrufen (diverse_fewshot) auch die Nummerierung weg → Sätze wurden verworfen (Benachteiligung genau dieses Stils). Enthält eine Ausgabe gar keine Nummer/Aufzählung, gilt jetzt jede Zeile mit Buchstaben als Satz. Teil-1-Daten bleiben dadurch unverändert (geprüft); beide Notebooks neu gebaut (eingebetteter Parser).
 - M8: Gleiche Menge pro Intent wird **je Teil** bestimmt (Teil 1 und Teil 2 haben je 50/Intent) → Teil-1-Dateien und -Ergebnisse bleiben byte-identisch (geprüft per git diff; M5-Ausgaben neu gerechnet, unverändert). `load_conditions(parts=…)`: Standard nur Teil 1 (M5/M6 unverändert), M4 rechnet über alle Teile. Neue Spalte `label_fidelity` in intrinsic_metrics.csv (gleicher Prüfer wie M5) → „Fehlzuordnung“ laut Dozent für alle Synth-Sets an einer Stelle. `make_clf` nach common.py verschoben (für M9 wiederverwendet).
+- M9: (a) Obergrenze `aug_real` = real_small + 50 **weitere** echte pro Intent (gleiche Gesamtmenge 60/Intent wie die Anreicherungen) statt real_matched (50 echte ohne real_small) → fairer Vergleich; Lernkurve deshalb um 60 ergänzt (10/20/30/50/60, verschachtelt: immer real_small + weitere echte). (b) Gefilterte Sets: Prüfer nur auf real_small behält je Intent 23–70 Sätze → „bis zu 50“ pro Intent (n_train 271–294 statt 300), in filter_stats.csv dokumentiert. (c) Äquivalenz „entspricht N echten“ konservativ: interpoliert nur zwischen ansteigenden Punkten der Lernkurve (20→30 ist flach). (d) Zusätzlich augment_per_intent.csv und 2×2-Haupteffekte in augment_diff.json.
