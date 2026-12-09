@@ -58,4 +58,6 @@ Teil 2 („Iteration 2“, Bank-Szenario): Die Bank reichert ihre wenigen echten
   Nur aug_real signifikant (Δ +0,059, KI [0,017; 0,104]); Paraphrase Δ +0,018 KI [−0,009; 0,047]. Naiv schadet (Mischkurve fällt mit mehr Synth), Paraphrase steigt.
   Filter (Prüfer auf real_small) hilft nicht (außer naiv leicht): wirft genau die Sätze weg, die real_small noch nicht abdeckt. 2×2: Few-shot +0,012, Vielfalt +0,022, Interaktion −0,014.
   Lernkurve echt: 10→0,876, 20→0,894, 30→0,893, 50→0,920, 60→0,930.
-- Nächster Schritt: M10 (Plots + SUMMARY Teil 2 + Storyline).
+- M10 erledigt (`make plots2`, ~1 min, src/08_plots_part2.py): 7 PNGs `results/figures/p2_*.png`, results/examples_part2.md, SUMMARY.md mit Teil 2 + 9-Folien-Storyline.
+  Δ werden als Seed-Mittel berichtet (Paraphrase +0,020, divers+Beispiele +0,001, naiv −0,032, aug_real +0,053); KI vom Haupt-Seed.
+- Alle Milestones (M0–M10) erledigt.

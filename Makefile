@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: install notebook config real check clean metrics downstream plots augment all
+.PHONY: install notebook config real check clean metrics downstream plots augment plots2 all
 
 install:
 	pip install -r requirements.txt
@@ -34,4 +34,7 @@ plots:       ## M6: Plots und SUMMARY.md
 augment:     ## M9: Teil 2 - real_small + Synth, Filter, Mischanteile, Lernkurve
 	$(PY) src/07_augment.py
 
-all: real check clean metrics downstream plots augment
+plots2:      ## M10: Grafiken Teil 2
+	$(PY) src/08_plots_part2.py
+
+all: real check clean metrics downstream plots augment plots2

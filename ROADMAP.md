@@ -74,9 +74,9 @@ Fertig wenn: data/processed/, duplicate_rates.csv und intrinsic_metrics.csv enth
 Fertig wenn: augment_f1.csv, augment_seeds.csv, augment_diff.json, mix_ratios.csv, learning_curve.csv, filter_stats.csv in results/.
 
 ## M10 – Plots & Zusammenfassung Teil 2 / Gesamt
-- [ ] 2×2-Grafik + Paraphrase, Mischanteil-Kurven, Lernkurve mit Synth-Varianten, Kopierrate, UMAP mit allen Sets
-- [ ] Kompakte Storyline (1 Folie Varianten, 1 F1, 1 Datenqualität, 1 Mischanteile)
-- [ ] SUMMARY.md um Teil 2 + 10-min-Storyline (Teil 1 ≈ 3 Folien, Teil 2 als Höhepunkt)
+- [x] 2×2-Grafik + Paraphrase, Mischanteil-Kurven, Lernkurve mit Synth-Varianten, Kopierrate, UMAP mit allen Sets
+- [x] Kompakte Storyline (1 Folie Varianten, 1 F1, 1 Datenqualität, 1 Mischanteile)
+- [x] SUMMARY.md um Teil 2 + 10-min-Storyline (Teil 1 ≈ 3 Folien, Teil 2 als Höhepunkt)
 Fertig wenn: alle PNGs folientauglich, SUMMARY vollständig.
 
 ## Änderungen am ursprünglichen Plan
@@ -103,3 +103,4 @@ Fertig wenn: alle PNGs folientauglich, SUMMARY vollständig.
 - M7: Parser-Rückfall ergänzt: Im Stil „typos and no punctuation“ ließ das Modell in 3 Aufrufen (diverse_fewshot) auch die Nummerierung weg → Sätze wurden verworfen (Benachteiligung genau dieses Stils). Enthält eine Ausgabe gar keine Nummer/Aufzählung, gilt jetzt jede Zeile mit Buchstaben als Satz. Teil-1-Daten bleiben dadurch unverändert (geprüft); beide Notebooks neu gebaut (eingebetteter Parser).
 - M8: Gleiche Menge pro Intent wird **je Teil** bestimmt (Teil 1 und Teil 2 haben je 50/Intent) → Teil-1-Dateien und -Ergebnisse bleiben byte-identisch (geprüft per git diff; M5-Ausgaben neu gerechnet, unverändert). `load_conditions(parts=…)`: Standard nur Teil 1 (M5/M6 unverändert), M4 rechnet über alle Teile. Neue Spalte `label_fidelity` in intrinsic_metrics.csv (gleicher Prüfer wie M5) → „Fehlzuordnung“ laut Dozent für alle Synth-Sets an einer Stelle. `make_clf` nach common.py verschoben (für M9 wiederverwendet).
 - M9: (a) Obergrenze `aug_real` = real_small + 50 **weitere** echte pro Intent (gleiche Gesamtmenge 60/Intent wie die Anreicherungen) statt real_matched (50 echte ohne real_small) → fairer Vergleich; Lernkurve deshalb um 60 ergänzt (10/20/30/50/60, verschachtelt: immer real_small + weitere echte). (b) Gefilterte Sets: Prüfer nur auf real_small behält je Intent 23–70 Sätze → „bis zu 50“ pro Intent (n_train 271–294 statt 300), in filter_stats.csv dokumentiert. (c) Äquivalenz „entspricht N echten“ konservativ: interpoliert nur zwischen ansteigenden Punkten der Lernkurve (20→30 ist flach). (d) Zusätzlich augment_per_intent.csv und 2×2-Haupteffekte in augment_diff.json.
+- M10: Teil-2-Grafiken in eigenem Skript `src/08_plots_part2.py` (`make plots2`, Präfix `p2_`), damit die Teil-1-Grafiken unberührt bleiben; Stil/Farben aus 06 übernommen. Statt einer Kopierraten-Einzelgrafik steckt die Kopierrate als Panel in `p2_data_quality.png` (nur 1–2 %, eigene Folie lohnt nicht); zusätzlich `p2_filter.png`. UMAP als kleine Vielfache (je Variante ein Feld, gemeinsame Projektion), weil 6 Farben in einem Bild nicht lesbar sind. In Grafiken und SUMMARY werden Δ als Seed-Mittel berichtet (KI vom Haupt-Seed), da der Haupt-Seed bei divers + Beispiele (+0,018) vom Mittel (+0,001) abweicht. Storyline: 9 Folien, 4 für Teil 1, 5 für Teil 2.
