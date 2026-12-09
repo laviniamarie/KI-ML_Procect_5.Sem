@@ -60,4 +60,8 @@ Teil 2 („Iteration 2“, Bank-Szenario): Die Bank reichert ihre wenigen echten
   Lernkurve echt: 10→0,876, 20→0,894, 30→0,893, 50→0,920, 60→0,930.
 - M10 erledigt (`make plots2`, ~1 min, src/08_plots_part2.py): 7 PNGs `results/figures/p2_*.png`, results/examples_part2.md, SUMMARY.md mit Teil 2 + 9-Folien-Storyline.
   Δ werden als Seed-Mittel berichtet (Paraphrase +0,020, divers+Beispiele +0,001, naiv −0,032, aug_real +0,053); KI vom Haupt-Seed.
-- Alle Milestones (M0–M10) erledigt.
+- M11 erledigt (`make emb`, ~1,5 min): zweiter Klassifikator `make_clf(cfg, seed, kind="emb")` (MiniLM → StandardScaler → LogReg C=1), Skripte 05/07 mit `--clf emb`, Dateien `*_emb`. TF-IDF-Ergebnisse unverändert.
+  Teil 1 (Seeds Ø): echt10 0,90 | echt50 0,92 | naiv 0,85 | divers 0,80 (divers−naiv −0,053, 0/5).
+  Teil 2 Δ zu nur echt (0,884): naiv −0,003 | divers −0,024 | naiv+Bsp +0,008 (5/5) | divers+Bsp −0,001 | Paraphrase −0,001 | +50 echte +0,052. Filter hilft hier bei naiv/divers.
+  Robust: echt > synth; Vielfalt allein hilft nicht; Beispiele leicht positiv. Nicht robust: beste Variante (TF-IDF Paraphrase, Emb naiv+Bsp). Grafik p2_classifier_compare.png; SUMMARY „Robustheit“ + neue Gesamtfolgerung; Storyline Folie 8 = Robustheit.
+- Alle Milestones (M0–M11) erledigt.

@@ -79,6 +79,12 @@ Fertig wenn: augment_f1.csv, augment_seeds.csv, augment_diff.json, mix_ratios.cs
 - [x] SUMMARY.md um Teil 2 + 10-min-Storyline (Teil 1 ≈ 3 Folien, Teil 2 als Höhepunkt)
 Fertig wenn: alle PNGs folientauglich, SUMMARY vollständig.
 
+## M11 – Robustheit: zweiter Klassifikator (nach Rückfrage der Nutzerin ergänzt)
+- [x] `make_clf(kind="emb")`: MiniLM-Embeddings → Standardisierung → gleiche LogReg; Embeddings gecacht
+- [x] 05_downstream und 07_augment mit `--clf emb` (`make emb`), Ausgaben `*_emb.csv|json`, TF-IDF-Dateien unverändert (geprüft)
+- [x] Vergleichsgrafik `p2_classifier_compare.png`; SUMMARY: Abschnitt „Robustheit“, Gesamtfolgerung und Storyline angepasst
+Fertig wenn: alle Teil-1/2-Auswertungen für beide Klassifikatoren vorliegen und die Folgerung beide berücksichtigt.
+
 ## Änderungen am ursprünglichen Plan
 - Prompts auf **Englisch** statt Deutsch: Banking77 ist englisch; deutsche Synth-Daten wären mit TF-IDF auf englischem Testset wertlos.
 - Beide Prompts erhalten dieselbe 1-Satz-Intent-Beschreibung: Intent-Namen allein sind mehrdeutig (v. a. card_arrival vs. card_delivery_estimate).
@@ -104,3 +110,4 @@ Fertig wenn: alle PNGs folientauglich, SUMMARY vollständig.
 - M8: Gleiche Menge pro Intent wird **je Teil** bestimmt (Teil 1 und Teil 2 haben je 50/Intent) → Teil-1-Dateien und -Ergebnisse bleiben byte-identisch (geprüft per git diff; M5-Ausgaben neu gerechnet, unverändert). `load_conditions(parts=…)`: Standard nur Teil 1 (M5/M6 unverändert), M4 rechnet über alle Teile. Neue Spalte `label_fidelity` in intrinsic_metrics.csv (gleicher Prüfer wie M5) → „Fehlzuordnung“ laut Dozent für alle Synth-Sets an einer Stelle. `make_clf` nach common.py verschoben (für M9 wiederverwendet).
 - M9: (a) Obergrenze `aug_real` = real_small + 50 **weitere** echte pro Intent (gleiche Gesamtmenge 60/Intent wie die Anreicherungen) statt real_matched (50 echte ohne real_small) → fairer Vergleich; Lernkurve deshalb um 60 ergänzt (10/20/30/50/60, verschachtelt: immer real_small + weitere echte). (b) Gefilterte Sets: Prüfer nur auf real_small behält je Intent 23–70 Sätze → „bis zu 50“ pro Intent (n_train 271–294 statt 300), in filter_stats.csv dokumentiert. (c) Äquivalenz „entspricht N echten“ konservativ: interpoliert nur zwischen ansteigenden Punkten der Lernkurve (20→30 ist flach). (d) Zusätzlich augment_per_intent.csv und 2×2-Haupteffekte in augment_diff.json.
 - M10: Teil-2-Grafiken in eigenem Skript `src/08_plots_part2.py` (`make plots2`, Präfix `p2_`), damit die Teil-1-Grafiken unberührt bleiben; Stil/Farben aus 06 übernommen. Statt einer Kopierraten-Einzelgrafik steckt die Kopierrate als Panel in `p2_data_quality.png` (nur 1–2 %, eigene Folie lohnt nicht); zusätzlich `p2_filter.png`. UMAP als kleine Vielfache (je Variante ein Feld, gemeinsame Projektion), weil 6 Farben in einem Bild nicht lesbar sind. In Grafiken und SUMMARY werden Δ als Seed-Mittel berichtet (KI vom Haupt-Seed), da der Haupt-Seed bei divers + Beispiele (+0,018) vom Mittel (+0,001) abweicht. Storyline: 9 Folien, 4 für Teil 1, 5 für Teil 2.
+- M11 (nach OK der Nutzerin): Zweiter Klassifikator, weil TF-IDF als reiner Wortabgleich Varianten mit echtem Vokabular bevorzugen könnte. Embeddings vom selben MiniLM wie die Metriken (schlank, kein neues Modell; Überschneidung in SUMMARY benannt). Standardisierung vor der LogReg, damit C=1 ohne Tuning passt (nichts am Testset eingestellt). Ergebnis kippt die Rangfolge der Varianten (Paraphrase-Vorteil nur bei TF-IDF) → Gesamtfolgerung und Storyline angepasst; Mischanteile/Lernkurve werden Reserve-Folien.

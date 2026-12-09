@@ -46,7 +46,7 @@
 - **Wortbasierter Prüfer** für die Label-Treue: Er stuft ungewöhnliche Formulierungen eher als falsch ein. Die Label-Treue der diversen Daten ist daher vermutlich etwas unterschätzt.
 - **Faustregel-Filter** (Platzhalter, Vokalanteil < 0,20): Stark verfremdete, aber noch lesbare Sätze bleiben im Datensatz.
 - **Label-Rauschen in Banking77:** `card_arrival` und `card_delivery_estimate` überschneiden sich schon in den echten Daten.
-- **Einfacher Klassifikator** (TF-IDF): Ein Embedding-basierter Klassifikator könnte stärker von Vielfalt profitieren und weniger unter der Länge leiden.
+- **Einfacher Klassifikator** (TF-IDF): In M11 mit einem zweiten Klassifikator geprüft (Embeddings, siehe Abschnitt „Robustheit“). Dort profitiert Vielfalt **nicht** stärker, divers liegt sogar hinter naiv.
 - **Abdeckung und distinct-2 hängen von der Menge ab.** Verglichen werden deshalb nur Sets gleicher Größe (50 pro Intent).
 
 ### Grafiken (results/figures/)
@@ -110,7 +110,7 @@ Nur CPU. Die Generierung ist in `notebooks/generate_synthetic_colab.ipynb` (Cola
 5. **Filtern mit wenig Wissen hilft nicht.** Ein Prüfer, der nur 50 echte Sätze kennt, behält vor allem die Sätze, die real_small ohnehin schon abdeckt. Er wirft genau die neue Information weg. Nur die schwachen naiven Daten werden durch den Filter etwas weniger schädlich.
 6. **Synthetisch ist nicht gleich echt, auch in Teil 2.** 50 weitere echte Sätze bringen +0,053, die beste synthetische Variante +0,020. Die UMAP-Grafik zeigt weiterhin eigene „Synthetik-Inseln“. Paraphrase und die Varianten mit Beispielen liegen enger an den echten Punkten.
 
-**Gesamtfolgerung:** Vielfalt ist nur dann nützlich, wenn sie *an echten Daten verankert* ist. Für die Bank heißt das: echte Anfragen paraphrasieren lassen statt frei zu generieren, und nie naiv generierte Daten untermischen. Den Ersatz für echte Daten liefert keine Variante.
+**Folgerung mit TF-IDF:** Vielfalt ist nur dann nützlich, wenn sie *an echten Daten verankert* ist. Paraphrase ist hier die beste Variante. **Achtung:** Der Vorsprung von Paraphrase hält dem zweiten Klassifikator nicht stand, siehe „Robustheit“ unten. Die belastbare Gesamtfolgerung steht dort.
 
 ### Grenzen (zusätzlich zu Teil 1)
 - **Iteration nach Kenntnis der Testergebnisse:** Das Testset wurde in Teil 1 schon angesehen, die Gefahr der Überanpassung ist aber klein. Es gab keinen Prompt-Feinschliff am Testset, und jede Variante wurde genau einmal generiert.
@@ -137,6 +137,60 @@ make check && make clean && make metrics && make augment && make plots2
 ```
 Generierung: `notebooks/generate_synthetic_colab_v2.ipynb` (Colab, GPU). Die Rohausgaben liegen in `data/synthetic/synth_raw_outputs_v2.csv`.
 
+## Robustheit: zweiter Klassifikator (M11)
+
+**Warum:** TF-IDF vergleicht nur Wörter. Es könnte Varianten bevorzugen, die echtes Vokabular übernehmen (Paraphrase, Beispiele im Prompt), und Vielfalt benachteiligen. Deshalb wurden **alle Auswertungen aus Teil 1 und 2** mit einem zweiten Klassifikator wiederholt.
+
+**Wie der zweite Klassifikator funktioniert:**
+- Jeder Satz wird mit dem vortrainierten Satzmodell all-MiniLM-L6-v2 in einen Bedeutungsvektor (384 Zahlen) übersetzt.
+- Danach werden die Werte standardisiert und dieselbe logistische Regression (C = 1) trainiert.
+- Daten, Seeds, Testsätze und Filter-Regel sind identisch. Am Testset wurde nichts eingestellt.
+- Der Klassifikator erkennt Synonyme und Umformulierungen, z. B. „lost“ ≈ „misplaced“.
+
+### Ergebnisse im Vergleich (Seeds Ø)
+
+| | TF-IDF | Embeddings |
+|---|---|---|
+| **Teil 1:** echt 10 / echt 50 / naiv / divers (Ersatz) | 0,82 / 0,92 / 0,77 / 0,79 | 0,90 / 0,92 / 0,85 / 0,80 |
+| **Teil 1:** divers − naiv (Seed 42, KI) | +0,023 [−0,03; +0,08], 4/5 Seeds | **−0,053 [−0,11; +0,00], 0/5 Seeds** |
+| **Teil 2:** „nur echt“ (10/Intent) | 0,876 | 0,884 |
+| Δ + naiv | −0,032 (0/5) | −0,003 (2/5) |
+| Δ + divers | −0,004 (1/5) | **−0,024 (0/5)** |
+| Δ + naiv + Beispiele | −0,014 (0/5) | **+0,008 (5/5)** |
+| Δ + divers + Beispiele | +0,001 (3/5) | −0,001 (2/5) |
+| Δ + Paraphrase | **+0,020 (5/5)** | −0,001 (2/5) |
+| Δ + 50 weitere echte | **+0,053 (5/5)** | **+0,052 (5/5)** |
+| 2×2-Effekt Beispiele / Vielfalt | +0,012 / +0,022 | +0,017 / −0,015 |
+| Filter (Prüfer auf real_small) | schadet meist | hilft bei naiv (+0,011) und divers (+0,034), schadet bei divers + Beispiele |
+
+(x/5 = in wie vielen Seeds besser als „nur echt“)
+
+### Was bleibt, was kippt
+
+**Robust, gilt bei beiden Klassifikatoren:**
+1. **Echte Daten schlagen synthetische deutlich.** 50 weitere echte Sätze bringen bei beiden +0,05, die beste synthetische Variante höchstens +0,02 bzw. +0,008.
+2. **Der Vielfalts-Prompt allein hilft nicht.** Bei TF-IDF bringt er ±0, bei Embeddings schadet er (−0,024, in Teil 1 sogar schlechter als naiv).
+3. **Echte Beispiele im Prompt helfen leicht** (Effekt +0,012 bzw. +0,017).
+4. **Kein Gewinn durch synthetische Daten ist statistisch gesichert.**
+
+**Nicht robust, hängt vom Klassifikator ab:**
+- *Welche* Variante am besten ist: Bei TF-IDF ist es Paraphrase, bei Embeddings naiv + Beispiele.
+- Wie sehr naive Daten schaden: bei TF-IDF deutlich, bei Embeddings kaum.
+- Ob der Filter hilft.
+
+### Warum die Klassifikatoren so unterschiedlich reagieren
+- **TF-IDF belohnt Wortgleichheit.** Paraphrasen übernehmen das Vokabular echter Sätze und helfen deshalb. Naive Sätze enthalten viel Füllmaterial („Hi, I hope you're well …“), das als falsches Wortsignal stört.
+- **Embeddings bestrafen Bedeutungs-Ausreißer.** Füllwörter stören sie kaum, das erklärt, warum naiv hier kaum schadet. Die Persona-Geschichten und der Tippfehler-Stil des Vielfalts-Prompts liegen aber im Bedeutungsraum weit weg von echten Anfragen (Nähe zum Mittelpunkt 0,64, die niedrigste aller Varianten). Sie verschieben die Entscheidungsgrenzen in die falsche Richtung. Dazu passt, dass der Filter, der solche Ausreißer entfernt, bei Embeddings gerade divers hilft.
+- **Weniger Spielraum:** Der Embedding-Klassifikator bringt Sprachwissen mit. Schon mit 10 echten Sätzen pro Intent erreicht er 0,88–0,90 (TF-IDF: 0,82–0,88). Synthetische Daten können dann wenig ergänzen.
+- **Hinweis:** Embeddings und die Vielfalts-/Nähe-Metriken nutzen dasselbe Modell (MiniLM). Messung und Klassifikator teilen also einen „Blickwinkel“. Das erklärt, warum „Nähe“ hier das Abschneiden gut vorhersagt.
+
+### Belastbare Gesamtfolgerung (nach M11)
+> **Ein Vielfalts-Prompt macht synthetische Daten vielfältiger, aber nicht nützlicher. Vielfalt ohne Bezug zu echten Daten hilft bei keinem der beiden Klassifikatoren und schadet bei einem davon. Echte Beispiele im Prompt helfen leicht. Welche Generierungsart am meisten bringt, hängt aber vom Klassifikator ab, und kein Gewinn ist gesichert. Klar ist nur: Mehr echte Daten bringen mehr als jede synthetische Variante.**
+
+Für die Bank heißt das: Synthetische Daten sind höchstens ein kleiner Zusatz. Wenn überhaupt, dann verankert in echten Beispielen, und immer mit dem Klassifikator getestet, der später eingesetzt wird. Wer echte Anfragen sammeln kann, sollte das tun.
+
+**Grafik:** `p2_classifier_compare.png`. Reproduktion: `make emb && make plots2`. Die Dateien `results/*_emb.csv|json` haben dieselbe Struktur wie die TF-IDF-Dateien.
+
 ## Storyline für 10 Minuten (≈ 9 Folien)
 
 | # | Folie | Grafik | Kernsatz |
@@ -147,8 +201,8 @@ Generierung: `notebooks/generate_synthetic_colab_v2.ipynb` (Colab, GPU). Die Roh
 | 4 | Teil 1: Ergebnis | `f1_bars.png` (+ `confusion_pair.png` mündlich) | Divers +2 Punkte (nicht signifikant), beide klar schlechter als 50 echte Sätze. Hauptfehler: das ähnliche Intent-Paar. |
 | 5 | Iteration 2: Bank-Szenario | `p2_grid_2x2.png` (zuerst nur Gerüst) | Ersatz → Anreicherung. 5 Varianten nach Dozenten-Hinweisen; nur real_small als Wissen. |
 | 6 | Datenqualität | `p2_data_quality.png` | Beispiele machen Sätze realistischer; Paraphrase hat die höchste Abdeckung und Label-Treue, divers + Beispiele die höchste Vielfalt. |
-| 7 | **Ergebnis (Höhepunkt)** | `p2_f1_augment.png` | Nur Paraphrase hilft in 5/5 Seeds (+0,020); naiv schadet (−0,032); echte Daten bleiben vorn (+0,053). |
-| 8 | Mischanteile & Wert | `p2_mix_ratios.png` (+ `p2_learning_curve.png`) | Mehr naive Sätze → schlechter, mehr Paraphrasen → besser. 50 Paraphrasen ≈ 13 zusätzliche echte Sätze. |
-| 9 | Fazit & Grenzen | – | Vielfalt hilft nur verankert in echten Daten. Grenzen: 200 Testsätze, ein Generator, Iteration nach Teil 1. |
+| 7 | **Ergebnis (Höhepunkt)** | `p2_f1_augment.png` | Mit TF-IDF hilft nur Paraphrase (5/5 Seeds, +0,020), naiv schadet (−0,032), echte Daten bleiben vorn (+0,053). Überleitung: „Liegt das am Klassifikator?“ |
+| 8 | **Robustheit: zweiter Klassifikator** | `p2_classifier_compare.png` | Mit Embeddings kippt die Rangfolge: Paraphrase-Vorteil weg, divers schadet. Robust bleibt: echte > synthetisch, Vielfalt allein hilft nicht, Beispiele helfen leicht. |
+| 9 | Fazit & Grenzen | – | Vielfalt macht Daten vielfältiger, nicht nützlicher. Synthetische Daten höchstens als kleiner, verankerter Zusatz, immer mit dem Ziel-Klassifikator prüfen. Grenzen: 200 Testsätze, ein Generator, Iteration nach Teil 1. |
 
-Reserve-Folien (bei Nachfragen): `p2_filter.png` (Filtern hilft nicht), `p2_umap.png` / `umap.png` (Synthetik-Inseln), `label_fidelity.png` (card_delivery_estimate 16 %).
+Reserve-Folien (bei Nachfragen): `p2_mix_ratios.png` / `p2_learning_curve.png` (Mischanteile, Wert in echten Sätzen; TF-IDF), `p2_filter.png` (Filter; Ergebnis hängt vom Klassifikator ab), `p2_umap.png` / `umap.png` (Synthetik-Inseln), `label_fidelity.png` (card_delivery_estimate 16 %).

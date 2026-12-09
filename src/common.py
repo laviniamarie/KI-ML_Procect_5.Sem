@@ -34,17 +34,55 @@ def sample_per_intent(df, n: int, seed: int):
             .sort_values("intent", kind="stable").reset_index(drop=True))
 
 
-def make_clf(cfg: dict, seed: int):
-    """Der Klassifikator des Experiments: TF-IDF + logistische Regression (Parameter aus der Config)."""
+_EMB_MODEL = None
+_EMB_CACHE: dict[str, "object"] = {}
+
+
+def embed(cfg: dict, texts) -> "object":
+    """MiniLM-Satz-Embeddings (normiert), mit Cache pro Text -> jeder Satz wird nur einmal kodiert."""
+    import numpy as np
+
+    global _EMB_MODEL
+    texts = [str(t) for t in texts]
+    new = [t for t in dict.fromkeys(texts) if t not in _EMB_CACHE]
+    if new:
+        if _EMB_MODEL is None:
+            from sentence_transformers import SentenceTransformer
+            _EMB_MODEL = SentenceTransformer(cfg["embedding_model"], device="cpu")
+        vecs = _EMB_MODEL.encode(new, batch_size=64, normalize_embeddings=True, show_progress_bar=False)
+        _EMB_CACHE.update(zip(new, vecs))
+    return np.stack([_EMB_CACHE[t] for t in texts])
+
+
+def make_clf(cfg: dict, seed: int, kind: str = "tfidf"):
+    """Der Klassifikator des Experiments (Parameter aus der Config).
+
+    kind="tfidf": TF-IDF (Wort-1/2-Gramme) + logistische Regression (Hauptklassifikator, M5/M9).
+    kind="emb":   MiniLM-Satz-Embeddings + Standardisierung + dieselbe logistische Regression (M11).
+    """
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import FunctionTransformer, StandardScaler
 
     c = cfg["classifier"]
-    return make_pipeline(
-        TfidfVectorizer(ngram_range=tuple(c["tfidf_ngram_range"]), lowercase=True),
-        LogisticRegression(C=c["logreg_C"], max_iter=c["logreg_max_iter"], random_state=seed),
-    )
+    logreg = LogisticRegression(C=c["logreg_C"], max_iter=c["logreg_max_iter"], random_state=seed)
+    if kind == "tfidf":
+        return make_pipeline(TfidfVectorizer(ngram_range=tuple(c["tfidf_ngram_range"]), lowercase=True), logreg)
+    if kind == "emb":
+        steps = [FunctionTransformer(lambda x: embed(cfg, x))]
+        if c.get("emb_standardize", True):
+            steps.append(StandardScaler())
+        return make_pipeline(*steps, logreg)
+    raise ValueError(f"unbekannter Klassifikator: {kind}")
+
+
+def clf_kind_from_argv() -> tuple[str, str]:
+    """'--clf emb' auf der Kommandozeile -> ("emb", "_emb"); sonst ("tfidf", "") (Dateinamen unveraendert)."""
+    import sys
+
+    kind = sys.argv[sys.argv.index("--clf") + 1] if "--clf" in sys.argv else "tfidf"
+    return kind, ("" if kind == "tfidf" else f"_{kind}")
 
 
 def synth_names(cfg: dict, parts=("part1",)) -> list[str]:

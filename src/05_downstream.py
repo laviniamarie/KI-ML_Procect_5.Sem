@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import confusion_matrix, f1_score
 
-from common import load_conditions, load_config, make_clf, path, set_seed
+from common import load_conditions, load_config, make_clf, clf_kind_from_argv, path, set_seed
 
 N_BOOT = 2000
 
@@ -34,6 +34,7 @@ def macro_f1(y, p, labels) -> float:
 
 def main() -> None:
     cfg = load_config()
+    kind, suf = clf_kind_from_argv()  # M11: '--clf emb' -> zweiter Klassifikator, Dateien mit _emb
     main_seed = cfg["seed"]
     set_seed(main_seed)
     intents = list(cfg["intents"])
@@ -45,17 +46,17 @@ def main() -> None:
     seed_rows = []
     for s in cfg["eval_seeds"]:
         for name, df in load_conditions(cfg, seed=s).items():
-            pred = make_clf(cfg, s).fit(df["text"], df["intent"]).predict(test["text"])
+            pred = make_clf(cfg, s, kind).fit(df["text"], df["intent"]).predict(test["text"])
             seed_rows.append({"condition": name, "seed": s, "n_train": len(df), "macro_f1": macro_f1(y_test, pred, intents)})
     seeds = pd.DataFrame(seed_rows)
-    seeds.round(4).to_csv(res / "downstream_seeds.csv", index=False)
+    seeds.round(4).to_csv(res / f"downstream_seeds{suf}.csv", index=False)
 
     # --- 2. Feste Sets + Bootstrap -----------------------------------------
     rng = np.random.default_rng(main_seed)
     boot_idx = rng.integers(0, len(test), size=(N_BOOT, len(test)))
     preds, rows, per_intent, cms = {}, [], [], {}
     for name, df in load_conditions(cfg).items():
-        p = make_clf(cfg, main_seed).fit(df["text"], df["intent"]).predict(test["text"])
+        p = make_clf(cfg, main_seed, kind).fit(df["text"], df["intent"]).predict(test["text"])
         preds[name] = p
         boots = np.array([macro_f1(y_test[b], p[b], intents) for b in boot_idx])
         sd = seeds[seeds.condition == name]["macro_f1"]
@@ -67,9 +68,9 @@ def main() -> None:
         per_intent += [{"condition": name, "intent": i, "f1": round(f, 4)} for i, f in zip(intents, f1s)]
         cms[name] = confusion_matrix(y_test, p, labels=intents).tolist()
     out = pd.DataFrame(rows)
-    out.to_csv(res / "downstream_f1.csv", index=False)
-    pd.DataFrame(per_intent).to_csv(res / "downstream_per_intent.csv", index=False)
-    (res / "confusion_matrices.json").write_text(json.dumps({"labels": intents, "matrices": cms}, indent=1))
+    out.to_csv(res / f"downstream_f1{suf}.csv", index=False)
+    pd.DataFrame(per_intent).to_csv(res / f"downstream_per_intent{suf}.csv", index=False)
+    (res / f"confusion_matrices{suf}.json").write_text(json.dumps({"labels": intents, "matrices": cms}, indent=1))
 
     d = np.array([macro_f1(y_test[b], preds["synth_diverse"][b], intents) - macro_f1(y_test[b], preds["synth_naive"][b], intents)
                   for b in boot_idx])
@@ -82,11 +83,11 @@ def main() -> None:
                 > seeds[(seeds.condition == "synth_naive") & (seeds.seed == s)]["macro_f1"].iloc[0]
                 for s in cfg["eval_seeds"])),
             "n_seeds": len(cfg["eval_seeds"])}
-    (res / "downstream_diff.json").write_text(json.dumps(diff, indent=1))
+    (res / f"downstream_diff{suf}.json").write_text(json.dumps(diff, indent=1))
 
     # --- 3. Label-Treue ----------------------------------------------------
     full = pd.read_csv(path(cfg, "real_dir") / "real_train_full.csv")
-    checker = make_clf(cfg, main_seed).fit(full["text"], full["intent"])
+    checker = make_clf(cfg, main_seed, kind).fit(full["text"], full["intent"])
     checker_f1 = macro_f1(y_test, checker.predict(test["text"]), intents)
     fid = []
     for name in ("synth_naive", "synth_diverse"):
@@ -97,7 +98,7 @@ def main() -> None:
                 for i in intents]
     fid = pd.DataFrame(fid)
     fid["checker_test_macro_f1"] = round(checker_f1, 4)
-    fid.to_csv(res / "label_fidelity.csv", index=False)
+    fid.to_csv(res / f"label_fidelity{suf}.csv", index=False)
 
     # --- Ausgabe -----------------------------------------------------------
     print("Macro-F1 auf echtem Testset (n=%d):" % len(test))

@@ -11,6 +11,7 @@ Ausgaben (results/figures/):
   p2_data_quality.png  Vielfalt, Abdeckung, Label-Treue, Kopierrate fuer alle 5 Synth-Sets
   p2_filter.png        ungefiltert vs. gefiltert (Pruefer nur auf real_small)
   p2_umap.png          UMAP: echte Saetze vs. jedes Synth-Set (kleine Vielfache)
+  p2_classifier_compare.png  M11: TF-IDF vs. Embedding-Klassifikator (Teil 1 F1, Teil 2 Delta) - nur wenn *_emb.csv da
   + results/examples_part2.md  Beispielsaetze je Variante
 """
 from __future__ import annotations
@@ -217,6 +218,66 @@ def fig_filter(res, synths, figdir) -> None:
     save(fig, "p2_filter.png", figdir)
 
 
+def fig_clf_compare(res, synths, figdir) -> None:
+    """M11: Robustheit - dieselben Auswertungen mit zweitem Klassifikator (MiniLM-Embeddings)."""
+    if not (res / "augment_f1_emb.csv").exists() or not (res / "downstream_f1_emb.csv").exists():
+        print("   (p2_classifier_compare.png uebersprungen: erst 'make emb')")
+        return
+    kinds = [("", "TF-IDF (Wörter)", 1.0, None), ("_emb", "Embeddings (Bedeutung)", 0.5, "//")]
+    fig, axes = plt.subplots(1, 2, figsize=FIGSIZE, gridspec_kw={"width_ratios": [4, 6]})
+
+    # links: Teil 1, Macro-F1 (Seed-Mittel) bei Ersatz durch Synth
+    ax = axes[0]
+    conds = ["real_small", "real_matched", "synth_naive", "synth_diverse"]
+    names = ["echt\n10/Int.", "echt\n50/Int.", "naiv", "divers"]
+    x = np.arange(len(conds))
+    for k, (suf, lab, alpha, hatch) in enumerate(kinds):
+        f = pd.read_csv(res / f"downstream_f1{suf}.csv").set_index("condition")
+        v = f.loc[conds, "seeds_mean"].to_numpy()
+        xs = x - 0.2 + 0.4 * k
+        ax.bar(xs, v, width=0.38, color=[COLORS[c] for c in conds], alpha=alpha, hatch=hatch,
+               edgecolor=INK if hatch else "white", linewidth=1)
+        for xi, vi in zip(xs, v):
+            ax.text(xi, vi + 0.004, f"{vi:.2f}", ha="center", va="bottom", fontsize=12, rotation=90)
+    ax.set_xticks(x, names, fontsize=14)
+    ax.set_ylim(0.70, 0.99)
+    ax.set_ylabel("Macro-F1 (Mittel über 5 Seeds)")
+    ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True)
+    ax.set_title("Teil 1: Ersatz (je 50/Intent)", loc="left", fontsize=18)
+
+    # rechts: Teil 2, Delta zu "nur echt" (Seed-Mittel) bei Anreicherung
+    ax = axes[1]
+    order = [f"aug_{c}" for c in synths] + ["aug_real"]
+    names = [SHORT[c].replace(" + Beispiele", "\n+ Bsp.") for c in synths] + ["+ 50\nechte"]
+    cols = [ccol(c) for c in synths] + [REF]
+    x = np.arange(len(order))
+    for k, (suf, lab, alpha, hatch) in enumerate(kinds):
+        f = pd.read_csv(res / f"augment_f1{suf}.csv").set_index("condition")
+        v = f.loc[order, "seeds_mean"].to_numpy() - f.loc["real_small", "seeds_mean"]
+        w = f.loc[order, "seeds_wins_vs_real_small"].to_numpy()
+        xs = x - 0.2 + 0.4 * k
+        ax.bar(xs, v, width=0.38, color=cols, alpha=alpha, hatch=hatch, edgecolor=INK if hatch else "white",
+               linewidth=1, label=lab)
+        for xi, vi, wi in zip(xs, v, w):
+            ax.text(xi, vi + (0.002 if vi >= 0 else -0.002), f"{vi:+.3f} ({wi}/5)",
+                    ha="center", va="bottom" if vi >= 0 else "top", fontsize=12, rotation=90)
+    ax.axhline(0, color=INK, lw=1.5)
+    ax.set_xticks(x, names, fontsize=13)
+    ax.set_ylim(-0.075, 0.088)
+    ax.set_ylabel("Δ Macro-F1 zu „nur echt“")
+    ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True)
+    ax.set_title("Teil 2: Anreicherung von 10 echten/Intent", loc="left", fontsize=18)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(facecolor="#bbbbbb", edgecolor="white", label="TF-IDF (Wörter)"),
+                       Patch(facecolor="#bbbbbb", alpha=0.5, hatch="//", edgecolor=INK, label="Embeddings (Bedeutung)")],
+              frameon=False, loc="upper left", fontsize=14)
+    fig.suptitle("Hängt das Ergebnis vom Klassifikator ab?", x=0.02, ha="left", fontsize=24, fontweight="bold")
+    fig.text(0.02, -0.03, "Embeddings: all-MiniLM-L6-v2 → Standardisierung → gleiche LogReg (C=1) · gleiche Daten, Seeds und Testsätze · "
+             "x/5: Seeds besser als „nur echt“", fontsize=12, color=INK2)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    save(fig, "p2_classifier_compare.png", figdir)
+
+
 def fig_umap(cfg, synths, figdir) -> None:
     import umap
     from sentence_transformers import SentenceTransformer
@@ -278,6 +339,7 @@ def main() -> None:
     fig_lc(res, synths, figdir)
     fig_quality(res, synths, figdir)
     fig_filter(res, synths, figdir)
+    fig_clf_compare(res, synths, figdir)
     examples(cfg, synths, res)
     fig_umap(cfg, synths, figdir)
 

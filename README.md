@@ -27,6 +27,7 @@ make config   # prüft, ob die Config lädt
 | M5 Downstream | `make downstream` | `results/downstream_f1.csv` |
 | M6 Plots | `make plots` | `results/figures/*.png`, `results/SUMMARY.md` |
 | M9 Anreicherung (Teil 2) | `make augment` (~2 min) | `results/augment_f1.csv`, `mix_ratios.csv`, `learning_curve.csv`, `filter_stats.csv` |
+| M11 Zweiter Klassifikator | `make emb` (~1,5 min) | `results/*_emb.csv`, `*_emb.json` |
 | M10 Plots Teil 2 | `make plots2` (~1 min) | `results/figures/p2_*.png`, `results/SUMMARY.md` (Teil 2 + Storyline) |
 
 Alle Parameter stehen in `configs/config.yaml`. Fortschritt: siehe `ROADMAP.md`.

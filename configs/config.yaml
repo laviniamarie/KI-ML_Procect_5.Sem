@@ -114,6 +114,9 @@ classifier:
   tfidf_ngram_range: [1, 2]
   logreg_C: 1.0
   logreg_max_iter: 1000
+  # M11: zweiter Klassifikator "emb" = MiniLM-Satz-Embeddings (embedding_model) -> Standardisierung -> gleiche LogReg.
+  # Standardisierung, damit dieselben LogReg-Parameter (C=1) sinnvoll sind; nichts am Testset eingestellt.
+  emb_standardize: true
 
 paths:
   real_dir: data/real

@@ -1,0 +1,5 @@
+condition,n_train,macro_f1,ci95_low,ci95_high,seeds_mean,seeds_std
+real_small,50,0.8839,0.8365,0.923,0.9,0.0112
+real_matched,250,0.9358,0.9013,0.9658,0.9174,0.0156
+synth_naive,250,0.8624,0.814,0.9068,0.8511,0.0088
+synth_diverse,250,0.8099,0.758,0.8537,0.8039,0.029

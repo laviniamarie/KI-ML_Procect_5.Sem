@@ -33,7 +33,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import f1_score
 
-from common import load_config, make_clf, path, set_seed, synth_names
+from common import load_config, make_clf, clf_kind_from_argv, path, set_seed, synth_names
 
 N_BOOT = 2000
 
@@ -63,6 +63,7 @@ def equivalent_real(f1: float, curve: pd.Series) -> float:
 
 def main() -> None:
     cfg = load_config()
+    kind, suf = clf_kind_from_argv()  # M11: '--clf emb' -> zweiter Klassifikator, Dateien mit _emb
     main_seed = cfg["seed"]
     set_seed(main_seed)
     intents = list(cfg["intents"])
@@ -81,7 +82,7 @@ def main() -> None:
     pools = {c: pd.read_csv(proc / f"synth_{c}_pool.csv", keep_default_na=False)[["text", "intent"]] for c in synths}
 
     # --- Filter: Pruefer NUR auf real_small (Bank-Regel) -------------------
-    checker = make_clf(cfg, main_seed).fit(real_small["text"], real_small["intent"])
+    checker = make_clf(cfg, main_seed, kind).fit(real_small["text"], real_small["intent"])
     filt_pools, fstats = {}, []
     for c in synths:
         p = pools[c]
@@ -93,7 +94,7 @@ def main() -> None:
             fstats.append({"condition": c, "intent": i, "pool": int(m.sum()), "kept": kept,
                            "kept_share": round(kept / m.sum(), 4), "n_used": min(kept, n_syn)})
     fstats = pd.DataFrame(fstats)
-    fstats.to_csv(res / "filter_stats.csv", index=False)
+    fstats.to_csv(res / f"filter_stats{suf}.csv", index=False)
 
     def train_sets(seed: int | None) -> dict[str, pd.DataFrame]:
         """Trainingsmengen; seed=None -> Haupt-Seed mit den festen Dateien aus M3."""
@@ -108,7 +109,7 @@ def main() -> None:
         return out
 
     def fit_pred(df: pd.DataFrame, s: int) -> np.ndarray:
-        return make_clf(cfg, s).fit(df["text"], df["intent"]).predict(test["text"])
+        return make_clf(cfg, s, kind).fit(df["text"], df["intent"]).predict(test["text"])
 
     # --- 1. Seeds ----------------------------------------------------------
     seed_rows = []
@@ -117,7 +118,7 @@ def main() -> None:
             seed_rows.append({"condition": name, "seed": s, "n_train": len(df),
                               "macro_f1": round(macro_f1(y_test, fit_pred(df, s), intents), 4)})
     seeds = pd.DataFrame(seed_rows)
-    seeds.to_csv(res / "augment_seeds.csv", index=False)
+    seeds.to_csv(res / f"augment_seeds{suf}.csv", index=False)
 
     # --- 4. Lernkurve (vor 2., fuer die Aequivalenz) -----------------------
     lc_rows = []
@@ -128,7 +129,7 @@ def main() -> None:
             lc_rows.append({"real_per_intent": k, "seed": s, "n_train": len(df),
                             "macro_f1": round(macro_f1(y_test, fit_pred(df, s), intents), 4)})
     lc = pd.DataFrame(lc_rows)
-    lc.to_csv(res / "learning_curve.csv", index=False)
+    lc.to_csv(res / f"learning_curve{suf}.csv", index=False)
     curve = lc.groupby("real_per_intent")["macro_f1"].mean()
 
     # --- 2. Haupt-Seed + Bootstrap -----------------------------------------
@@ -161,8 +162,8 @@ def main() -> None:
             diffs[name] = {"delta": rows[-1]["delta_vs_real_small"], "ci95": [rows[-1]["delta_ci95_low"], rows[-1]["delta_ci95_high"]],
                            "share_boot_better": round(float((d > 0).mean()), 4), "seeds_wins": wins}
     out = pd.DataFrame(rows)
-    out.to_csv(res / "augment_f1.csv", index=False)
-    pd.DataFrame(per_intent).to_csv(res / "augment_per_intent.csv", index=False)
+    out.to_csv(res / f"augment_f1{suf}.csv", index=False)
+    pd.DataFrame(per_intent).to_csv(res / f"augment_per_intent{suf}.csv", index=False)
 
     # 2x2-Haupteffekte auf Seed-Mitteln (ungefiltert): Few-shot-Effekt und Vielfalt-Effekt
     m = seeds.groupby("condition")["macro_f1"].mean()
@@ -173,7 +174,7 @@ def main() -> None:
         "interaction": round((g("diverse_fewshot") - g("naive_fewshot")) - (g("diverse") - g("naive")), 4),
         "note": "auf Seed-Mittel der ungefilterten aug_*-Bedingungen (Macro-F1-Punkte)",
     }.items()}
-    (res / "augment_diff.json").write_text(json.dumps({"vs_real_small": diffs, "effects_2x2": effects,
+    (res / f"augment_diff{suf}.json").write_text(json.dumps({"vs_real_small": diffs, "effects_2x2": effects,
                                                        "n_seeds": len(cfg["eval_seeds"]), "n_boot": N_BOOT}, indent=1))
 
     # --- 3. Mischanteile ---------------------------------------------------
@@ -185,7 +186,7 @@ def main() -> None:
                 mix_rows.append({"condition": c, "synth_per_intent": k, "seed": s, "n_train": len(df),
                                  "macro_f1": round(macro_f1(y_test, fit_pred(df, s), intents), 4)})
     mix = pd.DataFrame(mix_rows)
-    mix.to_csv(res / "mix_ratios.csv", index=False)
+    mix.to_csv(res / f"mix_ratios{suf}.csv", index=False)
 
     # --- Ausgabe -----------------------------------------------------------
     pd.set_option("display.width", 200)
