@@ -4,7 +4,7 @@ Liest nur Ergebnisse aus results/ und Daten aus data/ - rechnet nichts neu ausse
 Bedingungen werden aus den CSVs gelesen; neue (Teil 2) bekommen ihre feste Farbe aus COLORS.
 
 Ausgaben (results/figures/):
-  f1_bars.png              Macro-F1 je Bedingung mit 95%-Bootstrap-KI
+  f1_bars.png              Macro-F1 je Bedingung (Mittel ueber 5 Seeds, Punkte = einzelne Seeds)
   diversity_vs_realism.png Vielfalt vs. Abdeckung / Naehe zu echten Daten
   label_fidelity.png       Label-Treue je Intent (naiv vs. divers)
   confusion_pair.png       Verwechslung card_arrival <-> card_delivery_estimate
@@ -65,22 +65,26 @@ def col(c: str) -> str:
 
 
 def fig_f1(res, figdir) -> None:
+    """Balken = Mittel ueber die 5 Eval-Seeds (wie p2_f1_augment), Punkte = einzelne Seeds."""
     df = pd.read_csv(res / "downstream_f1.csv")
+    seeds = pd.read_csv(res / "downstream_seeds.csv")
     fig, ax = plt.subplots(figsize=FIGSIZE)
     x = np.arange(len(df))
-    ax.bar(x, df["macro_f1"], width=0.6, color=[col(c) for c in df.condition], edgecolor="white", linewidth=2)
-    ax.errorbar(x, df["macro_f1"], yerr=[df.macro_f1 - df.ci95_low, df.ci95_high - df.macro_f1],
-                fmt="none", ecolor=INK, elinewidth=2, capsize=8)
-    for xi, (f, hi, n) in enumerate(zip(df.macro_f1, df.ci95_high, df.n_train)):
-        ax.text(xi, hi + 0.02, f"{f:.2f}", ha="center", va="bottom", fontsize=22, fontweight="bold")
+    ax.bar(x, df["seeds_mean"], width=0.6, color=[col(c) for c in df.condition], edgecolor="white", linewidth=2)
+    for xi, c in enumerate(df.condition):  # einzelne Seeds als Punkte -> Streuung sichtbar
+        v = seeds[seeds.condition == c]["macro_f1"].to_numpy()
+        ax.scatter(np.full(len(v), xi) + np.linspace(-0.12, 0.12, len(v)), v, s=36, color=INK, zorder=3)
+    for xi, (c, m, n) in enumerate(zip(df.condition, df.seeds_mean, df.n_train)):
+        top = max(m, seeds[seeds.condition == c].macro_f1.max())
+        ax.text(xi, top + 0.02, f"{m:.2f}", ha="center", va="bottom", fontsize=22, fontweight="bold")
         ax.text(xi, 0.03, f"n={n}", ha="center", va="bottom", fontsize=14, color="white", fontweight="bold")
     ax.set_xticks(x, [lbl(c) for c in df.condition])
     ax.set_ylim(0, 1.08)
     ax.set_ylabel("Macro-F1 auf echtem Testset")
     ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True)
     ax.set_title("Klassifikator-Qualität je Trainingsdaten", loc="left")
-    ax.text(0, -0.2, "TF-IDF + Logistische Regression · 200 echte Testsätze · Fehlerbalken: 95%-Bootstrap-KI",
-            transform=ax.transAxes, fontsize=14, color=INK2)
+    ax.text(0, -0.2, "TF-IDF + Logistische Regression · 200 echte Testsätze · Balken: Mittel über 5 Seeds · "
+            "Punkte: einzelne Seeds", transform=ax.transAxes, fontsize=14, color=INK2)
     save(fig, "f1_bars.png", figdir)
 
 

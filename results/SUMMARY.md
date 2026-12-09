@@ -52,7 +52,7 @@
 ### Grafiken (results/figures/)
 | Datei | Aussage |
 |---|---|
-| `f1_bars.png` | F1 je Trainingsdaten mit KI: synthetisch < echt, divers ≈ naiv (+2 Punkte) |
+| `f1_bars.png` | F1 je Trainingsdaten (Seed-Mittel, Punkte = Seeds): synthetisch < echt, divers ≈ naiv (+2 Punkte) |
 | `diversity_vs_realism.png` | Vielfalt vs. Abdeckung bzw. Nähe: der Zielkonflikt |
 | `label_fidelity.png` | Label-Treue je Intent: der Einbruch bei card_delivery_estimate |
 | `confusion_pair.png` | Verwechslung im ähnlichen Intent-Paar |
@@ -122,7 +122,7 @@ Nur CPU. Die Generierung ist in `notebooks/generate_synthetic_colab.ipynb` (Cola
 ### Grafiken Teil 2 (results/figures/)
 | Datei | Aussage |
 |---|---|
-| `p2_f1_augment.png` | Anreicherung je Variante mit Seeds und Siegen: nur Paraphrase hebt real_small zuverlässig |
+| `p2_f1_augment.png` | Anreicherung je Variante mit Seeds und Siegen: mit TF-IDF hebt nur Paraphrase real_small zuverlässig (5/5) |
 | `p2_grid_2x2.png` | 2×2 (Vielfalt × Beispiele) + Paraphrase als Kacheln |
 | `p2_mix_ratios.png` | Mischanteile 0/10/25/50: naiv fällt, Paraphrase steigt |
 | `p2_learning_curve.png` | Was 50 synthetische Sätze wert sind, gemessen in echten Sätzen |

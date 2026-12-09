@@ -65,7 +65,7 @@ def fig_f1(res, synths, figdir) -> None:
     ax.set_ylim(0.80, 0.96)
     ax.set_ylabel("Macro-F1 (Mittel über 5 Seeds)")
     ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True)
-    ax.set_title("Hilft Anreichern? Nur Paraphrase hebt real_small zuverlässig", loc="left")
+    ax.set_title("Mit TF-IDF: Nur Paraphrase hebt die echten Daten (5/5 Seeds)", loc="left")
     ax.text(0, -0.24, "Training: 10 echte/Intent + 50 synthetische/Intent · Zahl über Balken: Δ zu „nur echt“ · "
             "Punkte: einzelne Seeds · weiß: in wie vielen Seeds besser als „nur echt“",
             transform=ax.transAxes, fontsize=13, color=INK2)
@@ -127,7 +127,7 @@ def fig_mix(res, synths, figdir) -> None:
     ax.set_xlabel("Synthetische Sätze pro Intent zusätzlich zu 10 echten")
     ax.set_ylabel("Macro-F1 (Mittel über 5 Seeds)")
     ax.grid(True, color=GRID); ax.set_axisbelow(True)
-    ax.set_title("Mischanteile: Mehr synthetisch hilft nur bei Paraphrase", loc="left")
+    ax.set_title("Mischanteile (TF-IDF): Mehr synthetisch hilft nur bei Paraphrase", loc="left")
     ax.text(0, -0.17, "Bei 0 = nur die 10 echten Sätze pro Intent (real_small) · je Punkt 5 Seeds (Teilmenge der Synth-Sätze)",
             transform=ax.transAxes, fontsize=13, color=INK2)
     save(fig, "p2_mix_ratios.png", figdir)
@@ -151,7 +151,7 @@ def fig_lc(res, synths, figdir) -> None:
     ax.set_xlabel("Echte Trainingssätze pro Intent")
     ax.set_ylabel("Macro-F1 (Mittel über 5 Seeds)")
     ax.grid(True, color=GRID); ax.set_axisbelow(True)
-    ax.set_title("Was sind 50 synthetische Sätze wert?", loc="left")
+    ax.set_title("Was sind 50 synthetische Sätze wert? (nur TF-IDF)", loc="left")
     ax.text(0, -0.17, "Blau: Lernkurve nur echte (Band ±1 Std) · Linien: 10 echte + 50 synth./Intent · "
             "Äquivalenz konservativ interpoliert (nur ansteigende Punkte)", transform=ax.transAxes, fontsize=13, color=INK2)
     save(fig, "p2_learning_curve.png", figdir)
@@ -212,7 +212,7 @@ def fig_filter(res, synths, figdir) -> None:
     ax.set_ylabel("Δ Macro-F1 zu „nur echt“")
     ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True)
     ax.legend(frameon=False, loc="upper left")
-    ax.set_title("Filtern mit dem real_small-Prüfer hilft nicht", loc="left")
+    ax.set_title("Filtern mit dem real_small-Prüfer hilft nicht (TF-IDF)", loc="left")
     ax.text(0, -0.24, "Filter: behalte nur Sätze, die ein Klassifikator auf den 50 echten Sätzen richtig zuordnet → "
             "verwirft gerade das, was real_small noch nicht kennt", transform=ax.transAxes, fontsize=13, color=INK2)
     save(fig, "p2_filter.png", figdir)
