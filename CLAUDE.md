@@ -44,6 +44,8 @@ Teil 2 („Iteration 2“, Bank-Szenario): Die Bank reichert ihre wenigen echten
 - Roadmap um Teil 2 (M7–M10) erweitert.
 - M6 erledigt (`make plots`, ~2 min wegen UMAP): 6 PNGs in results/figures/, results/examples.md, results/SUMMARY.md (Teil 1). Farben/Labels pro Bedingung in COLORS/LABELS in src/06_plots_summary.py (Teil-2-Bedingungen schon vorbelegt).
   UMAP-Befund: synthetische Sätze bilden pro Intent eigene „Inseln“ neben den echten.
-- M7 teilweise: Prompts `naive_fewshot`/`diverse_fewshot`/`paraphrase` + `synth_conditions` in config.yaml; `make notebook` baut auch notebooks/generate_synthetic_colab_v2.ipynb (build_v2 in src/build_colab_notebook.py; Teil-1-Notebook byte-identisch). Smoke-Test ok (Paarung, Attribute = Teil 1, Beispiele nur aus real_small).
-  Wartet auf Upload von synth_naive_fewshot.csv / synth_diverse_fewshot.csv / synth_paraphrase.csv / synth_raw_outputs_v2.csv → dann pullen + `make check`.
-  Für M8 notiert: Markdown-Sternchen (**…**) in Ausgaben entfernen; Label-Rauschen: Prüfer auf übrigen echten Daten widerspricht nur 2/50 real_small-Sätzen (beide card_delivery_estimate); 8/40 card_arrival-Testsätze fragen nach dem Zeitpunkt → Unschärfe liegt in Banking77 selbst, Beispiele bewusst nicht kuratiert.
+- M7 erledigt: Prompts `naive_fewshot`/`diverse_fewshot`/`paraphrase` + `synth_conditions` in config.yaml; Notebook v2 (`make notebook`, build_v2). Colab-Lauf 3B, 210 Aufrufe → 1050 Sätze (je 350 bzw. 350/350), 0 % exakte Kopien echter Beispiele, 1–2 % gleicher Satzanfang wie ein Beispiel.
+  Parser-Rückfall für unnummerierte Ausgaben (Tippfehler-Stil) ergänzt; Teil-1-Daten unverändert.
+  Auffällig: Few-shot/Paraphrase deutlich kürzer (naive_fewshot 18,0 / diverse_fewshot ~16,5 / paraphrase 16,9 Wörter vs. Teil 1 27,5 / 21,0; echt 10,5); Hi/Hello/Dear nur noch 4–7 % (Teil 1 naiv 36 %).
+  Für M8 notiert: Label-Rauschen liegt in Banking77 selbst (Prüfer auf übrigen echten Daten widerspricht nur 2/50 real_small-Sätzen; 8/40 card_arrival-Testsätze fragen nach dem Zeitpunkt) → Beispiele bewusst nicht kuratiert.
+- Nächster Schritt: M8 (Bereinigen Teil 2, Kopier-Filter, Metriken für 5 Synth-Sets).

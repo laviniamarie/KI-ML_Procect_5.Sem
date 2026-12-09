@@ -154,6 +154,11 @@ My debit card isn't with the kids who are staying home. How can I report it lost
 "Block stolen card, please?",lost_or_stolen_card,diverse_fewshot,2,2,a university student,casual and colloquial,very short (3-6 words),Qwen/Qwen2.5-3B-Instruct
 "Need to block stolen, card gone.",lost_or_stolen_card,diverse_fewshot,2,3,a university student,casual and colloquial,very short (3-6 words),Qwen/Qwen2.5-3B-Instruct
 "Stolen card, need assistance now.",lost_or_stolen_card,diverse_fewshot,2,4,a university student,casual and colloquial,very short (3-6 words),Qwen/Qwen2.5-3B-Instruct
+my card gone stiolen,lost_or_stolen_card,diverse_fewshot,3,0,a teenager with a first bank account,with a few typos and no punctuation,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
+need new card fast,lost_or_stolen_card,diverse_fewshot,3,1,a teenager with a first bank account,with a few typos and no punctuation,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
+wanna block my lost card,lost_or_stolen_card,diverse_fewshot,3,2,a teenager with a first bank account,with a few typos and no punctuation,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
+lost my card nd want a new one,lost_or_stolen_card,diverse_fewshot,3,3,a teenager with a first bank account,with a few typos and no punctuation,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
+missing card and need to block it,lost_or_stolen_card,diverse_fewshot,3,4,a teenager with a first bank account,with a few typos and no punctuation,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
 Hey there! I'm afraid my credit card must've gotten misplaced somewhere. Is there anything I can do right away to secure my account?,lost_or_stolen_card,diverse_fewshot,4,0,a retired woman,casual and colloquial,long (two to three sentences with context),Qwen/Qwen2.5-3B-Instruct
 "Oh no, my bank card just vanished from my wallet. Can you guide me through blocking it please?",lost_or_stolen_card,diverse_fewshot,4,1,a retired woman,casual and colloquial,long (two to three sentences with context),Qwen/Qwen2.5-3B-Instruct
 "Gosh, I'm so stressed out. My debit card disappeared last night. Do you have any suggestions on how to handle this?",lost_or_stolen_card,diverse_fewshot,4,2,a retired woman,casual and colloquial,long (two to three sentences with context),Qwen/Qwen2.5-3B-Instruct
@@ -209,6 +214,11 @@ Could you inform me how the interbank exchange rate is calculated?,exchange_rate
 What specific method does your bank use to determine exchange rates for transactions?,exchange_rate,diverse_fewshot,0,2,a self-employed craftsman,as a direct question,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
 Kindly clarify which exchange rate formula is applied when I make cross-currency transfers?,exchange_rate,diverse_fewshot,0,3,a self-employed craftsman,as a direct question,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
 Is there any particular formula or method you follow when converting currency through your services?,exchange_rate,diverse_fewshot,0,4,a self-employed craftsman,as a direct question,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
+what rate you use for ctry exschange?,exchange_rate,diverse_fewshot,1,0,a retired woman,with a few typos and no punctuation,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
+how bout dis ctry ex rate?,exchange_rate,diverse_fewshot,1,1,a retired woman,with a few typos and no punctuation,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
+how it come 2 dis ex rate u give?,exchange_rate,diverse_fewshot,1,2,a retired woman,with a few typos and no punctuation,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
+"basically, wat cmes to d cny ex rate?",exchange_rate,diverse_fewshot,1,3,a retired woman,with a few typos and no punctuation,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
+whatcha basing dat ex rate on?,exchange_rate,diverse_fewshot,1,4,a retired woman,with a few typos and no punctuation,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
 "What kind of money does your bank use to change my cash, please?",exchange_rate,diverse_fewshot,2,0,an elderly man who is not tech-savvy,frustrated and impatient,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
 Why does it cost so much to change my cash?,exchange_rate,diverse_fewshot,2,1,an elderly man who is not tech-savvy,frustrated and impatient,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
 Could you tell me how they decide on the rate they give?,exchange_rate,diverse_fewshot,2,2,an elderly man who is not tech-savvy,frustrated and impatient,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
@@ -234,6 +244,11 @@ Could you kindly inform me on the methodology behind determining the exchange ra
 What criteria are considered when setting the exchange rates for currency conversions according to your bank?,exchange_rate,diverse_fewshot,6,2,a retired woman,extremely polite and formal,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
 "If it’s possible, could you provide details on the specific algorithm or factors that influence the rates when converting currencies?",exchange_rate,diverse_fewshot,6,3,a retired woman,extremely polite and formal,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
 Is there any particular process or formula that your bank uses to determine the exchange rates for currency conversion?,exchange_rate,diverse_fewshot,6,4,a retired woman,extremely polite and formal,medium (one sentence),Qwen/Qwen2.5-3B-Instruct
+what u use fer currency conersions?,exchange_rate,diverse_fewshot,7,0,a self-employed craftsman,with a few typos and no punctuation,very short (3-6 words),Qwen/Qwen2.5-3B-Instruct
+rate u use for swap?,exchange_rate,diverse_fewshot,7,1,a self-employed craftsman,with a few typos and no punctuation,very short (3-6 words),Qwen/Qwen2.5-3B-Instruct
+how u get ur rate?,exchange_rate,diverse_fewshot,7,2,a self-employed craftsman,with a few typos and no punctuation,very short (3-6 words),Qwen/Qwen2.5-3B-Instruct
+conversions rite rate u us?,exchange_rate,diverse_fewshot,7,3,a self-employed craftsman,with a few typos and no punctuation,very short (3-6 words),Qwen/Qwen2.5-3B-Instruct
+what rate i get fr conversion?,exchange_rate,diverse_fewshot,7,4,a self-employed craftsman,with a few typos and no punctuation,very short (3-6 words),Qwen/Qwen2.5-3B-Instruct
 Why so slow?,exchange_rate,diverse_fewshot,8,0,a business traveler,frustrated and impatient,very short (3-6 words),Qwen/Qwen2.5-3B-Instruct
 Rates please?,exchange_rate,diverse_fewshot,8,1,a business traveler,frustrated and impatient,very short (3-6 words),Qwen/Qwen2.5-3B-Instruct
 Where do you get these?,exchange_rate,diverse_fewshot,8,2,a business traveler,frustrated and impatient,very short (3-6 words),Qwen/Qwen2.5-3B-Instruct

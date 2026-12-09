@@ -57,7 +57,7 @@ Prompts werden vor dem Colab-Lauf festgelegt und nicht nachjustiert („Iteratio
 - [x] `build_colab_notebook.py` verallgemeinern: Notebook v2 erzeugt nur die 2 neuen Bedingungen (real_small eingebettet)
 - [x] Lokaler Smoke-Test (0.5B, CPU), 2–3 Beispiel-Prompts zeigen, README-Anleitung ergänzen
 - [x] Paraphrase-Variante ergänzt (`prompts.paraphrase`, Bedingung `paraphrase`), Smoke-Test ok
-- [ ] Colab-Lauf durch Nutzer, Upload, `make check`
+- [x] Colab-Lauf durch Nutzer, Upload, `make check`
 Fertig wenn: synth_naive_fewshot.csv / synth_diverse_fewshot.csv / synth_paraphrase.csv / synth_raw_outputs_v2.csv geprüft in data/synthetic/.
 
 ## M8 – Teil 2: Prüfen & Bereinigen
@@ -100,3 +100,4 @@ Fertig wenn: alle PNGs folientauglich, SUMMARY vollständig.
 - M6: Zusätzliche Grafiken `label_fidelity.png` und `diversity_vs_realism.png` (Zielkonflikt Vielfalt vs. Realitätsnähe); UMAP mit real_matched (50/Intent) statt real_small, damit alle drei Gruppen gleich groß sind. Farben fest pro Bedingung (blau/orange/aqua per Validator geprüft; grau = Referenz).
 - M7: diverse_fewshot nutzt exakt dieselbe Persona/Stil/Länge wie Teil-1-diverse für dasselbe (Intent, Aufruf) (aus synth_raw_outputs.csv eingebettet); naive_fewshot und diverse_fewshot erhalten pro Aufruf dieselben 3 Beispiele → jede Zelle des 2×2 unterscheidet sich von ihrem Nachbarn nur in einem Faktor. 02_parse/02_check laufen über `synth_conditions` aus der Config; 02_check zeigt für Few-shot-Bedingungen die Kopierrate (Filter folgt in M8).
 - Nach Rückmeldung des Dozenten (Themenfreigabe mit Hinweisen; mit Nutzer abgestimmt): (a) **Paraphrasierung** als 5. Variante in Teil 2 (pro Aufruf 1 real_small-Satz → 5 Umformulierungen; Quellen reihum, Seed-gemischt; Bank-Regel eingehalten), noch vor dem Colab-Lauf eingebaut; (b) **Mischanteile** in M9 (real_small + 0/10/25/50 synthetische pro Intent), da der Dozent gemischte Daten in verschiedenen Anteilen fordert. Übrige Hinweise (echtes Testset, Referenz nur echt, Vielfalt/Nähe/Fehlzuordnung messen, Generator/Klassifikator/Menge konstant) waren bereits abgedeckt.
+- M7: Parser-Rückfall ergänzt: Im Stil „typos and no punctuation“ ließ das Modell in 3 Aufrufen (diverse_fewshot) auch die Nummerierung weg → Sätze wurden verworfen (Benachteiligung genau dieses Stils). Enthält eine Ausgabe gar keine Nummer/Aufzählung, gilt jetzt jede Zeile mit Buchstaben als Satz. Teil-1-Daten bleiben dadurch unverändert (geprüft); beide Notebooks neu gebaut (eingebetteter Parser).
