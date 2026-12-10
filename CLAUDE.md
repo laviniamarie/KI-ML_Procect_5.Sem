@@ -65,4 +65,5 @@ Teil 2 („Iteration 2“, Bank-Szenario): Die Bank reichert ihre wenigen echten
   Teil 2 Δ zu nur echt (0,884): naiv −0,003 | divers −0,024 | naiv+Bsp +0,008 (5/5) | divers+Bsp −0,001 | Paraphrase −0,001 | +50 echte +0,052. Filter hilft hier bei naiv/divers.
   Robust: echt > synth; Vielfalt allein hilft nicht; Beispiele leicht positiv. Nicht robust: beste Variante (TF-IDF Paraphrase, Emb naiv+Bsp). Grafik p2_classifier_compare.png; SUMMARY „Robustheit“ + neue Gesamtfolgerung; Storyline Folie 8 = Robustheit.
 - Alle Milestones (M0–M11) erledigt.
+- Präsentationsgrafiken mit Fachbegriffen (4 Generierungsarten, ohne divers + Beispiele): `make plots2-pres` → results/figures/praesentation/.
 - Präsentation: Plan in `PRESENTATION_PLAN.md` (11 Folien, ≈ 9:15 min, Kernbotschaft, Zahlen mit Quelle, offene Fallstricke wie f1_bars mit Seed-42-Werten und veraltete p2-Titel, Diskussionsfragen). Nächster Schritt: Folien bauen (neuer Chat).

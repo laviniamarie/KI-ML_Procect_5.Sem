@@ -13,11 +13,17 @@ Ausgaben (results/figures/):
   p2_umap.png          UMAP: echte Saetze vs. jedes Synth-Set (kleine Vielfache)
   p2_classifier_compare.png  M11: TF-IDF vs. Embedding-Klassifikator (Teil 1 F1, Teil 2 Delta) - nur wenn *_emb.csv da
   + results/examples_part2.md  Beispielsaetze je Variante
+
+Praesentationsfassung (`make plots2-pres` = --praesentation): nur die 4 Generierungsarten des Dozenten
+(Zero-Shot, Zero-Shot + Vielfalt, Few-Shot, Paraphrase; ohne die Kombination divers + Beispiele),
+Fachbegriffe statt Kurznamen, Titel mit Klassifikator. Schreibt p2_f1_augment, p2_data_quality und
+p2_classifier_compare nach results/figures/praesentation/ - die Standardgrafiken bleiben unberuehrt.
 """
 from __future__ import annotations
 
 import importlib
 import json
+import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -31,6 +37,24 @@ REF = "#8a8a8a"  # Obergrenze echt = grau wie Referenz in Teil 1
 
 SHORT = {"naive": "naiv", "diverse": "divers", "naive_fewshot": "naiv + Beispiele",
          "diverse_fewshot": "divers + Beispiele", "paraphrase": "Paraphrase"}
+# Praesentation: Fachbegriffe (Hinweise des Dozenten); Kombination divers + Beispiele nur im Backup
+PRES_SYNTHS = ["naive", "diverse", "naive_fewshot", "paraphrase"]
+PRES_SHORT = {"naive": "Zero-Shot\n(naiv)", "diverse": "Zero-Shot\n+ Vielfalt", "naive_fewshot": "Few-Shot\n(3 echte Bsp.)",
+              "paraphrase": "Paraphrase\n(1 echter Satz)"}
+PRES = "--praesentation" in sys.argv
+TITLES = {"f1": "Hilft Anreichern? Nur Paraphrase hebt real_small zuverlässig",
+          "quality": "Datenqualität der {n} Varianten",
+          "clf": "Hängt das Ergebnis vom Klassifikator ab?"}
+if PRES:
+    SHORT = {**SHORT, **PRES_SHORT}
+    TITLES = {"f1": "Mit TF-IDF: Nur Paraphrase hebt die echten Daten (5/5 Seeds)",
+              "quality": "Datenqualität der {n} Generierungsarten",
+              "clf": "Zwei Klassifikatoren: Zero-Shot hilft bei keinem"}
+
+
+def tick(c: str) -> str:
+    """x-Beschriftung fuer Anreicherung: Standard '+ naiv', Praesentation nur der Fachbegriff."""
+    return SHORT[c] if PRES else f"+ {SHORT[c]}".replace(" + Beispiele", "\n+ Beispiele")
 
 
 def ccol(c: str) -> str:
@@ -42,8 +66,8 @@ def fig_f1(res, synths, figdir) -> None:
     seeds = pd.read_csv(res / "augment_seeds.csv")
     base = f.loc["real_small", "seeds_mean"]
     order = ["real_small"] + [f"aug_{c}" for c in synths] + ["aug_real"]
-    labels = ["nur echt\n10/Intent"] + [f"+ {SHORT[c]}".replace(" + Beispiele", "\n+ Beispiele") for c in synths] \
-        + ["+ 50 weitere\nechte (Obergrenze)"]
+    labels = ["nur echt\n10/Intent"] + [tick(c) for c in synths] \
+        + ["+ 50 echte\n(Obergrenze)" if PRES else "+ 50 weitere\nechte (Obergrenze)"]
     colors = [COLORS["real_small"]] + [ccol(c) for c in synths] + [REF]
     fig, ax = plt.subplots(figsize=FIGSIZE)
     x = np.arange(len(order))
@@ -65,7 +89,7 @@ def fig_f1(res, synths, figdir) -> None:
     ax.set_ylim(0.80, 0.96)
     ax.set_ylabel("Macro-F1 (Mittel über 5 Seeds)")
     ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True)
-    ax.set_title("Hilft Anreichern? Nur Paraphrase hebt real_small zuverlässig", loc="left")
+    ax.set_title(TITLES["f1"], loc="left")
     ax.text(0, -0.24, "Training: 10 echte/Intent + 50 synthetische/Intent · Zahl über Balken: Δ zu „nur echt“ · "
             "Punkte: einzelne Seeds · weiß: in wie vielen Seeds besser als „nur echt“",
             transform=ax.transAxes, fontsize=13, color=INK2)
@@ -184,7 +208,7 @@ def fig_quality(res, synths, figdir) -> None:
         ax.set_ylim(-1.0, len(names) - 0.5)
         ax.set_xticks([]); ax.spines["bottom"].set_visible(False)
     axes[0].set_yticks(y, [SHORT[c] for c in synths], fontsize=15)
-    fig.suptitle("Datenqualität der 5 Varianten", x=0.02, ha="left", fontsize=24, fontweight="bold")
+    fig.suptitle(TITLES["quality"].format(n=len(synths)), x=0.02, ha="left", fontsize=24, fontweight="bold")
     fig.text(0.02, -0.03, "Je 50 Sätze/Intent · Abdeckung: Ähnlichkeit jedes echten Satzes zum nächsten synthetischen · "
              "Fast-Kopie: gleiche ersten 5 Wörter (exakte Kopien: 0)", fontsize=13, color=INK2)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
@@ -229,7 +253,9 @@ def fig_clf_compare(res, synths, figdir) -> None:
     # links: Teil 1, Macro-F1 (Seed-Mittel) bei Ersatz durch Synth
     ax = axes[0]
     conds = ["real_small", "real_matched", "synth_naive", "synth_diverse"]
-    names = ["echt\n10/Int.", "echt\n50/Int.", "naiv", "divers"]
+    names = ["echt\n10/Int.", "echt\n50/Int.", SHORT["naive"], SHORT["diverse"]]
+    if PRES:
+        names[2:] = ["Zero-\nShot", "Zero-Shot\n+ Vielfalt"]
     x = np.arange(len(conds))
     for k, (suf, lab, alpha, hatch) in enumerate(kinds):
         f = pd.read_csv(res / f"downstream_f1{suf}.csv").set_index("condition")
@@ -239,7 +265,7 @@ def fig_clf_compare(res, synths, figdir) -> None:
                edgecolor=INK if hatch else "white", linewidth=1)
         for xi, vi in zip(xs, v):
             ax.text(xi, vi + 0.004, f"{vi:.2f}", ha="center", va="bottom", fontsize=12, rotation=90)
-    ax.set_xticks(x, names, fontsize=14)
+    ax.set_xticks(x, names, fontsize=12 if PRES else 14)
     ax.set_ylim(0.70, 0.99)
     ax.set_ylabel("Macro-F1 (Mittel über 5 Seeds)")
     ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True)
@@ -249,6 +275,8 @@ def fig_clf_compare(res, synths, figdir) -> None:
     ax = axes[1]
     order = [f"aug_{c}" for c in synths] + ["aug_real"]
     names = [SHORT[c].replace(" + Beispiele", "\n+ Bsp.") for c in synths] + ["+ 50\nechte"]
+    if PRES:  # kuerzer, damit 5 Gruppen nebeneinander passen
+        names = [SHORT[c].split("\n")[0] if c != "diverse" else SHORT[c] for c in synths] + ["+ 50\nechte"]
     cols = [ccol(c) for c in synths] + [REF]
     x = np.arange(len(order))
     for k, (suf, lab, alpha, hatch) in enumerate(kinds):
@@ -271,7 +299,7 @@ def fig_clf_compare(res, synths, figdir) -> None:
     ax.legend(handles=[Patch(facecolor="#bbbbbb", edgecolor="white", label="TF-IDF (Wörter)"),
                        Patch(facecolor="#bbbbbb", alpha=0.5, hatch="//", edgecolor=INK, label="Embeddings (Bedeutung)")],
               frameon=False, loc="upper left", fontsize=14)
-    fig.suptitle("Hängt das Ergebnis vom Klassifikator ab?", x=0.02, ha="left", fontsize=24, fontweight="bold")
+    fig.suptitle(TITLES["clf"], x=0.02, ha="left", fontsize=24, fontweight="bold")
     fig.text(0.02, -0.03, "Embeddings: all-MiniLM-L6-v2 → Standardisierung → gleiche LogReg (C=1) · gleiche Daten, Seeds und Testsätze · "
              "x/5: Seeds besser als „nur echt“", fontsize=12, color=INK2)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
@@ -332,6 +360,15 @@ def main() -> None:
     cfg = load_config()
     res, figdir = path(cfg, "results_dir"), path(cfg, "figures_dir")
     synths = synth_names(cfg, tuple(cfg["synth_conditions"]))
+    if PRES:
+        figdir = figdir / "praesentation"
+        figdir.mkdir(parents=True, exist_ok=True)
+        synths = [c for c in PRES_SYNTHS if c in synths]
+        print("Praesentationsgrafiken Teil 2 (4 Generierungsarten, Fachbegriffe):")
+        fig_f1(res, synths, figdir)
+        fig_quality(res, synths, figdir)
+        fig_clf_compare(res, synths, figdir)
+        return
     print("Grafiken Teil 2:")
     fig_f1(res, synths, figdir)
     fig_grid(res, figdir)
