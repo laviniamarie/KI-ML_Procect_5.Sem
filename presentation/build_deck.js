@@ -313,38 +313,23 @@ pres.addSection({ title: "Experiment 2" });
 {
   const s = content("Experiment 2: Anreichern statt Ersetzen", "Experiment 2", "Experiment 2");
   s.addText([
-    { text: "Bank-Szenario: ", options: { bold: true, color: C.text2 } },
-    { text: "10 echte Anfragen pro Intent + je 50 synthetische. Beispiele im Prompt nur aus diesen 10." },
-  ], { x: 0.6, y: 1.55, w: 12.1, h: 0.5, fontSize: 17, margin: 0, isTextBox: true, objectName: "Szenario" });
-
-  // Verglichene Generierungsarten (4 Zeilen)
+    { text: "Trainingsdaten pro Intent: ", options: { bold: true, color: C.text2 } },
+    { text: "10 echte Anfragen + 50 synthetische", options: { color: C.text1 } },
+  ], { x: 0.6, y: 1.65, w: 12.1, h: 0.5, fontSize: 20, margin: 0, valign: "middle", isTextBox: true, objectName: "Trainingsdaten" });
+  s.addText("4 Arten, die synthetischen Anfragen zu erzeugen", { x: 0.6, y: 2.6, w: 12.1, h: 0.45, fontSize: 18, bold: true, color: C.text2, margin: 0, valign: "middle", isTextBox: true, objectName: "Arten Titel" });
+  // Vergleichsgrößen (nur echt, Obergrenze), Kombination und Transparenzhinweis stehen im Sprechtext
   const arten = [
-    ["Zero-Shot", "nein", "naiv", V.naiv],
-    ["Zero-Shot + Vielfalt", "nein, dafür Persona / Stil / Länge", "divers", V.divers],
-    ["Few-Shot", "ja, 3 echte Beispiele im Prompt", "–", V.naivB],
-    ["Paraphrase", "ja, 1 echter Satz wird umformuliert", "–", V.para],
+    ["Zero-Shot", V.naiv, "vom LLM erzeugt, ohne echtes Beispiel"],
+    ["Zero-Shot + Vielfalt", V.divers, "vom LLM erzeugt, ohne echtes Beispiel, mit Persona / Stil / Länge"],
+    ["Few-Shot", V.naivB, "vom LLM erzeugt, mit 3 der echten Anfragen als Vorlage"],
+    ["Paraphrase", V.para, "vom LLM erzeugt, je 1 echte Anfrage umformuliert"],
   ];
-  const hdr = (t, al = "left") => ({ text: t, options: { bold: true, color: "FFFFFF", align: al, fill: { color: THEME.colors.dk2 } } });
-  const rows = [[hdr("Generierungsart"), hdr("Sieht das Modell echte Sätze?"), hdr("Kurzname", "center")]];
-  arten.forEach(([n, e, k, c]) => rows.push([
-    { text: n, options: { bold: true, color: "FFFFFF", fill: { color: c } } },
-    { text: e, options: { color: C.text1, bold: e.startsWith("ja"), fill: { color: THEME.colors.lt2 } } },
-    { text: k, options: { color: MUTED, align: "center", fill: { color: THEME.colors.lt2 } } },
-  ]));
-  s.addText("Verglichene Generierungsarten", { x: 0.6, y: 2.2, w: 8.0, h: 0.35, fontSize: 15, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Tabelle Titel" });
-  s.addTable(rows, { x: 0.6, y: 2.65, w: 8.0, colW: [2.6, 4.1, 1.3], fontSize: 16, rowH: 0.68, valign: "middle", border: { type: "solid", pt: 2, color: "FFFFFF" }, margin: [3, 10, 3, 10], objectName: "Tabelle Generierungsarten" });
-  s.addText("Kombination Few-Shot + Vielfalt ebenfalls getestet, Ergebnis ≈ 0 → Backup", { x: 0.6, y: 6.2, w: 8.0, h: 0.35, fontSize: 12, italic: true, color: MUTED, margin: 0, isTextBox: true, objectName: "Fussnote Kombination" });
-
-  // Vergleichsgrößen
-  const x = 9.0, w = 3.7;
-  card(s, x, 2.2, w, 1.35, "Vergleich nur echt");
-  s.addText([{ text: "Vergleich", options: { fontSize: 12, color: MUTED, breakLine: true } }, { text: "„nur echt“ (10/Intent)", options: { fontSize: 17, bold: true, color: V.echt } }],
-    { x: x + 0.25, y: 2.3, w: w - 0.5, h: 1.15, margin: 0, valign: "middle", isTextBox: true, objectName: "Vergleich nur echt Text" });
-  card(s, x, 3.7, w, 1.35, "Vergleich Obergrenze");
-  s.addText([{ text: "Obergrenze", options: { fontSize: 12, color: MUTED, breakLine: true } }, { text: "+ 50 weitere echte / Intent", options: { fontSize: 17, bold: true, color: "6B6B6B" } }],
-    { x: x + 0.25, y: 3.8, w: w - 0.5, h: 1.15, margin: 0, valign: "middle", isTextBox: true, objectName: "Vergleich Obergrenze Text" });
-  card(s, x, 5.2, w, 1.4, "Transparenz", "FFF6E0");
-  s.addText("Experiment 2 wurde nach den Ergebnissen von Experiment 1 entworfen – nach den Hinweisen des Dozenten.", { x: x + 0.25, y: 5.3, w: w - 0.5, h: 1.2, fontSize: 14, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: "Transparenz Text" });
+  arten.forEach(([n, c, t], i) => {
+    const y = 3.3 + i * 0.8;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: y + 0.08, w: 0.12, h: 0.5, rectRadius: 0.05, fill: { color: c }, line: { color: c }, objectName: `Art ${i + 1} Farbe` });
+    s.addText(n, { x: 0.95, y, w: 3.3, h: 0.66, fontSize: 20, bold: true, color: c, margin: 0, valign: "middle", isTextBox: true, objectName: `Art ${i + 1} Name` });
+    s.addText(t, { x: 4.35, y, w: 8.35, h: 0.66, fontSize: 18, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: `Art ${i + 1} Text` });
+  });
   s.addNotes(
     "[1:00] Experiment 2 ist die logische Fortsetzung der Forschungsfrage: Vielfalt allein hat nicht geholfen – hilft es, wenn das Modell echte Sätze sieht?\n" +
     "Zugleich vom Ersetzen zum Anreichern. Realistisches Szenario: Eine Bank hat nur 10 echte Anfragen pro Intent und ergänzt sie um je 50 synthetische. Regel: Beispiele im Prompt kommen nur aus diesen 10 echten – den Rest von Banking77 „kennt“ die Bank nicht.\n" +
