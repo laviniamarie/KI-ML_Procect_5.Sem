@@ -125,7 +125,7 @@ pres.addSection({ title: "Einleitung" });
   const s = pres.addSlide({ masterName: "TITEL_DUNKEL", sectionTitle: "Einleitung" });
   s.addText("Qualität synthetischer Textdaten: Wie die Art der LLM-Generierung den Nutzen für Textklassifikation beeinflusst", { placeholder: "title" });
   s.addText("Ein Experiment mit Bankkunden-Anfragen (Banking77)", { placeholder: "body" });
-  s.addText("[Name] · Vertiefung KI und ML · DHBW [Kurs] · [Datum]", { x: 0.8, y: 6.2, w: 11.7, h: 0.4, fontSize: 16, color: "CADCFC", margin: 0, isTextBox: true, objectName: "Autorin Kurs Datum" });
+  s.addText("Lavinia Lauer · Vertiefung KI und ML · DHBW · 11.12.2026", { x: 0.8, y: 6.2, w: 11.7, h: 0.4, fontSize: 16, color: "CADCFC", margin: 0, isTextBox: true, objectName: "Autorin Kurs Datum" });
   s.addNotes(
     "[0:15] Begrüßung. Titel vorlesen.\n" +
     "Ich zeige ein eigenes Experiment: Ein Sprachmodell erzeugt Trainingsdaten für einen Klassifikator – und ich prüfe, ob die Art der Generierung einen Unterschied macht."
@@ -175,9 +175,8 @@ pres.addSection({ title: "Einleitung" });
 {
   const s = content("Forschungsfrage, Hypothese und Aufbau", "Einleitung", "Einleitung");
   s.addText([
-    { text: "FORSCHUNGSFRAGE", options: { fontSize: 12, bold: true, color: "CADCFC", charSpacing: 1, breakLine: true } },
     { text: "Wie beeinflusst die Art der LLM-Generierung den Nutzen synthetischer Textdaten für die Textklassifikation?", options: { fontFace: THEME.headFontFace, fontSize: 20, bold: true, color: "FFFFFF" } },
-  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 1.6, w: 12.1, h: 1.12, fill: { color: THEME.colors.dk2 }, valign: "middle", margin: [6, 20, 6, 20], objectName: "Forschungsfrage" });
+  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 1.6, w: 12.1, h: 1.12, fill: { color: THEME.colors.dk2 }, valign: "middle", margin: [7, 29, 7, 29], objectName: "Forschungsfrage" });
   s.addText([
     { text: "Hypothese: ", options: { bold: true, color: C.text2 } },
     { text: "Vielfältigere synthetische Daten führen zu einem besseren Klassifikator." },
@@ -193,16 +192,15 @@ pres.addSection({ title: "Einleitung" });
     if (!last) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + bw + 0.06, y: y + 0.24, w: gap - 0.12, h: 0.27, fill: { color: MUTED }, line: { color: MUTED }, objectName: `Pipeline Pfeil ${i + 1}` });
   });
 
-  // zwei Karten: Nutzen / Daten und fairer Vergleich
+  // zwei Textspalten (ohne Kartenhintergrund): Nutzen / Daten und fairer Vergleich
   const cols = [
-    { h: "Nutzen = Macro-F1 auf echten Testdaten", items: ["Trefferqualität 0–1, jede Kategorie zählt gleich", "ergänzend: Vielfalt, Nähe zu echten Daten, Label-Treue"] },
-    { h: "Daten und fairer Vergleich", items: ["Banking77: echte Bankkunden-Anfragen, 5 Intents", "konstant: Generator, Menge, Klassifikator · 5 Wiederholungen", "Klassifikator: TF-IDF + log. Regression · Gegenprobe mit zweitem Klassifikator am Ende"] },
+    { h: "Nutzen = Macro-F1 auf echten Testdaten", items: ["ergänzend: Vielfalt, Nähe zu echten Daten, Label-Treue"] },
+    { h: "Daten und fairer Vergleich", items: ["Banking77: echte Bankkunden-Anfragen, 5 Intents", "Klassifikator: TF-IDF + log. Regression · Gegenprobe mit zweitem Klassifikator"] },
   ];
   cols.forEach((c, i) => {
     const x = 0.6 + i * 6.15;
-    card(s, x, 4.8, 5.95, 1.8, `Aufbau ${i + 1}`);
     s.addText([{ text: c.h, options: { bold: true, fontSize: 16, color: C.text2, breakLine: true, paraSpaceAfter: 6 } }, ...bullets(c.items, { fontSize: 15, paraSpaceAfter: 4 })],
-      { x: x + 0.25, y: 4.93, w: 5.45, h: 1.6, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: `Aufbau ${i + 1} Text` });
+      { x, y: 4.93, w: 5.95, h: 1.6, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: `Aufbau ${i + 1} Text` });
   });
   s.addNotes(
     "[1:15] Forschungsfrage – zugleich mein Titel: Wie beeinflusst die Art der LLM-Generierung den Nutzen synthetischer Textdaten für die Textklassifikation?\n" +
@@ -210,7 +208,7 @@ pres.addSection({ title: "Einleitung" });
     "Pipeline: Qwen2.5-3B in Google Colab erzeugt Sätze, ich bereinige sie (Duplikate, Platzhalter, Kopien von Testsätzen), trainiere einen Klassifikator (TF-IDF + logistische Regression) und teste NUR auf 200 echten Anfragen, 40 pro Intent.\n" +
     "Als Klassifikator nehme ich bewusst ein einfaches, durchschaubares Verfahren: TF-IDF mit logistischer Regression. Damit zeige ich alle Ergebnisse. Am Ende prüfe ich mit einem zweiten Klassifikator, ob sie halten.\n" +
     "Kernsatz: „Trainiert wird auf synthetischen Daten, geprüft wird nur auf echten. Nur das zählt in der Praxis.“\n" +
-    "„Nutzen“ heißt: Macro-F1 auf echten Testdaten – Trefferqualität zwischen 0 und 1, jede Kategorie zählt gleich. Ergänzend messe ich die Datenqualität: Vielfalt, Nähe zu echten Daten, Label-Treue.\n" +
+    "„Nutzen“ heißt: Macro-F1 auf echten Testdaten – also wie gut der trainierte Klassifikator echte Testdaten in die vorgesehenen Kategorien einordnet (0 bis 1, jede Kategorie zählt gleich). Ergänzend messe ich die Datenqualität: Vielfalt, Nähe zu echten Daten, Label-Treue.\n" +
     "Daten: Banking77, rund 13.000 echte Bankkunden-Anfragen mit 77 Intents. Ich nutze 5, darunter bewusst ein schwer unterscheidbares Paar – dazu gleich mehr.\n" +
     "Fairness: Generator, Menge (50 Sätze pro Intent), Bereinigung und Klassifikator sind konstant. Alles mit 5 Seeds wiederholt, plus Bootstrap-Konfidenzintervalle."
   );
