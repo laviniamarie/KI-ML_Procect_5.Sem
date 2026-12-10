@@ -52,7 +52,7 @@ pres.defineSlideMaster({
 });
 
 // ---------- Helfer ----------
-const SECTIONS = ["Einleitung", "Experiment 1", "Experiment 2", "Grenzen", "Fazit"];
+const SECTIONS = ["Einleitung", "Experiment 1", "Experiment 2", "Gegenprobe", "Fazit"];
 function progress(slide, active) {
   // Kleine Fortschrittsanzeige oben rechts
   const w = 1.42, gap = 0.08, y = 0.22;
@@ -314,9 +314,9 @@ pres.addSection({ title: "Experiment 2" });
   const s = content("Experiment 2: Anreichern statt Ersetzen", "Experiment 2", "Experiment 2");
   s.addText([
     { text: "Trainingsdaten pro Intent: ", options: { bold: true, color: C.text2 } },
-    { text: "10 echte Anfragen + 50 synthetische", options: { color: C.text1 } },
+    { text: "10 echte Anfragen + 50 synthetische Anfragen", options: { color: C.text1 } },
   ], { x: 0.6, y: 1.65, w: 12.1, h: 0.5, fontSize: 20, margin: 0, valign: "middle", isTextBox: true, objectName: "Trainingsdaten" });
-  s.addText("4 Arten, die synthetischen Anfragen zu erzeugen", { x: 0.6, y: 2.6, w: 12.1, h: 0.45, fontSize: 18, bold: true, color: C.text2, margin: 0, valign: "middle", isTextBox: true, objectName: "Arten Titel" });
+  s.addText("4 Arten, die 50 synthetischen Anfragen zu erzeugen", { x: 0.6, y: 2.6, w: 12.1, h: 0.45, fontSize: 18, bold: true, color: C.text2, margin: 0, valign: "middle", isTextBox: true, objectName: "Arten Titel" });
   // Vergleichsgrößen (nur echt, Obergrenze), Kombination und Transparenzhinweis stehen im Sprechtext
   const arten = [
     ["Zero-Shot", V.naiv, "vom LLM erzeugt, ohne echtes Beispiel"],
@@ -365,14 +365,12 @@ pres.addSection({ title: "Experiment 2" });
   const s = content("Mit TF-IDF: Paraphrase gewinnt?", "Experiment 2", "Experiment 2");
   img(s, "praesentation/p2_f1_augment.png", 0.6, 1.6, 8.9, 5.05, "Macro-F1 bei Anreicherung, TF-IDF: nur echt 0,876; Delta Zero-Shot −0,032, Zero-Shot mit Vielfalt −0,004, Few-Shot −0,014, Paraphrase +0,020, 50 weitere echte +0,053");
   const x = 9.75, w = 2.95;
-  stat(s, x, 1.6, w, 1.55, "+0,020", "Paraphrase – besser in 5 von 5 Seeds", V.para, "Kennzahl Paraphrase");
-  stat(s, x, 3.27, w, 1.55, "+0,053", "50 weitere echte – gut das 2,5-Fache", "6B6B6B", "Kennzahl echt");
-  s.addText("Aber: TF-IDF vergleicht nur Wörter – Paraphrasen übernehmen sie. Hält das Ergebnis mit einem zweiten Klassifikator?", {
-    shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x, y: 4.95, w, h: 1.7, fill: { color: THEME.colors.dk2 }, color: "FFFFFF", fontSize: 14, bold: true, valign: "middle", margin: 12, objectName: "Ueberleitung",
-  });
-  caption(s, "Δ Macro-F1 zu „nur echt“ (0,876), Mittel über 5 Seeds · Quelle: augment_f1.csv", 0.6, 6.7, 12.1);
+  stat(s, x, 2.25, w, 1.55, "+0,020", "Paraphrase – besser in 5 von 5 Seeds", V.para, "Kennzahl Paraphrase");
+  stat(s, x, 4.15, w, 1.55, "+0,053", "50 weitere echte – gut das 2,5-Fache", "6B6B6B", "Kennzahl echt");
+  // Überleitung („Aber: TF-IDF vergleicht nur Wörter …“) und Lesehilfe nur im Sprechtext
   s.addNotes(
     "[1:15] Das Ergebnis mit dem ersten Klassifikator, TF-IDF. Ausgangspunkt „nur echt“: 0,876 Macro-F1.\n" +
+    "Lesehilfe: Training jeweils 10 echte + 50 synthetische pro Intent. Zahl über dem Balken = Unterschied zu „nur echt“ (0,876), Mittel über 5 Seeds; Punkte = einzelne Seeds; weiße Zahl = in wie vielen Seeds besser als „nur echt“.\n" +
     "Die Achse beginnt bei 0,80. Die Unterschiede sehen deshalb größer aus, als sie sind – es geht um Hundertstel.\n" +
     "Zero-Shot −0,032, Zero-Shot + Vielfalt −0,004, Few-Shot −0,014.\n" +
     "Paraphrase: +0,020, und zwar in 5 von 5 Wiederholungen. Wichtig: Das ist eine stabile Tendenz, aber nicht statistisch gesichert – das Konfidenzintervall schließt 0 knapp ein.\n" +
@@ -383,9 +381,9 @@ pres.addSection({ title: "Experiment 2" });
 }
 
 // =====================================================================
-// SELBSTKRITIK
+// GEGENPROBE (zweiter Klassifikator)
 // =====================================================================
-pres.addSection({ title: "Grenzen" });
+pres.addSection({ title: "Gegenprobe" });
 
 // Beleg-Tabelle: Δ Macro-F1 zu „nur 10 echte/Intent“, Seed-Mittel (augment_f1.csv / augment_f1_emb.csv)
 const BELEG = [
@@ -416,27 +414,15 @@ function belegTable(slide, x, y, w, fontSize, name, rowH = 0.36) {
 
 // Folie 10: Robustheitscheck
 {
-  const s = content("Robust: Zero-Shot hilft nie, Gewinne nur mit echten Beispielen", "Grenzen", "Grenzen");
-  s.addText("Δ Macro-F1 zu „nur 10 echte/Intent“ – Experiment 2, Mittel über 5 Seeds", { x: 0.6, y: 1.6, w: 7.6, h: 0.35, fontSize: 14, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Tabelle Titel" });
-  belegTable(s, 0.6, 2.05, 7.6, 16, "Tabelle Zero-Shot vs mit echten Beispielen", 0.62);
-  const x = 8.6, w = 4.1;
-  card(s, x, 1.6, w, 2.15, "Zweiter Klassifikator");
+  const s = content("Zero-Shot hilft nie, Gewinne nur mit echten Beispielen", "Gegenprobe", "Gegenprobe");
+  belegTable(s, 0.6, 1.6, 7.6, 16, "Tabelle Zero-Shot vs mit echten Beispielen", 0.75);
   s.addText([
-    { text: "Zweiter Klassifikator", options: { bold: true, fontSize: 16, color: C.text2, breakLine: true, paraSpaceAfter: 6 } },
-    { text: "TF-IDF: ", options: { bold: true } }, { text: "vergleicht Wörter", options: { breakLine: true } },
-    { text: "Embeddings: ", options: { bold: true } }, { text: "vergleicht Bedeutung („lost“ ≈ „misplaced“)" },
-  ], { x: x + 0.25, y: 1.72, w: w - 0.5, h: 1.9, fontSize: 15, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "Zweiter Klassifikator Text" });
-  card(s, x, 3.9, w, 1.95, "Was sich unterscheidet");
-  s.addText([
-    { text: "Was sich unterscheidet", options: { bold: true, fontSize: 16, color: C.text2, breakLine: true, paraSpaceAfter: 6 } },
-    { text: "Nur die Rangfolge innerhalb der Varianten mit echten Beispielen: TF-IDF → Paraphrase vorn, Embeddings → Few-Shot vorn. Die Kernaussage bleibt gleich." },
-  ], { x: x + 0.25, y: 4.02, w: w - 0.5, h: 1.7, fontSize: 15, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "Was sich unterscheidet Text" });
-  s.addText([
-    { text: "Weitere Grenzen: ", options: { bold: true, color: C.text2 } },
-    { text: "nur 200 Testsätze · ein Generator (Qwen2.5-3B), je Variante ein Lauf · Experiment 2 nach Experiment 1 entworfen" },
-  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 6.05, w: 12.1, h: 0.55, fill: { color: THEME.colors.lt2 }, fontSize: 14, color: C.text1, valign: "middle", margin: [4, 16, 4, 16], objectName: "Weitere Grenzen" });
+    { text: "Embeddings: ", options: { bold: true, color: C.text2 } },
+    { text: "vergleicht Bedeutung (z. B. „lost“ = „misplaced“)", options: { color: C.text1 } },
+  ], { x: 8.6, y: 1.6, w: 4.1, h: 1.6, fontSize: 17, margin: 0, valign: "top", isTextBox: true, objectName: "Zweiter Klassifikator Text" });
+  // „Was sich unterscheidet“ und „Weitere Grenzen“ nur im Sprechtext
   s.addNotes(
-    "[1:15] Jetzt die angekündigte Gegenprobe: Ich habe alles mit einem zweiten Klassifikator wiederholt, der Bedeutung statt Wörter vergleicht. Die Kernaussage hält.\n" +
+    "[1:15] Tabelle: Δ Macro-F1 zu „nur 10 echte/Intent“, Experiment 2, Mittel über 5 Seeds. Jetzt die angekündigte Gegenprobe: Ich habe alles mit einem zweiten Klassifikator wiederholt, der Bedeutung statt Wörter vergleicht. Die Kernaussage hält.\n" +
     "TF-IDF vergleicht Wörter: „lost“ und „misplaced“ haben nichts miteinander zu tun (Ähnlichkeit 0,13). Embeddings: Ein vortrainiertes Sprachmodell (MiniLM) übersetzt jeden Satz in einen Bedeutungsvektor und weiß, dass „lost“ ≈ „misplaced“ (Ähnlichkeit 0,88). Danach dieselbe logistische Regression.\n" +
     "Die Tabelle gilt für BEIDE Klassifikatoren:\n" +
     "1) Zero-Shot (mit und ohne Vielfalt) hilft bei keinem Klassifikator – alle Werte ≤ 0.\n" +
