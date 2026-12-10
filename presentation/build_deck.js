@@ -490,12 +490,7 @@ const FRAGE = "Wie beeinflusst die Art der LLM-Generierung den Nutzen für die T
 {
   const s = pres.addSlide({ masterName: "TITEL_DUNKEL", sectionTitle: "Fazit" });
   s.addText("Danke – Fragen?", { placeholder: "title" });
-  s.addText([
-    { text: "Forschungsfrage: ", options: { bold: true, color: "CADCFC" } },
-    { text: FRAGE, options: { italic: true, color: "CADCFC" } },
-  ], { x: 0.8, y: 4.05, w: 11.7, h: 0.45, fontSize: 16, margin: 0, isTextBox: true, objectName: "Frage" });
-  s.addText(ANTWORT_KURZ("CADCFC", "FFFFFF"), { x: 0.8, y: 4.6, w: 11.7, h: 1.25, margin: 0, valign: "top", isTextBox: true, objectName: "Antwort" });
-  s.addText("Hypothese „Vielfalt → besserer Klassifikator“: nicht bestätigt – entscheidend sind echte Beispiele.", { x: 0.8, y: 6.0, w: 11.7, h: 0.4, fontSize: 15, italic: true, color: "F2C46B", margin: 0, isTextBox: true, objectName: "Hypothese" });
+  // sonst nichts auf der Folie (Wunsch Nutzerin)
   s.addNotes(
     "Antwort auf die Forschungsfrage bleibt während der Diskussion stehen. Backup-Folien B1–B9 folgen für Nachfragen.\n\n" +
     "Vorbereitete Fragen (Auswahl, vollständig in PRESENTATION_PLAN.md, Abschnitt 9):\n" +
