@@ -453,6 +453,13 @@ function belegTable(slide, x, y, w, fontSize, name, rowH = 0.36) {
 pres.addSection({ title: "Fazit" });
 
 const ANTWORT = "Bei klar unterscheidbaren Intents liefern alle Generierungsarten brauchbare Trainingsdaten. Bei feinen Intent-Grenzen entscheidet die Art der Generierung: Mit echten Beispielen (Few-Shot, Paraphrase) halten synthetische Daten mit, Zero-Shot nicht.";
+// Kurzfassung der Antwort für Folie 11 und 12 (ausführlich: ANTWORT, im Sprechtext)
+const ANTWORT_KURZ = (lbl, txt, size = 20) => [
+  { text: "Klare Intents: ", options: { bold: true, color: lbl, fontSize: size } },
+  { text: "jede Generierungsart liefert brauchbare Daten.", options: { color: txt, fontSize: size, breakLine: true, paraSpaceAfter: 6 } },
+  { text: "Feine Intent-Grenzen: ", options: { bold: true, color: lbl, fontSize: size } },
+  { text: "nur mit echten Beispielen (Few-Shot, Paraphrase).", options: { color: txt, fontSize: size } },
+];
 const FRAGE = "Wie beeinflusst die Art der LLM-Generierung den Nutzen für die Textklassifikation?";
 
 // Folie 11: Fazit
@@ -462,31 +469,17 @@ const FRAGE = "Wie beeinflusst die Art der LLM-Generierung den Nutzen für die T
     { text: "Forschungsfrage: ", options: { bold: true, color: C.text2 } },
     { text: FRAGE, options: { italic: true, color: C.text1 } },
   ], { x: 0.6, y: 1.55, w: 12.1, h: 0.4, fontSize: 16, margin: 0, isTextBox: true, objectName: "Frage" });
-  s.addText([
-    { text: "ANTWORT", options: { fontSize: 12, bold: true, color: "CADCFC", charSpacing: 1, breakLine: true } },
-    { text: ANTWORT, options: { fontFace: THEME.headFontFace, fontSize: 19, color: "FFFFFF" } },
-  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 2.05, w: 12.1, h: 1.45, fill: { color: THEME.colors.dk2 }, valign: "middle", margin: [6, 20, 6, 20], objectName: "Antwort" });
-
-  // drei Kennzahl-Karten
-  const k = [
-    { big: "≥ 0,93", color: V.divers, t: "F1 bei klaren Intents (Wechselkurs, Aufladen) – mit jeder Generierungsart" },
-    { big: "48–60 %", color: V.para, t: "Label-Treue beim schwierigen Paar mit echten Beispielen (Zero-Shot: 16 %)" },
-    { big: "+0,05", color: "6B6B6B", t: "durch 50 weitere echte Sätze – echte Daten bleiben der stärkste Hebel" },
-  ];
-  k.forEach((c, i) => {
-    const x = 0.6 + i * 4.1;
-    card(s, x, 3.7, 3.85, 1.75, "Kennzahl " + i);
-    s.addText(c.big, { x: x + 0.25, y: 3.8, w: 3.35, h: 0.65, fontFace: THEME.headFontFace, fontSize: 30, bold: true, color: c.color, margin: 0, valign: "middle", isTextBox: true, objectName: "Kennzahl " + i + " Zahl" });
-    s.addText(c.t, { x: x + 0.25, y: 4.48, w: 3.35, h: 0.9, fontSize: 14, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "Kennzahl " + i + " Text" });
-  });
-  s.addText([
-    { text: "Hypothese „Vielfalt → besserer Klassifikator“: nicht bestätigt. ", options: { bold: true, color: "8A4B00" } },
-    { text: "Für die Praxis: synthetische Daten mit echten Beispielen erzeugen (Few-Shot oder Paraphrase) – und mit dem Ziel-Klassifikator testen." },
-  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 5.65, w: 12.1, h: 0.9, fill: { color: "FFF6E0" }, fontSize: 15, color: C.text1, valign: "middle", margin: [4, 20, 4, 20], objectName: "Hypothese und Praxis" });
+  s.addText(ANTWORT_KURZ("CADCFC", "FFFFFF"), { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 2.15, w: 12.1, h: 1.4, fill: { color: THEME.colors.dk2 }, valign: "middle", margin: [6, 29, 6, 29], objectName: "Antwort" });
+  // Kennzahlen (≥ 0,93 / 48–60 % / +0,05) nur im Sprechtext
+  s.addText(bullets([
+    "Hypothese „mehr Vielfalt → besserer Klassifikator“: nicht bestätigt",
+    "Echte Daten bleiben der stärkste Hebel",
+    "Für die Praxis: mit echten Beispielen generieren und mit dem Ziel-Klassifikator testen",
+  ], { fontSize: 20, paraSpaceAfter: 12 }), { x: 0.6, y: 3.95, w: 12.1, h: 2.4, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: "Kernaussagen" });
   s.addNotes(
     "[1:00] Zurück zur Forschungsfrage: Wie beeinflusst die Art der LLM-Generierung den Nutzen für die Textklassifikation?\n" +
-    "Antwort: Bei klar unterscheidbaren Intents liefern alle Generierungsarten brauchbare Trainingsdaten. Bei feinen Intent-Grenzen entscheidet die Art der Generierung: Mit echten Beispielen (Few-Shot, Paraphrase) halten synthetische Daten mit, Zero-Shot nicht.\n" +
-    "Belege: 1) Klare Intents wie Wechselkurs oder fehlgeschlagenes Aufladen erreichen mit jeder Generierungsart F1 ≥ 0,93 – sogar mit rein synthetischen Daten. 2) Beim schwierigen Paar steigt die Label-Treue mit echten Beispielen von 16 % auf 48–60 %; Zero-Shot-Daten helfen bei keinem Klassifikator (alle Δ ≤ 0), Daten mit echten Beispielen liegen etwa auf dem Niveau von „nur echt“ oder leicht darüber. 3) 50 weitere echte Sätze bringen rund +0,05 – echte Daten bleiben der stärkste Hebel, nur dieser Gewinn ist statistisch gesichert.\n" +
+    "Antwort (auf der Folie in Kurzform, hier ausführlich): Bei klar unterscheidbaren Intents liefern alle Generierungsarten brauchbare Trainingsdaten. Bei feinen Intent-Grenzen entscheidet die Art der Generierung: Mit echten Beispielen (Few-Shot, Paraphrase) halten synthetische Daten mit, Zero-Shot nicht.\n" +
+    "Belege: 1) Klare Intents wie Wechselkurs oder fehlgeschlagenes Aufladen erreichen mit jeder Generierungsart F1 ≥ 0,93 – sogar mit rein synthetischen Daten (nur echt erreicht dort 0,97–0,99: diese Intents sind schlicht leicht, synthetische Daten schaden dort nicht). 2) Beim schwierigen Paar steigt die Label-Treue mit echten Beispielen von 16 % auf 48–60 %; Zero-Shot-Daten helfen bei keinem Klassifikator (alle Δ ≤ 0), Daten mit echten Beispielen liegen etwa auf dem Niveau von „nur echt“ oder leicht darüber. 3) 50 weitere echte Sätze bringen rund +0,05 – echte Daten bleiben der stärkste Hebel, nur dieser Gewinn ist statistisch gesichert.\n" +
     "Meine Ausgangshypothese – Vielfalt führt zu einem besseren Klassifikator – ist nicht bestätigt: Die Vielfaltsvorgaben machen die Daten vielfältiger, aber nicht nützlicher. Entscheidend ist nicht Vielfalt, sondern dass das Modell echte Beispiele sieht.\n" +
     "Für die Praxis [Bank bzw. eigenes Unternehmen]: synthetische Daten mit echten Beispielen erzeugen (Few-Shot oder Paraphrase), echte Anfragen sammeln, wo möglich, und immer mit dem Klassifikator testen, der später eingesetzt wird.\n" +
     "Ausblick in einem Satz: größere Generatoren, das LLM direkt klassifizieren lassen oder Few-Shot-Verfahren wie SetFit."
@@ -501,7 +494,7 @@ const FRAGE = "Wie beeinflusst die Art der LLM-Generierung den Nutzen für die T
     { text: "Forschungsfrage: ", options: { bold: true, color: "CADCFC" } },
     { text: FRAGE, options: { italic: true, color: "CADCFC" } },
   ], { x: 0.8, y: 4.05, w: 11.7, h: 0.45, fontSize: 16, margin: 0, isTextBox: true, objectName: "Frage" });
-  s.addText(ANTWORT, { x: 0.8, y: 4.6, w: 11.7, h: 1.25, fontFace: THEME.headFontFace, fontSize: 20, color: "FFFFFF", margin: 0, valign: "top", isTextBox: true, objectName: "Antwort" });
+  s.addText(ANTWORT_KURZ("CADCFC", "FFFFFF"), { x: 0.8, y: 4.6, w: 11.7, h: 1.25, margin: 0, valign: "top", isTextBox: true, objectName: "Antwort" });
   s.addText("Hypothese „Vielfalt → besserer Klassifikator“: nicht bestätigt – entscheidend sind echte Beispiele.", { x: 0.8, y: 6.0, w: 11.7, h: 0.4, fontSize: 15, italic: true, color: "F2C46B", margin: 0, isTextBox: true, objectName: "Hypothese" });
   s.addNotes(
     "Antwort auf die Forschungsfrage bleibt während der Diskussion stehen. Backup-Folien B1–B9 folgen für Nachfragen.\n\n" +
