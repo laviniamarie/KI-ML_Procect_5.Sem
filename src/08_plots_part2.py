@@ -24,6 +24,7 @@ from __future__ import annotations
 import importlib
 import json
 import sys
+import textwrap
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -186,10 +187,18 @@ def fig_quality(res, synths, figdir) -> None:
     m = pd.read_csv(res / "intrinsic_metrics.csv").set_index("condition")
     dup = pd.read_csv(res / "duplicate_rates.csv").set_index("condition")
     names = [f"synth_{c}" for c in synths]
-    panels = [("Vielfalt ↑\n1 − Ähnlichkeit im Intent", 1 - m.loc[names, "cos_within_intent"], 1 - m.loc["real_matched", "cos_within_intent"], "{:.2f}"),
-              ("Abdeckung ↑\nder echten Anfragen", m.loc[names, "coverage"], m.loc["real_matched", "coverage"], "{:.2f}"),
-              ("Label-Treue ↑\nPrüfer ordnet richtig zu", m.loc[names, "label_fidelity"], None, "{:.0%}"),
-              ("Fast-Kopie ↓\nwie ein real_small-Satz", dup.loc[synths, "near_copy_first5_rate"].set_axis(names), None, "{:.1%}")]
+    if PRES:  # Praesentation: Fachbegriffe der Verfahren, kurze Zeilennamen ohne Klammerzusatz
+        t = ["Vielfalt\n(mean pairwise cosine distance)", "Abdeckung\n(nearest-neighbour cosine similarity)",
+             "Label-Treue\nKorrektheit des Klassifikators", "Fast-Kopie\n(5-word prefix match)"]
+        ylab = {"naive": "Zero-Shot\n(naiv)", "diverse": "Zero-Shot\n(divers)", "naive_fewshot": "Few-Shot", "paraphrase": "Paraphrase"}
+    else:
+        t = ["Vielfalt ↑\n1 − Ähnlichkeit im Intent", "Abdeckung ↑\nder echten Anfragen",
+             "Label-Treue ↑\nPrüfer ordnet richtig zu", "Fast-Kopie ↓\nwie ein real_small-Satz"]
+        ylab = SHORT
+    panels = [(t[0], 1 - m.loc[names, "cos_within_intent"], 1 - m.loc["real_matched", "cos_within_intent"], "{:.2f}"),
+              (t[1], m.loc[names, "coverage"], m.loc["real_matched", "coverage"], "{:.2f}"),
+              (t[2], m.loc[names, "label_fidelity"], None, "{:.0%}"),
+              (t[3], dup.loc[synths, "near_copy_first5_rate"].set_axis(names), None, "{:.1%}")]
     fig, axes = plt.subplots(1, 4, figsize=FIGSIZE, sharey=True)
     y = np.arange(len(names))[::-1]
     for ax, (title, v, ref, fmt) in zip(axes, panels):
@@ -204,13 +213,19 @@ def fig_quality(res, synths, figdir) -> None:
             ax.axvline(ref, color=REF, ls="--", lw=2)
             ax.text(ref, -0.75, f"echt {ref:.2f}", ha="center", va="top", fontsize=13, color=INK2,
                     bbox=dict(fc="white", ec="none", pad=1))
-        ax.set_title(title, fontsize=16, loc="left")
+        if PRES:  # Feldname fett, Verfahren klein und umbrochen darunter
+            name, sub = title.split("\n", 1)
+            ax.set_title(name, fontsize=18, fontweight="bold", loc="left", pad=66)
+            ax.text(0, 1.02, textwrap.fill(sub, 21), transform=ax.transAxes, fontsize=15, color=INK2, va="bottom", ha="left")
+        else:
+            ax.set_title(title, fontsize=16, loc="left")
         ax.set_xlim(0, v.max() * 1.35 if ref is None else max(v.max(), ref) * 1.15)
         ax.set_ylim(-1.0, len(names) - 0.5)
         ax.set_xticks([]); ax.spines["bottom"].set_visible(False)
-    axes[0].set_yticks(y, [SHORT[c] for c in synths], fontsize=15)
+    axes[0].set_yticks(y, [ylab[c] for c in synths], fontsize=15)
     fig.suptitle(TITLES["quality"].format(n=len(synths)), x=0.02, ha="left", fontsize=24, fontweight="bold")
-    fig.text(0.02, -0.03, "Je 50 Sätze/Intent · Abdeckung: Ähnlichkeit jedes echten Satzes zum nächsten synthetischen · "
+    if not PRES:  # Praesentation: Erklaerung im Sprechtext
+      fig.text(0.02, -0.03, "Je 50 Sätze/Intent · Abdeckung: Ähnlichkeit jedes echten Satzes zum nächsten synthetischen · "
              "Fast-Kopie: gleiche ersten 5 Wörter (exakte Kopien: 0)", fontsize=13, color=INK2)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     save(fig, "p2_data_quality.png", figdir)

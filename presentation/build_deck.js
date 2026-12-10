@@ -346,18 +346,32 @@ pres.addSection({ title: "Experiment 2" });
   const s = content("Echte Beispiele machen die Daten realistischer", "Experiment 2", "Experiment 2");
   img(s, "praesentation/p2_data_quality.png", 0.6, 1.6, 8.15, 5.05, "Datenqualität der 4 Generierungsarten Zero-Shot, Zero-Shot mit Vielfalt, Few-Shot und Paraphrase: Vielfalt, Abdeckung, Label-Treue, Fast-Kopie");
   const x = 9.05, w = 3.65;
-  stat(s, x, 1.6, w, 1.6, "48–60 %", "Label-Treue beim schwierigen Paar mit echten Beispielen (Zero-Shot: 16 %)", V.naivB, "Kennzahl Paar");
-  stat(s, x, 3.32, w, 1.6, "17–18 Wörter", "statt 20–27 bei Zero-Shot (echt ≈ 11)", V.naivB, "Kennzahl Laenge");
-  stat(s, x, 5.04, w, 1.6, "0,78 · 82 %", "Paraphrase: höchste Abdeckung und Label-Treue", V.para, "Kennzahl Paraphrase");
-  caption(s, "Quelle: intrinsic_metrics.csv, duplicate_rates.csv · Fast-Kopie = gleiche erste 5 Wörter wie ein Beispielsatz", 0.6, 6.7, 12.1);
+  stat(s, x, 1.96, w, 1.9, "48–60 %", "Label-Treue bei card_delivery_estimate mit echten Beispielen (Zero-Shot: 16 %)", V.naivB, "Kennzahl Paar");
+  stat(s, x, 4.16, w, 1.9, "17–18 Wörter", "statt 20–27 bei Zero-Shot (echt ≈ 11)", V.naivB, "Kennzahl Laenge");
+  // Erklärzeilen (Verfahren, Fast-Kopie) nur im Sprechtext
   s.addNotes(
     "[0:45] Zuerst die Datenqualität – sie hängt nicht vom Klassifikator ab.\n" +
-    "Mit echten Beispielen werden die Sätze kürzer, also näher an echten Anfragen: rund 17–18 statt 20–27 Wörter bei Zero-Shot; echte haben etwa 11.\n" +
-    "Die Abdeckung der echten Anfragen steigt: Zero-Shot 0,70 → Few-Shot 0,75, Paraphrase 0,78 (echt 0,86).\n" +
-    "Das schwierige Paar wird viel häufiger richtig getroffen: card_delivery_estimate von 16 % bei Zero-Shot auf 48–60 % (Few-Shot 48 %, Paraphrase 60 %).\n" +
-    "Paraphrase hat die höchste Abdeckung (0,78) und Label-Treue (82 %).\n" +
-    "Und kopiert wird kaum: 0 exakte Kopien, rund 1 % gleicher Satzanfang wie ein echter Beispielsatz."
+    "Vorab (gilt für Feld 1 und 2): „Jeden Satz übersetze ich mit dem Modell all-MiniLM-L6-v2 in ein Sentence Embedding, also einen Zahlenvektor für seine Bedeutung. Ähnlichkeit messe ich mit der Cosine Similarity: 1 heißt gleiche Bedeutung, 0 heißt nichts gemeinsam.“\n" +
+    "Feld 1: Vielfalt\n" +
+    "Verfahren: Embedding Diversity (Mean Pairwise Cosine Distance)\n" +
+    "So funktioniert es: Innerhalb eines Intents wird jeder Satz mit jedem anderen verglichen und die Ähnlichkeit gemittelt. Vielfalt ist 1 minus dieser Wert.\n" +
+    "Ergebnis: Zero-Shot ist mit 0,27 eintönig. Der Vielfalts-Prompt übertreibt mit 0,44, echte Sätze liegen bei 0,40. Few-Shot und Paraphrase liegen nah an echt.\n" +
+    "Feld 2: Abdeckung\n" +
+    "Verfahren: Coverage (Nearest-Neighbour Cosine Similarity)\n" +
+    "So funktioniert es: Für jeden echten Satz wird der ähnlichste synthetische Satz im selben Intent gesucht. Diese Ähnlichkeiten werden gemittelt. Hoch heißt, zu fast jeder echten Kundenfrage gibt es ein passendes Gegenstück.\n" +
+    "Ergebnis: Zero-Shot 0,70, Few-Shot 0,75, Paraphrase 0,78. Echt gegen echt liegt bei 0,86.\n" +
+    "Feld 3: Label-Treue\n" +
+    "Verfahren: Label Fidelity (Reference Classifier)\n" +
+    "So funktioniert es: Ein Referenz-Klassifikator (TF-IDF + logistische Regression), trainiert auf allen 604 echten Trainingssätzen mit 95 % Trefferquote, ordnet jeden synthetischen Satz einem Intent zu. Gezählt wird, wie oft er den vorgesehenen Intent trifft.\n" +
+    "Ergebnis: Der Vielfalts-Prompt ist mit 69 % am schlechtesten, Paraphrase mit 82 % am besten.\n" +
+    "Feld 4: Fast-Kopie\n" +
+    "Verfahren: Near-Duplicate Rate (Prefix Match)\n" +
+    "So funktioniert es: Gezählt wird, wie viele synthetische Sätze mit denselben ersten 5 Wörtern beginnen wie eine der 10 echten Anfragen der Bank. Groß- und Kleinschreibung sowie Satzzeichen werden ignoriert.\n" +
+    "Ergebnis: Überall etwa 1 %, exakte Kopien gibt es keine. Die Modelle schreiben also nicht ab.\n" +
+    "Rechts oben: Das schwierige Paar wird mit echten Beispielen viel häufiger richtig getroffen – card_delivery_estimate von 16 % bei Zero-Shot auf 48–60 % (Few-Shot 48 %, Paraphrase 60 %).\n" +
+    "Rechts unten: Mit echten Beispielen werden die Sätze kürzer, also näher an echten Anfragen: rund 17–18 statt 20–27 Wörter bei Zero-Shot; echte haben etwa 11."
   );
+
 }
 
 // Folie 9: Ergebnis TF-IDF
