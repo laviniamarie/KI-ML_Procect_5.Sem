@@ -131,12 +131,12 @@ def fig_fidelity(res, intents, figdir) -> None:
     ax.set_xticks(x, ["Gesamt"] + [textwrap.fill(i.replace("_", " "), 12) for i in intents], fontsize=14)
     ax.set_ylim(0, 1.12)
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
-    ax.set_ylabel("Vom Prüfer korrekt zugeordnet")
+    ax.set_ylabel("Vom Klassifikator korrekt zugeordnet")
     ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=len(conds), frameon=False)
     ax.set_title("Label-Treue: Passt der synthetische Satz zu seinem Intent?", loc="left")
     chk = f.checker_test_macro_f1.iloc[0]
-    ax.text(0, -0.32, f"Prüfer: TF-IDF + LogReg auf allen 604 echten Trainingssätzen (Test-Macro-F1 {chk:.2f})",
+    ax.text(0, -0.32, f"Klassifikator: TF-IDF + LogReg, trainiert auf allen 604 echten Trainingssätzen (Test-Macro-F1 {chk:.2f})",
             transform=ax.transAxes, fontsize=13, color=INK2)
     save(fig, "label_fidelity.png", figdir)
 

@@ -261,38 +261,19 @@ pres.addSection({ title: "Experiment 1" });
   const s = content("Vielfältiger, aber nicht nützlicher", "Experiment 1", "Experiment 1");
   clfTag(s, "Klassifikator: TF-IDF");
   img(s, "f1_bars.png", 0.6, 1.65, 6.9, 5.0, "Balkendiagramm Macro-F1 (Mittel über 5 Seeds): echt 10 pro Intent 0,82; echt 50 pro Intent 0,92; Zero-Shot (naiv) 0,77; Zero-Shot mit Vielfalt (divers) 0,79");
-  // rechts: zwei Karten in Worten statt Kennzahlen (Zahlen stehen im Sprechtext)
-  const x = 7.85, w = 4.85;
-  const T = (t) => ({ text: t, options: { fontSize: 15 } });
-  const B = (t, color) => ({ text: t, options: { fontSize: 15, bold: true, color } });
-  const cards5 = [
-    { name: "Grafik Aussage", y: 1.65, h: "Was zeigt die Grafik?", items: [
-      [T("Synthetische Daten bleiben unter echten: 250 synthetische Sätze sind schlechter als 50 echte")],
-      [B("+ Vielfalt", V.divers), T(" liegt nur knapp vor "), B("naiv", V.naiv), T(" – der Unterschied ist nicht gesichert")],
-    ] },
-    { name: "Warum", y: 4.2, h: "Warum hilft Vielfalt kaum?", items: [
-      [T("Die Vorgaben wirken: Die Sätze werden abwechslungsreicher – sogar mehr als echte")],
-      [T("Aber sie klingen weniger wie echte Kundenanfragen – sie entfernen sich vom echten Testset")],
-    ] },
-  ];
-  cards5.forEach((c) => {
-    card(s, x, c.y, w, 2.4, c.name);
-    const runs = [{ text: c.h, options: { bold: true, fontSize: 17, color: C.text2, paraSpaceAfter: 8, breakLine: true } }];
-    // pptxgenjs schreibt pro Lauf ein eigenes <a:pPr> und verliert so den Aufzählungspunkt bei
-    // mehrfarbigen Punkten -> hier ein Lauf je Punkt; die farbigen Wörter („+ Vielfalt“, „naiv“)
-    // wurden in der .pptx nachträglich gesetzt.
-    c.items.forEach((parts, k) => {
-      runs.push({ text: parts.map((r) => r.text).join(""), options: { fontSize: 15, bullet: { indent: 16 }, paraSpaceAfter: 6, breakLine: k < c.items.length - 1 } });
-    });
-    s.addText(runs, { x: x + 0.25, y: c.y + 0.15, w: w - 0.5, h: 2.1, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: c.name + " Text" });
-  });
-  caption(s, "TF-IDF + log. Regression · Mittel über 5 Seeds · Quelle: downstream_f1.csv, downstream_diff.json, intrinsic_metrics.csv", 0.6, 6.7, 12.1);
+  // rechts: drei Kernaussagen als Stichpunkte (Zahlen und „Warum?“ im Sprechtext)
+  s.addText(bullets([
+    "Synthetische Daten schlechter als echte Daten",
+    "250 synthetische Sätze sind schlechter als 50 echte",
+    "Mit diversem Prompt nur knapp besser als mit naivem",
+  ], { fontSize: 18, paraSpaceAfter: 14 }), { x: 7.85, y: 1.65, w: 4.85, h: 4.66, margin: 0, valign: "middle", color: C.text1, isTextBox: true, objectName: "Kernaussagen" });
   s.addNotes(
-    "[1:15] Links der Nutzen, rechts in Worten, was die Grafik zeigt und warum (Zahlen nur hier im Sprechtext). Klassifikator auf dieser Folie: TF-IDF.\n" +
+    "[1:15] Links der Nutzen, rechts die drei Kernaussagen (Zahlen nur hier im Sprechtext). Klassifikator auf dieser Folie: TF-IDF.\n" +
     "Die Vielfaltsvorgaben wirken: Zero-Shot + Vielfalt ist am vielfältigsten (0,44), sogar vielfältiger als echte Daten (0,40); Zero-Shot (naiv) ist sehr gleichförmig (0,27).\n" +
     "Aber: Zero-Shot + Vielfalt liegt am weitesten weg vom typischen echten Satz (Nähe 0,64 vs. 0,70 bei Zero-Shot und 0,77 bei echten Daten).\n" +
     "Nutzen (Macro-F1, Mittel über 5 Seeds): echt 50/Intent 0,92, echt 10/Intent 0,82, Zero-Shot + Vielfalt 0,79, Zero-Shot 0,77. In der Grafik heißen sie „Synth. divers“ und „Synth. naiv“.\n" +
     "Zwei Botschaften: 1) Die Vielfaltsvorgaben bringen nur +0,02 – das Konfidenzintervall schließt 0 ein, also nicht gesichert. 2) 250 synthetische Sätze sind schlechter als 50 echte.\n" +
+    "Warum hilft Vielfalt kaum? Die Vorgaben wirken: Die Sätze werden abwechslungsreicher – sogar mehr als echte. Aber sie klingen weniger wie echte Kundenanfragen und entfernen sich damit vom echten Testset.\n" +
     "Kernsatz: „Für die Hypothese gibt es hier höchstens eine Tendenz – gesichert ist sie nicht. Der größere Effekt: synthetisch ist nicht gleich echt.“\n" +
     "(Falls gefragt: Seed 42 allein ergibt für echt 10/Intent 0,88; ich zeige durchgehend Seed-Mittel.)"
   );
@@ -303,23 +284,21 @@ pres.addSection({ title: "Experiment 1" });
   const s = content("Warum? Das LLM verfehlt die feine Intent-Grenze", "Experiment 1", "Experiment 1");
   img(s, "label_fidelity.png", 0.6, 1.65, 7.0, 5.0, "Label-Treue je Intent für Zero-Shot (naiv) und Zero-Shot mit Vielfalt (divers): card_delivery_estimate nur 16 Prozent bei beiden");
   const x = 7.95, w = 4.75;
-  card(s, x, 1.65, w, 2.35, "Kennzahl 16");
-  s.addText("16 %", { x: x + 0.25, y: 1.75, w: w - 0.5, h: 0.7, fontFace: THEME.headFontFace, fontSize: 36, bold: true, color: V.naiv, margin: 0, valign: "middle", isTextBox: true, objectName: "Kennzahl 16 Zahl" });
   s.addText([
-    { text: "der card_delivery_estimate-Sätze passen zu ihrem Label – bei beiden Zero-Shot-Prompts.", options: { breakLine: true } },
-    { text: "Das LLM schreibt „Wo bleibt meine Karte?“ – den anderen Intent.", options: { bold: true, color: C.text2 } },
-  ], { x: x + 0.25, y: 2.5, w: w - 0.5, h: 1.4, fontSize: 14, color: C.text1, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true, objectName: "Kennzahl 16 Text" });
-  card(s, x, 4.15, w, 1.45, "Disclaimer", "FFF6E0");
+    { text: "Nur 16 %", options: { bold: true, fontSize: 20, color: V.naiv } },
+    { text: " der card_delivery_estimate-Sätze passen zu ihrem Label – der Rest landet fälschlicherweise bei card_arrival.", options: { fontSize: 18, color: C.text1 } },
+  ], { x, y: 1.9, w, h: 1.9, margin: 0, valign: "top", isTextBox: true, objectName: "Kennzahl 16 Text" });
+  card(s, x, 4.1, w, 1.45, "Disclaimer", "FFF6E0");
   s.addText([
     { text: "Bewusst gewählt: ", options: { bold: true, color: "8A4B00" } },
     { text: "Ein ähnliches Intent-Paar macht die Aufgabe realistisch schwer – genau solche Grenzfälle verursachen in echten Chatbots die meisten Fehler." },
-  ], { x: x + 0.25, y: 4.22, w: w - 0.5, h: 1.31, fontSize: 14, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: "Disclaimer Text" });
-  s.addText("Vielfalt allein hilft nicht.\nHilft es, wenn das Modell echte Beispiele sieht?", { x, y: 5.75, w, h: 0.85, fontSize: 17, italic: true, bold: true, color: C.text2, margin: 0, valign: "middle", isTextBox: true, objectName: "Ueberleitung" });
+  ], { x: x + 0.25, y: 4.17, w: w - 0.5, h: 1.31, fontSize: 14, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: "Disclaimer Text" });
+  // Überleitung nur im Sprechtext
   s.addNotes(
     "[0:30] Woran liegt es? Am ähnlichen Intent-Paar.\n" +
     "Bewusst gewählt, als Härtetest: card_arrival heißt „Ich habe eine Karte bestellt, sie ist noch nicht da – wo ist sie?“, card_delivery_estimate heißt „Wie lange dauert die Lieferung, wann kommt sie?“. Beide drehen sich um eine Karte, die noch nicht da ist; der Unterschied ist fein. Genau solche Grenzfälle verursachen in echten Chatbots die meisten Fehler.\n" +
-    "Label-Treue heißt: Ein Prüfmodell, trainiert auf allen echten Trainingssätzen, ordnet den synthetischen Satz seinem vorgesehenen Intent zu.\n" +
-    "Bei card_delivery_estimate passen nur 16 % – bei beiden Zero-Shot-Prompts. Das LLM schreibt dort „Wo bleibt meine Karte?“, also nach Banking77-Logik den anderen Intent. Vielfalt hilft dabei nicht.\n" +
+    "Label-Treue heißt: Ein Klassifikator, trainiert auf allen echten Trainingssätzen, ordnet den synthetischen Satz seinem vorgesehenen Intent zu.\n" +
+    "Bei card_delivery_estimate passen nur 16 % – bei beiden Zero-Shot-Prompts; die übrigen 84 % ordnet der Klassifikator card_arrival zu. Das LLM schreibt dort „Wo bleibt meine Karte?“, also nach Banking77-Logik den anderen Intent. Vielfalt hilft dabei nicht.\n" +
     "Falls gefragt: Auch in den echten Daten überschneiden sich die beiden Intents (z. B. fragen 8 von 40 echten card_arrival-Testsätzen eigentlich nach dem Zeitpunkt). Dieses Label-Rauschen habe ich bewusst nicht bereinigt, damit das Testset realistisch bleibt.\n" +
     "Überleitung: „Vielfalt allein hat nicht geholfen. Dem LLM fehlt der Bezug zu echten Anfragen. Hilft es, wenn das Modell echte Beispiele sieht?“"
   );
