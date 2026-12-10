@@ -199,7 +199,9 @@ def fig_quality(res, synths, figdir) -> None:
               (t[1], m.loc[names, "coverage"], m.loc["real_matched", "coverage"], "{:.2f}"),
               (t[2], m.loc[names, "label_fidelity"], None, "{:.0%}"),
               (t[3], dup.loc[synths, "near_copy_first5_rate"].set_axis(names), None, "{:.1%}")]
-    fig, axes = plt.subplots(1, 4, figsize=FIGSIZE, sharey=True)
+    if PRES:  # Praesentation: Fast-Kopie (~1 % ueberall) nur im Sprechtext
+        panels = panels[:3]
+    fig, axes = plt.subplots(1, len(panels), figsize=FIGSIZE, sharey=True)
     y = np.arange(len(names))[::-1]
     for ax, (title, v, ref, fmt) in zip(axes, panels):
         ax.barh(y, v, color=[ccol(c) for c in synths], height=0.65)

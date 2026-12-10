@@ -364,10 +364,7 @@ pres.addSection({ title: "Experiment 2" });
     "Verfahren: Label Fidelity (Reference Classifier)\n" +
     "So funktioniert es: Ein Referenz-Klassifikator (TF-IDF + logistische Regression), trainiert auf allen 604 echten Trainingssätzen mit 95 % Trefferquote, ordnet jeden synthetischen Satz einem Intent zu. Gezählt wird, wie oft er den vorgesehenen Intent trifft.\n" +
     "Ergebnis: Der Vielfalts-Prompt ist mit 69 % am schlechtesten, Paraphrase mit 82 % am besten.\n" +
-    "Feld 4: Fast-Kopie\n" +
-    "Verfahren: Near-Duplicate Rate (Prefix Match)\n" +
-    "So funktioniert es: Gezählt wird, wie viele synthetische Sätze mit denselben ersten 5 Wörtern beginnen wie eine der 10 echten Anfragen der Bank. Groß- und Kleinschreibung sowie Satzzeichen werden ignoriert.\n" +
-    "Ergebnis: Überall etwa 1 %, exakte Kopien gibt es keine. Die Modelle schreiben also nicht ab.\n" +
+    "Nebenbei (nicht in der Grafik): Die Modelle schreiben nicht ab – nur etwa 1 % der synthetischen Sätze beginnen mit denselben ersten 5 Wörtern wie eine der 10 echten Anfragen der Bank, exakte Kopien gibt es keine.\n" +
     "Rechts oben: Das schwierige Paar wird mit echten Beispielen viel häufiger richtig getroffen – card_delivery_estimate von 16 % bei Zero-Shot auf 48–60 % (Few-Shot 48 %, Paraphrase 60 %).\n" +
     "Rechts unten: Mit echten Beispielen werden die Sätze kürzer, also näher an echten Anfragen: rund 17–18 statt 20–27 Wörter bei Zero-Shot; echte haben etwa 11."
   );
