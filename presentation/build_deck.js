@@ -452,14 +452,7 @@ function belegTable(slide, x, y, w, fontSize, name, rowH = 0.36) {
 // =====================================================================
 pres.addSection({ title: "Fazit" });
 
-const ANTWORT = "Bei klar unterscheidbaren Intents liefern alle Generierungsarten brauchbare Trainingsdaten. Bei feinen Intent-Grenzen entscheidet die Art der Generierung: Mit echten Beispielen (Few-Shot, Paraphrase) halten synthetische Daten mit, Zero-Shot nicht.";
-// Kurzfassung der Antwort für Folie 11 und 12 (ausführlich: ANTWORT, im Sprechtext)
-const ANTWORT_KURZ = (lbl, txt, size = 20) => [
-  { text: "Klare Intents: ", options: { bold: true, color: lbl, fontSize: size } },
-  { text: "jede Generierungsart liefert brauchbare Daten.", options: { color: txt, fontSize: size, breakLine: true, paraSpaceAfter: 6 } },
-  { text: "Feine Intent-Grenzen: ", options: { bold: true, color: lbl, fontSize: size } },
-  { text: "nur mit echten Beispielen (Few-Shot, Paraphrase).", options: { color: txt, fontSize: size } },
-];
+const FAZIT = "Entscheidend ist nicht, wie vielfältig das LLM schreibt, sondern ob es echte Beispiele sieht.";
 const FRAGE = "Wie beeinflusst die Art der LLM-Generierung den Nutzen für die Textklassifikation?";
 
 // Folie 11: Fazit
@@ -469,21 +462,24 @@ const FRAGE = "Wie beeinflusst die Art der LLM-Generierung den Nutzen für die T
     { text: "Forschungsfrage: ", options: { bold: true, color: C.text2 } },
     { text: FRAGE, options: { italic: true, color: C.text1 } },
   ], { x: 0.6, y: 1.55, w: 12.1, h: 0.4, fontSize: 16, margin: 0, isTextBox: true, objectName: "Frage" });
-  s.addText(ANTWORT_KURZ("CADCFC", "FFFFFF"), { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 2.15, w: 12.1, h: 1.4, fill: { color: THEME.colors.dk2 }, valign: "middle", margin: [6, 29, 6, 29], objectName: "Antwort" });
-  // Kennzahlen (≥ 0,93 / 48–60 % / +0,05) nur im Sprechtext
+  s.addText(FAZIT, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 2.15, w: 12.1, h: 1.0, fill: { color: THEME.colors.dk2 }, fontSize: 20, bold: true, color: "FFFFFF", valign: "middle", margin: [6, 29, 6, 29], objectName: "Antwort" });
+  // pptxgenjs verliert bei mehrfarbigen Aufzählungspunkten das Bullet -> hier einfarbig;
+  // in der .pptx sind „Zero-Shot“, „Few-Shot“, „Paraphrase“, „Echte Daten“ in ihren Farben gesetzt.
   s.addText(bullets([
-    "Hypothese „mehr Vielfalt → besserer Klassifikator“: nicht bestätigt",
+    "Zero-Shot (naiv und divers): kein Nutzen – mehr Vielfalt macht die Daten nicht besser, die Hypothese ist nicht bestätigt",
+    "Few-Shot und Paraphrase: realistischere Daten, höchstens kleine Gewinne",
     "Echte Daten bleiben der stärkste Hebel",
-    "Für die Praxis: mit echten Beispielen generieren und mit dem Ziel-Klassifikator testen",
-  ], { fontSize: 20, paraSpaceAfter: 12 }), { x: 0.6, y: 3.95, w: 12.1, h: 2.4, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: "Kernaussagen" });
+  ], { fontSize: 20, paraSpaceAfter: 12 }), { x: 0.6, y: 3.5, w: 12.1, h: 2.4, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: "Kernaussagen" });
   s.addNotes(
-    "[1:00] Zurück zur Forschungsfrage: Wie beeinflusst die Art der LLM-Generierung den Nutzen für die Textklassifikation?\n" +
-    "Antwort (auf der Folie in Kurzform, hier ausführlich): Bei klar unterscheidbaren Intents liefern alle Generierungsarten brauchbare Trainingsdaten. Bei feinen Intent-Grenzen entscheidet die Art der Generierung: Mit echten Beispielen (Few-Shot, Paraphrase) halten synthetische Daten mit, Zero-Shot nicht.\n" +
-    "Belege: 1) Klare Intents wie Wechselkurs oder fehlgeschlagenes Aufladen erreichen mit jeder Generierungsart F1 ≥ 0,93 – sogar mit rein synthetischen Daten (nur echt erreicht dort 0,97–0,99: diese Intents sind schlicht leicht, synthetische Daten schaden dort nicht). 2) Beim schwierigen Paar steigt die Label-Treue mit echten Beispielen von 16 % auf 48–60 %; Zero-Shot-Daten helfen bei keinem Klassifikator (alle Δ ≤ 0), Daten mit echten Beispielen liegen etwa auf dem Niveau von „nur echt“ oder leicht darüber. 3) 50 weitere echte Sätze bringen rund +0,05 – echte Daten bleiben der stärkste Hebel, nur dieser Gewinn ist statistisch gesichert.\n" +
-    "Meine Ausgangshypothese – Vielfalt führt zu einem besseren Klassifikator – ist nicht bestätigt: Die Vielfaltsvorgaben machen die Daten vielfältiger, aber nicht nützlicher. Entscheidend ist nicht Vielfalt, sondern dass das Modell echte Beispiele sieht.\n" +
+    "[1:00] Zurück zur Forschungsfrage: Wie beeinflusst die Art der LLM-Generierung den Nutzen synthetischer Textdaten für die Textklassifikation?\n" +
+    "Antwort: Entscheidend ist nicht, wie vielfältig das LLM schreibt, sondern ob es echte Beispiele sieht.\n" +
+    "1) Zero-Shot – mit und ohne Vielfaltsvorgaben – bringt keinen Nutzen: In Experiment 1 sind beide schlechter als echte Daten, und Vielfalt bringt nur +0,02, nicht gesichert. In Experiment 2 hilft Zero-Shot bei keinem der beiden Klassifikatoren (alle Δ ≤ 0). Meine Ausgangshypothese „mehr Vielfalt → besserer Klassifikator“ ist damit nicht bestätigt: Die Daten werden vielfältiger, aber nicht nützlicher – das LLM verfehlt weiter die feine Intent-Grenze (16 %).\n" +
+    "2) Sieht das LLM echte Beispiele (Few-Shot, Paraphrase), werden die Daten realistischer: höhere Abdeckung, beim schwierigen Paar 48–60 % statt 16 % Label-Treue, kürzere Sätze. Beim Klassifikator gibt es höchstens kleine Gewinne (TF-IDF Paraphrase +0,020, Embeddings Few-Shot +0,008, je 5/5 Seeds) – eine Tendenz, nicht statistisch gesichert.\n" +
+    "3) 50 weitere echte Sätze bringen bei beiden Klassifikatoren rund +0,05 – echte Daten bleiben der stärkste Hebel, nur dieser Gewinn ist gesichert.\n" +
     "Für die Praxis [Bank bzw. eigenes Unternehmen]: synthetische Daten mit echten Beispielen erzeugen (Few-Shot oder Paraphrase), echte Anfragen sammeln, wo möglich, und immer mit dem Klassifikator testen, der später eingesetzt wird.\n" +
     "Ausblick in einem Satz: größere Generatoren, das LLM direkt klassifizieren lassen oder Few-Shot-Verfahren wie SetFit."
   );
+
 }
 
 // Folie 12: Danke
