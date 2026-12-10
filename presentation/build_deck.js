@@ -173,22 +173,19 @@ pres.addSection({ title: "Einleitung" });
 
 // Folie 3: Forschungsfrage, Hypothese, Aufbau
 {
-  const s = content("Forschungsfrage, Hypothese und Aufbau", "Einleitung", "Einleitung");
+  const s = content("Forschungsfrage und Aufbau", "Einleitung", "Einleitung");
   s.addText([
     { text: "Wie beeinflusst die Art der LLM-Generierung den Nutzen synthetischer Textdaten für die Textklassifikation?", options: { fontFace: THEME.headFontFace, fontSize: 20, bold: true, color: "FFFFFF" } },
   ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 1.6, w: 12.1, h: 1.12, fill: { color: THEME.colors.dk2 }, valign: "middle", margin: [7, 29, 7, 29], objectName: "Forschungsfrage" });
-  s.addText([
-    { text: "Hypothese: ", options: { bold: true, color: C.text2 } },
-    { text: "Vielfältigere synthetische Daten führen zu einem besseren Klassifikator." },
-  ], { x: 0.6, y: 2.95, w: 12.1, h: 0.4, fontSize: 18, margin: 0, isTextBox: true, objectName: "Hypothese" });
+  // Hypothese steht nur im Sprechtext
 
   // Pipeline (ohne Untertitel, nur Kernschritte)
   const steps = ["LLM erzeugt Sätze", "Bereinigen", "Klassifikator trainieren", "Test auf 200 ECHTEN Anfragen"];
-  const bw = 2.75, gap = 0.37, y = 3.7;
+  const bw = 2.75, gap = 0.37, y = 3.15;
   steps.forEach((a, i) => {
     const x = 0.6 + i * (bw + gap);
     const last = i === steps.length - 1;
-    s.addText(a, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x, y, w: bw, h: 0.75, fill: { color: last ? V.echt : THEME.colors.lt2 }, color: last ? "FFFFFF" : C.text2, fontSize: 15, bold: true, align: "center", valign: "middle", margin: 4, objectName: `Pipeline ${i + 1}` });
+    s.addText(a, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x, y, w: bw, h: 0.75, fill: { color: THEME.colors.lt2 }, color: C.text2, fontSize: 15, bold: true, align: "center", valign: "middle", margin: 4, objectName: `Pipeline ${i + 1}` });
     if (!last) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + bw + 0.06, y: y + 0.24, w: gap - 0.12, h: 0.27, fill: { color: MUTED }, line: { color: MUTED }, objectName: `Pipeline Pfeil ${i + 1}` });
   });
 
@@ -200,11 +197,11 @@ pres.addSection({ title: "Einleitung" });
   cols.forEach((c, i) => {
     const x = 0.6 + i * 6.15;
     s.addText([{ text: c.h, options: { bold: true, fontSize: 16, color: C.text2, breakLine: true, paraSpaceAfter: 6 } }, ...bullets(c.items, { fontSize: 15, paraSpaceAfter: 4 })],
-      { x, y: 4.93, w: 5.95, h: 1.6, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: `Aufbau ${i + 1} Text` });
+      { x, y: 4.35, w: 5.95, h: 1.6, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: `Aufbau ${i + 1} Text` });
   });
   s.addNotes(
     "[1:15] Forschungsfrage – zugleich mein Titel: Wie beeinflusst die Art der LLM-Generierung den Nutzen synthetischer Textdaten für die Textklassifikation?\n" +
-    "Startpunkt war eine Hypothese: Vielfältigere synthetische Daten führen zu einem besseren Klassifikator. Das teste ich in Experiment 1 (Zero-Shot vs. Zero-Shot mit Vielfaltsvorgaben). In Experiment 2 kommen weitere Generierungsarten dazu.\n" +
+    "Hypothese (steht nicht auf der Folie, nur sagen): „Vielfältigere synthetische Daten führen zu einem besseren Klassifikator.“ Das teste ich in Experiment 1 (Zero-Shot vs. Zero-Shot mit Vielfaltsvorgaben). In Experiment 2 kommen weitere Generierungsarten dazu.\n" +
     "Pipeline: Qwen2.5-3B in Google Colab erzeugt Sätze, ich bereinige sie (Duplikate, Platzhalter, Kopien von Testsätzen), trainiere einen Klassifikator (TF-IDF + logistische Regression) und teste NUR auf 200 echten Anfragen, 40 pro Intent.\n" +
     "Als Klassifikator nehme ich bewusst ein einfaches, durchschaubares Verfahren: TF-IDF mit logistischer Regression. Damit zeige ich alle Ergebnisse. Am Ende prüfe ich mit einem zweiten Klassifikator, ob sie halten.\n" +
     "Kernsatz: „Trainiert wird auf synthetischen Daten, geprüft wird nur auf echten. Nur das zählt in der Praxis.“\n" +
@@ -237,8 +234,20 @@ pres.addSection({ title: "Experiment 1" });
       { text: p.sl, options: { fontSize: 13, color: C.text1 } },
     ], { x: 0.85, y: y + 1.4, w: 3.85, h: 0.75, margin: 0, valign: "middle", isTextBox: true, objectName: p.name + " Kennzahl" });
   });
-  img(s, "examples_table.png", 5.2, 1.75, 7.5, 4.85, "Je drei Beispielsätze für den Intent lost_or_stolen_card: echt, Zero-Shot (naiv), Zero-Shot mit Vielfalt (divers)");
-  caption(s, "Quelle: results/examples.md, duplicate_rates.csv, intrinsic_metrics.csv", 5.2, 6.62, 7.5);
+  // Beispielsätze als Text (2 je Datenart, aus results/examples.md)
+  const q = (t) => ({ text: `„${t}“`, options: { italic: true, fontSize: 15, color: C.text1, bullet: { indent: 16 }, paraSpaceAfter: 3, breakLine: true } });
+  const h = (t, color) => ({ text: t, options: { bold: true, fontSize: 16, color, paraSpaceBefore: 8, paraSpaceAfter: 3, breakLine: true } });
+  s.addText([
+    { text: "Beispielsätze für den Intent „lost_or_stolen_card“", options: { bold: true, fontSize: 18, color: C.text2, paraSpaceAfter: 6, breakLine: true } },
+    h("Echt (10 pro Intent)", V.echt),
+    q("My card was stolen. What do I need to do?"), q("My card is missing. Please help."),
+    h("Zero-Shot (naiv)", V.naiv),
+    q("Hello, I’ve reported my card missing and suspect it may have been compromised. Is it possible for you to block my card details now, while we go through the formal reporting process?"),
+    q("I have misplaced my bank card. Could you please assist me in blocking it right away?"),
+    h("Zero-Shot + Vielfalt (divers)", V.divers),
+    q("Just found out my card was stolen. Need this done quick."),
+    { ...q("I’ve had a hard time finding your website. How can I block my lost card, please?"), options: { ...q("").options, breakLine: false } },
+  ], { x: 5.3, y: 1.75, w: 7.4, h: 4.85, margin: 0, valign: "top", isTextBox: true, objectName: "Beispielsaetze" });
   s.addNotes(
     "[0:45] Zwei Prompts, sonst alles gleich. Beide sind Zero-Shot: Das Modell sieht keinen einzigen echten Satz, nur das Thema. Der erste, Zero-Shot (naiv): „Schreibe 5 Kundenanfragen zu diesem Thema.“ Der zweite bekommt zusätzlich Vorgaben zur Vielfalt: pro Aufruf eine zufällige Persona, einen Stil und eine Länge – z. B. „ältere Person, nicht technikaffin, mit Tippfehlern“.\n" +
     "Rechts Beispiele für den Intent lost_or_stolen_card (Kundensätze bleiben englisch, das sind Originaldaten). In der Grafik heißen die beiden Varianten kurz „naiv“ und „divers“.\n" +
@@ -252,31 +261,34 @@ pres.addSection({ title: "Experiment 1" });
   const s = content("Vielfältiger, aber nicht nützlicher", "Experiment 1", "Experiment 1");
   clfTag(s, "Klassifikator: TF-IDF");
   img(s, "f1_bars.png", 0.6, 1.65, 6.9, 5.0, "Balkendiagramm Macro-F1 (Mittel über 5 Seeds): echt 10 pro Intent 0,82; echt 50 pro Intent 0,92; Zero-Shot (naiv) 0,77; Zero-Shot mit Vielfalt (divers) 0,79");
+  // rechts: zwei Karten in Worten statt Kennzahlen (Zahlen stehen im Sprechtext)
   const x = 7.85, w = 4.85;
-  card(s, x, 1.65, w, 1.55, "Vielfalt");
-  s.addText([
-    { text: "Vielfalt ↑ ", options: { bold: true, color: C.text2, fontSize: 15 } },
-    { text: "(1 − Ähnlichkeit im Intent)", options: { color: MUTED, fontSize: 12, breakLine: true } },
-    { text: "+ Vielfalt 0,44", options: { bold: true, color: V.divers, fontSize: 18 } },
-    { text: "  >  echt 0,40  >  ", options: { fontSize: 16 } },
-    { text: "Zero-Shot 0,27", options: { bold: true, color: V.naiv, fontSize: 18 } },
-  ], { x: x + 0.25, y: 1.75, w: w - 0.5, h: 1.35, margin: 0, valign: "middle", color: C.text1, isTextBox: true, objectName: "Vielfalt Text" });
-  card(s, x, 3.35, w, 1.55, "Naehe");
-  s.addText([
-    { text: "Nähe zu echten Daten ↑", options: { bold: true, color: C.text2, fontSize: 15, breakLine: true } },
-    { text: "echt 0,77  >  ", options: { fontSize: 16 } },
-    { text: "Zero-Shot 0,70", options: { bold: true, color: V.naiv, fontSize: 18 } },
-    { text: "  >  ", options: { fontSize: 16 } },
-    { text: "+ Vielfalt 0,64", options: { bold: true, color: V.divers, fontSize: 18 } },
-  ], { x: x + 0.25, y: 3.45, w: w - 0.5, h: 1.35, margin: 0, valign: "middle", color: C.text1, isTextBox: true, objectName: "Naehe Text" });
-  card(s, x, 5.05, w, 1.6, "Botschaft");
-  s.addText(bullets([
-    "+ Vielfalt nur +0,02 vor Zero-Shot – nicht gesichert (KI [−0,03; +0,08])",
-    "250 synthetische Sätze < 50 echte",
-  ], { fontSize: 15 }), { x: x + 0.25, y: 5.15, w: w - 0.5, h: 1.4, margin: 0, valign: "middle", color: C.text1, isTextBox: true, objectName: "Botschaft Text" });
+  const T = (t) => ({ text: t, options: { fontSize: 15 } });
+  const B = (t, color) => ({ text: t, options: { fontSize: 15, bold: true, color } });
+  const cards5 = [
+    { name: "Grafik Aussage", y: 1.65, h: "Was zeigt die Grafik?", items: [
+      [T("Synthetische Daten bleiben unter echten: 250 synthetische Sätze sind schlechter als 50 echte")],
+      [B("+ Vielfalt", V.divers), T(" liegt nur knapp vor "), B("naiv", V.naiv), T(" – der Unterschied ist nicht gesichert")],
+    ] },
+    { name: "Warum", y: 4.2, h: "Warum hilft Vielfalt kaum?", items: [
+      [T("Die Vorgaben wirken: Die Sätze werden abwechslungsreicher – sogar mehr als echte")],
+      [T("Aber sie klingen weniger wie echte Kundenanfragen – sie entfernen sich vom echten Testset")],
+    ] },
+  ];
+  cards5.forEach((c) => {
+    card(s, x, c.y, w, 2.4, c.name);
+    const runs = [{ text: c.h, options: { bold: true, fontSize: 17, color: C.text2, paraSpaceAfter: 8, breakLine: true } }];
+    // pptxgenjs schreibt pro Lauf ein eigenes <a:pPr> und verliert so den Aufzählungspunkt bei
+    // mehrfarbigen Punkten -> hier ein Lauf je Punkt; die farbigen Wörter („+ Vielfalt“, „naiv“)
+    // wurden in der .pptx nachträglich gesetzt.
+    c.items.forEach((parts, k) => {
+      runs.push({ text: parts.map((r) => r.text).join(""), options: { fontSize: 15, bullet: { indent: 16 }, paraSpaceAfter: 6, breakLine: k < c.items.length - 1 } });
+    });
+    s.addText(runs, { x: x + 0.25, y: c.y + 0.15, w: w - 0.5, h: 2.1, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: c.name + " Text" });
+  });
   caption(s, "TF-IDF + log. Regression · Mittel über 5 Seeds · Quelle: downstream_f1.csv, downstream_diff.json, intrinsic_metrics.csv", 0.6, 6.7, 12.1);
   s.addNotes(
-    "[1:15] Links der Nutzen, rechts die Datenqualität. Klassifikator auf dieser Folie: TF-IDF.\n" +
+    "[1:15] Links der Nutzen, rechts in Worten, was die Grafik zeigt und warum (Zahlen nur hier im Sprechtext). Klassifikator auf dieser Folie: TF-IDF.\n" +
     "Die Vielfaltsvorgaben wirken: Zero-Shot + Vielfalt ist am vielfältigsten (0,44), sogar vielfältiger als echte Daten (0,40); Zero-Shot (naiv) ist sehr gleichförmig (0,27).\n" +
     "Aber: Zero-Shot + Vielfalt liegt am weitesten weg vom typischen echten Satz (Nähe 0,64 vs. 0,70 bei Zero-Shot und 0,77 bei echten Daten).\n" +
     "Nutzen (Macro-F1, Mittel über 5 Seeds): echt 50/Intent 0,92, echt 10/Intent 0,82, Zero-Shot + Vielfalt 0,79, Zero-Shot 0,77. In der Grafik heißen sie „Synth. divers“ und „Synth. naiv“.\n" +
