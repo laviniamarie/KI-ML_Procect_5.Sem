@@ -48,7 +48,7 @@ TITLES = {"f1": "Mit TF-IDF: Nur Paraphrase hebt die echten Daten (5/5 Seeds)",
           "clf": "Hängt das Ergebnis vom Klassifikator ab?"}
 if PRES:
     SHORT = {**SHORT, **PRES_SHORT}
-    TITLES = {"f1": "Mit TF-IDF: Nur Paraphrase hebt die echten Daten (5/5 Seeds)",
+    TITLES = {"f1": "Mit TF-IDF: Nur Paraphrase hebt die echten Daten",
               "quality": "Datenqualität der {n} Generierungsarten",
               "clf": "Zwei Klassifikatoren: Zero-Shot hilft bei keinem"}
 
@@ -83,7 +83,7 @@ def fig_f1(res, synths, figdir) -> None:
         txt = f"{m[xi]:.3f}" if c == "real_small" else f"{d:+.3f}"
         ax.text(xi, max(m[xi], seeds[seeds.condition == c].macro_f1.max()) + 0.006, txt, ha="center", va="bottom",
                 fontsize=19, fontweight="bold", color=INK if c == "real_small" or d > 0 else "#c0392b")
-        if c != "real_small":
+        if c != "real_small" and not PRES:  # Praesentation: Seed-Siege nur im Sprechtext
             w = int(f.loc[c, "seeds_wins_vs_real_small"])
             ax.text(xi, 0.812, f"{w}/5", ha="center", va="bottom", fontsize=14, color="white", fontweight="bold")
     ax.set_xticks(x, labels, fontsize=14)
