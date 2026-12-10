@@ -52,7 +52,7 @@ pres.defineSlideMaster({
 });
 
 // ---------- Helfer ----------
-const SECTIONS = ["Einleitung", "Experiment 1", "Iteration 2", "Selbstkritik", "Fazit"];
+const SECTIONS = ["Einleitung", "Experiment 1", "Experiment 2", "Grenzen", "Fazit"];
 function progress(slide, active) {
   // Kleine Fortschrittsanzeige oben rechts
   const w = 1.42, gap = 0.08, y = 0.22;
@@ -103,6 +103,9 @@ function bullets(items, base = {}) {
   });
 }
 function caption(slide, text, x, y, w) {
+  // keine Quellenangaben auf den Folien: Segmente mit "Quelle" oder Dateinamen fallen weg
+  text = text.split(" · ").filter((t) => !/Quelle|\.csv|et al\./.test(t)).join(" · ");
+  if (!text.trim()) return;
   slide.addText(text, { x, y, w, h: 0.3, fontSize: 11, color: MUTED, italic: true, margin: 0, isTextBox: true, objectName: "Quelle" });
 }
 
@@ -127,42 +130,38 @@ pres.addSection({ title: "Einleitung" });
 {
   const s = content("Das Problem: Zu wenig echte Trainingsdaten", "Einleitung", "Einleitung");
   // Bild: Kundenfrage -> Intent
-  card(s, 0.6, 1.85, 5.4, 1.35, "Kundenfrage", "FFFFFF");
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 1.85, w: 5.4, h: 1.35, rectRadius: 0.1, fill: { color: "FFFFFF" }, line: { color: V.echt, width: 2 }, objectName: "Kundenfrage Rahmen" });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 1.9, w: 5.6, h: 1.45, rectRadius: 0.1, fill: { color: "FFFFFF" }, line: { color: V.echt, width: 2 }, objectName: "Kundenfrage Rahmen" });
   s.addText([
     { text: "Kundin im Chat", options: { fontSize: 12, color: MUTED, breakLine: true } },
-    { text: "„Where is my new card? I have been waiting a week!“", options: { fontSize: 18, italic: true, color: C.text1 } },
-  ], { x: 0.85, y: 1.95, w: 5.0, h: 1.15, margin: 0, valign: "middle", isTextBox: true, objectName: "Kundenfrage Text" });
-  s.addShape(pres.shapes.RIGHT_ARROW, { x: 6.2, y: 2.3, w: 0.9, h: 0.45, fill: { color: THEME.colors.dk2 }, line: { color: THEME.colors.dk2 }, objectName: "Pfeil" });
-  s.addText("Klassifikator", { x: 6.0, y: 2.8, w: 1.3, h: 0.3, fontSize: 11, color: MUTED, align: "center", margin: 0, isTextBox: true, objectName: "Pfeil Text" });
+    { text: "„Where is my new card? I have been waiting a week!“", options: { fontSize: 19, italic: true, color: C.text1 } },
+  ], { x: 0.85, y: 2.0, w: 5.2, h: 1.25, margin: 0, valign: "middle", isTextBox: true, objectName: "Kundenfrage Text" });
+  s.addShape(pres.shapes.RIGHT_ARROW, { x: 6.45, y: 2.4, w: 1.0, h: 0.45, fill: { color: THEME.colors.dk2 }, line: { color: THEME.colors.dk2 }, objectName: "Pfeil" });
+  s.addText("Klassifikator", { x: 6.25, y: 2.9, w: 1.4, h: 0.3, fontSize: 12, color: MUTED, align: "center", margin: 0, isTextBox: true, objectName: "Pfeil Text" });
   s.addText([
     { text: "Intent (Kategorie)", options: { fontSize: 12, color: "CADCFC", breakLine: true } },
-    { text: "card_arrival", options: { fontSize: 22, bold: true, color: "FFFFFF" } },
-  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 7.3, y: 1.85, w: 3.4, h: 1.35, fill: { color: THEME.colors.dk2 }, margin: 14, valign: "middle", objectName: "Intent" });
+    { text: "card_arrival", options: { fontSize: 24, bold: true, color: "FFFFFF" } },
+  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 7.7, y: 1.9, w: 3.6, h: 1.45, fill: { color: THEME.colors.dk2 }, margin: 14, valign: "middle", objectName: "Intent" });
 
   // Drei Gedanken
   const cols = [
-    { h: "Gelabelte echte Anfragen sind knapp", t: "teuer zu beschriften, oft aus Datenschutzgründen nicht nutzbar" },
-    { h: "Naheliegende Idee: ein LLM erzeugt sie", t: "synthetische Trainingsdaten sind ein aktueller Trend (Long et al., 2024)" },
-    { h: "Bekanntes Risiko: Eintönigkeit", t: "LLM-Texte ähneln sich – Daten können „verarmen“ (Shumailov et al., 2024). Also gezielt Vielfalt fordern?" },
+    { h: "Echte Anfragen sind knapp", t: "teuer zu beschriften, oft aus Datenschutzgründen nicht nutzbar" },
+    { h: "Idee: ein LLM erzeugt sie", t: "synthetische Trainingsdaten sind ein aktueller Trend" },
+    { h: "Risiko: Eintönigkeit", t: "LLM-Texte ähneln sich stark – also gezielt Vielfalt fordern?" },
   ];
   cols.forEach((c, i) => {
     const x = 0.6 + i * 4.1;
-    card(s, x, 3.65, 3.85, 1.85, `Gedanke ${i + 1}`);
+    card(s, x, 4.0, 3.85, 1.6, `Gedanke ${i + 1}`);
     s.addText([
-      { text: c.h, options: { bold: true, fontSize: 16, color: C.text2, breakLine: true } },
-      { text: c.t, options: { fontSize: 14, color: C.text1 } },
-    ], { x: x + 0.25, y: 3.8, w: 3.35, h: 1.55, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true, objectName: `Gedanke ${i + 1} Text` });
+      { text: c.h, options: { bold: true, fontSize: 18, color: C.text2, breakLine: true } },
+      { text: c.t, options: { fontSize: 15, color: C.text1 } },
+    ], { x: x + 0.25, y: 4.15, w: 3.35, h: 1.35, margin: 0, valign: "top", paraSpaceAfter: 8, isTextBox: true, objectName: `Gedanke ${i + 1} Text` });
   });
-  // Platzhalter Praxisbezug
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 5.8, w: 12.1, h: 0.75, rectRadius: 0.1, fill: { color: "FFF6E0" }, line: { color: V.naivB, width: 1.5, dashType: "dash" }, objectName: "Praxisbezug Rahmen" });
-  s.addText("Praxisbezug: [1 Satz zum eigenen Unternehmen – z. B. Tickets/E-Mails automatisch zuordnen, wenig gelabelte Daten]", { x: 0.85, y: 5.85, w: 11.6, h: 0.65, fontSize: 15, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: "Praxisbezug Text" });
   s.addNotes(
     "[0:45] Szenario: Ein Bank-Chatbot soll Kundenanfragen der richtigen Kategorie, dem Intent, zuordnen. Beispiel auf der Folie: echte Anfrage aus Banking77 → card_arrival.\n" +
     "Problem: Gelabelte echte Anfragen sind teuer und knapp, oft auch aus Datenschutzgründen.\n" +
-    "Idee: Ein LLM soll Trainingsdaten erzeugen – das ist gerade ein großer Trend (Übersicht: Long et al., 2024).\n" +
-    "Bekannt ist aber: LLM-Texte sind oft eintönig; wer Modelle immer wieder auf generierten Daten trainiert, verliert die Vielfalt der echten Verteilung (Shumailov et al., Nature 2024). Daher die naheliegende Idee: gezielt Vielfalt fordern.\n" +
-    "PRAXISBEZUG: Hier 1 Satz zum eigenen dualen Unternehmen einfügen (Platzhalter auf der Folie)."
+    "Idee: Ein LLM soll Trainingsdaten erzeugen – das ist gerade ein großer Trend.\n" +
+    "Bekannt ist aber: LLM-Texte sind oft eintönig. Daher die naheliegende Idee: gezielt Vielfalt fordern.\n" +
+    "Optional, falls passend: 1 Satz zum eigenen dualen Unternehmen (ähnlicher Use Case, z. B. Tickets oder E-Mails zuordnen)."
   );
 }
 
@@ -172,56 +171,40 @@ pres.addSection({ title: "Einleitung" });
   s.addText([
     { text: "FORSCHUNGSFRAGE", options: { fontSize: 12, bold: true, color: "CADCFC", charSpacing: 1, breakLine: true } },
     { text: "Wie beeinflusst die Art der LLM-Generierung den Nutzen synthetischer Textdaten für die Textklassifikation?", options: { fontFace: THEME.headFontFace, fontSize: 20, bold: true, color: "FFFFFF" } },
-  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 1.55, w: 12.1, h: 1.12, fill: { color: THEME.colors.dk2 }, valign: "middle", margin: [6, 20, 6, 20], objectName: "Forschungsfrage" });
+  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 1.6, w: 12.1, h: 1.12, fill: { color: THEME.colors.dk2 }, valign: "middle", margin: [6, 20, 6, 20], objectName: "Forschungsfrage" });
   s.addText([
-    { text: "Hypothese (Startpunkt): ", options: { bold: true, color: C.text2 } },
+    { text: "Hypothese: ", options: { bold: true, color: C.text2 } },
     { text: "Vielfältigere synthetische Daten führen zu einem besseren Klassifikator." },
-  ], { x: 0.6, y: 2.78, w: 12.1, h: 0.4, fontSize: 17, margin: 0, isTextBox: true, objectName: "Hypothese" });
+  ], { x: 0.6, y: 2.95, w: 12.1, h: 0.4, fontSize: 18, margin: 0, isTextBox: true, objectName: "Hypothese" });
 
-  // Pipeline
-  const steps = [
-    ["LLM", "Qwen2.5-3B (Colab)"],
-    ["Synthetische Sätze", "50 pro Intent"],
-    ["Bereinigen", "Duplikate, Platzhalter, Testsatz-Kopien raus"],
-    ["Klassifikator trainieren", "TF-IDF + log. Regression"],
-    ["Test auf 200 ECHTEN Anfragen", "Macro-F1"],
-  ];
-  const bw = 2.15, gap = 0.34, y = 3.38;
-  steps.forEach(([a, b], i) => {
+  // Pipeline (ohne Untertitel, nur Kernschritte)
+  const steps = ["LLM erzeugt Sätze", "Bereinigen", "Klassifikator trainieren", "Test auf 200 ECHTEN Anfragen"];
+  const bw = 2.75, gap = 0.37, y = 3.7;
+  steps.forEach((a, i) => {
     const x = 0.6 + i * (bw + gap);
     const last = i === steps.length - 1;
-    s.addText([
-      { text: a, options: { bold: true, fontSize: 14, breakLine: true, color: last ? "FFFFFF" : C.text2 } },
-      { text: b, options: { fontSize: 11, color: last ? "E6F0FC" : MUTED } },
-    ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x, y, w: bw, h: 0.9, fill: { color: last ? V.echt : THEME.colors.lt2 }, align: "center", valign: "middle", margin: 4, objectName: `Pipeline ${i + 1}` });
-    if (!last) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + bw + 0.05, y: y + 0.3, w: gap - 0.1, h: 0.3, fill: { color: MUTED }, line: { color: MUTED }, objectName: `Pipeline Pfeil ${i + 1}` });
+    s.addText(a, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x, y, w: bw, h: 0.75, fill: { color: last ? V.echt : THEME.colors.lt2 }, color: last ? "FFFFFF" : C.text2, fontSize: 15, bold: true, align: "center", valign: "middle", margin: 4, objectName: `Pipeline ${i + 1}` });
+    if (!last) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + bw + 0.06, y: y + 0.24, w: gap - 0.12, h: 0.27, fill: { color: MUTED }, line: { color: MUTED }, objectName: `Pipeline Pfeil ${i + 1}` });
   });
 
-  // drei Spalten: Art der Generierung / Nutzen / Daten und Fairness
+  // zwei Karten: Nutzen / Daten und fairer Vergleich
   const cols = [
-    { h: "„Art der Generierung“ = verglichene Varianten", items: [
-      { text: "naiver Prompt", options: { color: V.naiv, bold: true } },
-      { text: "Vielfalts-Prompt", options: { color: V.divers, bold: true } },
-      { text: "beide + 3 echte Beispiele im Prompt (Few-Shot)", options: { color: "B07A00", bold: true } },
-      { text: "Paraphrase echter Sätze", options: { color: V.para, bold: true } },
-    ] },
-    { h: "„Nutzen“ = Macro-F1 auf echten Testdaten", items: ["Trefferqualität 0–1, jede Kategorie zählt gleich", "ergänzend Datenqualität: Vielfalt, Nähe zu echten Daten, Label-Treue"] },
-    { h: "Daten und fairer Vergleich", items: ["Banking77: echte Bankkunden-Anfragen, 5 Intents, darunter ein ähnliches Paar (card_arrival / card_delivery_estimate)", "konstant: Generator, Menge, Bereinigung, Klassifikator · 5 Seeds + 95-%-KI"] },
+    { h: "Nutzen = Macro-F1 auf echten Testdaten", items: ["Trefferqualität 0–1, jede Kategorie zählt gleich", "ergänzend: Vielfalt, Nähe zu echten Daten, Label-Treue"] },
+    { h: "Daten und fairer Vergleich", items: ["Banking77: echte Bankkunden-Anfragen, 5 Intents", "konstant: Generator, Menge, Klassifikator · 5 Wiederholungen"] },
   ];
   cols.forEach((c, i) => {
-    const x = 0.6 + i * 4.1;
-    card(s, x, 4.48, 3.85, 2.17, `Aufbau ${i + 1}`);
-    s.addText([{ text: c.h, options: { bold: true, fontSize: 15, color: C.text2, breakLine: true, paraSpaceAfter: 6 } }, ...bullets(c.items, { fontSize: 13, paraSpaceAfter: 4 })],
-      { x: x + 0.2, y: 4.58, w: 3.45, h: 1.97, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: `Aufbau ${i + 1} Text` });
+    const x = 0.6 + i * 6.15;
+    card(s, x, 4.8, 5.95, 1.45, `Aufbau ${i + 1}`);
+    s.addText([{ text: c.h, options: { bold: true, fontSize: 16, color: C.text2, breakLine: true, paraSpaceAfter: 6 } }, ...bullets(c.items, { fontSize: 15, paraSpaceAfter: 4 })],
+      { x: x + 0.25, y: 4.93, w: 5.45, h: 1.25, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: `Aufbau ${i + 1} Text` });
   });
   s.addNotes(
     "[1:15] Forschungsfrage – zugleich mein Titel: Wie beeinflusst die Art der LLM-Generierung den Nutzen synthetischer Textdaten für die Textklassifikation?\n" +
-    "Startpunkt war eine Hypothese: Vielfältigere synthetische Daten führen zu einem besseren Klassifikator. Das teste ich zuerst (naiv vs. Vielfalts-Prompt).\n" +
-    "„Art der Generierung“ heißt konkret: naiver Prompt, Vielfalts-Prompt, beide jeweils mit echten Beispielen im Prompt (Few-Shot) und Paraphrase echter Sätze. Die drei letzten kommen in Iteration 2 dazu.\n" +
-    "„Nutzen“ heißt: Macro-F1 eines Klassifikators auf echten Testdaten – Trefferqualität zwischen 0 und 1, jede Kategorie zählt gleich. Ergänzend messe ich die Datenqualität: Vielfalt, Nähe zu echten Daten, Label-Treue.\n" +
-    "Pipeline: Qwen2.5-3B in Google Colab erzeugt Sätze, ich bereinige sie, trainiere einen Klassifikator und teste NUR auf 200 echten Anfragen, 40 pro Intent.\n" +
+    "Startpunkt war eine Hypothese: Vielfältigere synthetische Daten führen zu einem besseren Klassifikator. Das teste ich in Experiment 1 (naiver vs. Vielfalts-Prompt). In Experiment 2 kommen weitere Generierungsarten dazu.\n" +
+    "Pipeline: Qwen2.5-3B in Google Colab erzeugt Sätze, ich bereinige sie (Duplikate, Platzhalter, Kopien von Testsätzen), trainiere einen Klassifikator (TF-IDF + logistische Regression) und teste NUR auf 200 echten Anfragen, 40 pro Intent.\n" +
     "Kernsatz: „Trainiert wird auf synthetischen Daten, geprüft wird nur auf echten. Nur das zählt in der Praxis.“\n" +
-    "Daten: Banking77 (Casanueva et al., 2020), rund 13.000 echte Bankkunden-Anfragen mit 77 Intents. Ich nutze 5, darunter ein bewusst ähnliches Paar.\n" +
+    "„Nutzen“ heißt: Macro-F1 auf echten Testdaten – Trefferqualität zwischen 0 und 1, jede Kategorie zählt gleich. Ergänzend messe ich die Datenqualität: Vielfalt, Nähe zu echten Daten, Label-Treue.\n" +
+    "Daten: Banking77, rund 13.000 echte Bankkunden-Anfragen mit 77 Intents. Ich nutze 5, darunter bewusst ein schwer unterscheidbares Paar – dazu gleich mehr.\n" +
     "Fairness: Generator, Menge (50 Sätze pro Intent), Bereinigung und Klassifikator sind konstant. Alles mit 5 Seeds wiederholt, plus Bootstrap-Konfidenzintervalle."
   );
 }
@@ -302,31 +285,36 @@ pres.addSection({ title: "Experiment 1" });
   const s = content("Warum? Das LLM verfehlt die feine Intent-Grenze", "Experiment 1", "Experiment 1");
   img(s, "label_fidelity.png", 0.6, 1.65, 7.0, 5.0, "Label-Treue je Intent für naiv und divers: card_delivery_estimate nur 16 Prozent bei beiden Prompts");
   const x = 7.95, w = 4.75;
-  stat(s, x, 1.65, w, 2.0, "16 %", "der synthetischen card_delivery_estimate-Sätze passen zu ihrem Label – bei beiden Prompts", V.naiv, "Kennzahl 16");
-  card(s, x, 3.8, w, 1.5, "Beispiel");
+  card(s, x, 1.65, w, 2.35, "Kennzahl 16");
+  s.addText("16 %", { x: x + 0.25, y: 1.75, w: w - 0.5, h: 0.7, fontFace: THEME.headFontFace, fontSize: 36, bold: true, color: V.naiv, margin: 0, valign: "middle", isTextBox: true, objectName: "Kennzahl 16 Zahl" });
   s.addText([
-    { text: "Das LLM schreibt dort „Wo bleibt meine Karte?“", options: { fontSize: 15, breakLine: true } },
-    { text: "→ das ist der andere Intent (card_arrival)", options: { fontSize: 15, bold: true, color: C.text2 } },
-  ], { x: x + 0.25, y: 3.9, w: w - 0.5, h: 1.3, margin: 0, valign: "middle", color: C.text1, isTextBox: true, objectName: "Beispiel Text" });
-  s.addText("Vielfalt allein hilft nicht.\nWelche andere Art der Generierung hilft?", { x, y: 5.5, w, h: 1.1, fontSize: 17, italic: true, bold: true, color: C.text2, margin: 0, valign: "middle", isTextBox: true, objectName: "Ueberleitung" });
-  caption(s, "Label-Treue: Prüfer (TF-IDF + LogReg auf 604 echten Trainingssätzen) ordnet den Satz seinem Intent zu · Quelle: label_fidelity.csv", 0.6, 6.7, 12.1);
+    { text: "der card_delivery_estimate-Sätze passen zu ihrem Label – bei beiden Prompts.", options: { breakLine: true } },
+    { text: "Das LLM schreibt „Wo bleibt meine Karte?“ – den anderen Intent.", options: { bold: true, color: C.text2 } },
+  ], { x: x + 0.25, y: 2.5, w: w - 0.5, h: 1.4, fontSize: 14, color: C.text1, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true, objectName: "Kennzahl 16 Text" });
+  card(s, x, 4.15, w, 1.45, "Disclaimer", "FFF6E0");
+  s.addText([
+    { text: "Bewusst gewählt: ", options: { bold: true, color: "8A4B00" } },
+    { text: "Ein ähnliches Intent-Paar macht die Aufgabe realistisch schwer – genau solche Grenzfälle verursachen in echten Chatbots die meisten Fehler." },
+  ], { x: x + 0.25, y: 4.22, w: w - 0.5, h: 1.31, fontSize: 14, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: "Disclaimer Text" });
+  s.addText("Vielfalt allein hilft nicht.\nWelche andere Art der Generierung hilft?", { x, y: 5.75, w, h: 0.85, fontSize: 17, italic: true, bold: true, color: C.text2, margin: 0, valign: "middle", isTextBox: true, objectName: "Ueberleitung" });
   s.addNotes(
     "[0:30] Woran liegt es? Am ähnlichen Intent-Paar.\n" +
+    "Bewusst gewählt, als Härtetest: card_arrival heißt „Ich habe eine Karte bestellt, sie ist noch nicht da – wo ist sie?“, card_delivery_estimate heißt „Wie lange dauert die Lieferung, wann kommt sie?“. Beide drehen sich um eine Karte, die noch nicht da ist; der Unterschied ist fein. Genau solche Grenzfälle verursachen in echten Chatbots die meisten Fehler.\n" +
     "Label-Treue heißt: Ein Prüfer-Klassifikator, trainiert auf allen echten Trainingssätzen, ordnet den synthetischen Satz seinem vorgesehenen Intent zu.\n" +
-    "Bei card_delivery_estimate passen nur 16 % – bei beiden Prompts. Das LLM schreibt dort „Wo bleibt meine Karte?“, also nach Banking77-Logik den anderen Intent.\n" +
-    "Vielfalt hilft dabei nicht.\n" +
-    "Überleitung zur Forschungsfrage: „Vielfalt allein hat nicht geholfen. Dem LLM fehlt der Bezug zu echten Anfragen. Welche ANDERE Art der Generierung hilft – zum Beispiel eine, die in echten Daten verankert ist?“"
+    "Bei card_delivery_estimate passen nur 16 % – bei beiden Prompts. Das LLM schreibt dort „Wo bleibt meine Karte?“, also nach Banking77-Logik den anderen Intent. Vielfalt hilft dabei nicht.\n" +
+    "Falls gefragt: Auch in den echten Daten überschneiden sich die beiden Intents (z. B. fragen 8 von 40 echten card_arrival-Testsätzen eigentlich nach dem Zeitpunkt). Dieses Label-Rauschen habe ich bewusst nicht bereinigt, damit das Testset realistisch bleibt.\n" +
+    "Überleitung: „Vielfalt allein hat nicht geholfen. Dem LLM fehlt der Bezug zu echten Anfragen. Welche ANDERE Art der Generierung hilft – zum Beispiel eine, die in echten Daten verankert ist?“"
   );
 }
 
 // =====================================================================
 // ITERATION 2
 // =====================================================================
-pres.addSection({ title: "Iteration 2" });
+pres.addSection({ title: "Experiment 2" });
 
 // Folie 7: Anreichern statt ersetzen
 {
-  const s = content("Iteration 2: Anreichern statt Ersetzen", "Iteration 2", "Iteration 2");
+  const s = content("Experiment 2: Anreichern statt Ersetzen", "Experiment 2", "Experiment 2");
   s.addText([
     { text: "Bank-Szenario: ", options: { bold: true, color: C.text2 } },
     { text: "10 echte Anfragen pro Intent + je 50 synthetische. Beispiele im Prompt nur aus diesen 10." },
@@ -355,20 +343,20 @@ pres.addSection({ title: "Iteration 2" });
   s.addText([{ text: "Obergrenze", options: { fontSize: 12, color: MUTED, breakLine: true } }, { text: "+ 50 weitere echte / Intent", options: { fontSize: 17, bold: true, color: "6B6B6B" } }],
     { x: x + 0.25, y: 3.8, w: w - 0.5, h: 1.15, margin: 0, valign: "middle", isTextBox: true, objectName: "Vergleich Obergrenze Text" });
   card(s, x, 5.2, w, 1.4, "Transparenz", "FFF6E0");
-  s.addText("Iteration 2 wurde nach den Ergebnissen von Teil 1 entworfen – nach den Hinweisen des Dozenten.", { x: x + 0.25, y: 5.3, w: w - 0.5, h: 1.2, fontSize: 14, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: "Transparenz Text" });
+  s.addText("Experiment 2 wurde nach den Ergebnissen von Experiment 1 entworfen – nach den Hinweisen des Dozenten.", { x: x + 0.25, y: 5.3, w: w - 0.5, h: 1.2, fontSize: 14, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: "Transparenz Text" });
   s.addNotes(
-    "[1:00] Iteration 2 ist die logische Fortsetzung der Forschungsfrage: Vielfalt allein hat nicht geholfen – welche andere Art der Generierung hilft? Neu sind Varianten, die in echten Daten verankert sind.\n" +
+    "[1:00] Experiment 2 ist die logische Fortsetzung der Forschungsfrage: Vielfalt allein hat nicht geholfen – welche andere Art der Generierung hilft? Neu sind Varianten, die in echten Daten verankert sind.\n" +
     "Zugleich vom Ersetzen zum Anreichern. Realistisches Szenario: Eine Bank hat nur 10 echte Anfragen pro Intent und ergänzt sie um je 50 synthetische. Regel: Beispiele im Prompt kommen nur aus diesen 10 echten – den Rest von Banking77 „kennt“ die Bank nicht.\n" +
     "5 Varianten: ein 2×2 aus Vielfalt (Standard- vs. Vielfalts-Prompt) und echten Beispielen (keine vs. 3 echte Beispiele im Prompt). Dazu Paraphrase: Ein echter Satz wird fünfmal umformuliert.\n" +
     "Verglichen wird mit „nur echt“ (die 10 echten pro Intent) und mit der Obergrenze: 50 weitere ECHTE Sätze pro Intent.\n" +
     "Das Design folgt den Hinweisen des Dozenten: Zero-/Few-Shot, Paraphrase, Vielfalt, Mischanteile, echtes Testset.\n" +
-    "Offen sagen: Iteration 2 wurde nach den Ergebnissen von Teil 1 entworfen. Jede Variante wurde aber genau einmal generiert, ohne Feinschliff am Testset."
+    "Offen sagen: Experiment 2 wurde nach den Ergebnissen von Experiment 1 entworfen. Jede Variante wurde aber genau einmal generiert, ohne Feinschliff am Testset."
   );
 }
 
 // Folie 8: Datenqualität
 {
-  const s = content("Echte Beispiele machen die Daten realistischer", "Iteration 2", "Iteration 2");
+  const s = content("Echte Beispiele machen die Daten realistischer", "Experiment 2", "Experiment 2");
   img(s, "p2_data_quality.png", 0.6, 1.6, 8.15, 5.05, "Datenqualität der 5 Varianten: Vielfalt, Abdeckung, Label-Treue, Fast-Kopie");
   const x = 9.05, w = 3.65;
   stat(s, x, 1.6, w, 1.6, "42–48 %", "Label-Treue beim schwierigen Paar card_delivery_estimate (vorher 16 %)", V.naivB, "Kennzahl Paar");
@@ -387,7 +375,7 @@ pres.addSection({ title: "Iteration 2" });
 
 // Folie 9: Ergebnis TF-IDF
 {
-  const s = content("Mit TF-IDF: Paraphrase gewinnt?", "Iteration 2", "Iteration 2");
+  const s = content("Mit TF-IDF: Paraphrase gewinnt?", "Experiment 2", "Experiment 2");
   img(s, "p2_f1_augment.png", 0.6, 1.6, 8.9, 5.05, "Macro-F1 bei Anreicherung, TF-IDF: nur echt 0,876; Delta naiv −0,032, divers −0,004, naiv plus Beispiele −0,014, divers plus Beispiele +0,001, Paraphrase +0,020, 50 weitere echte +0,053");
   const x = 9.75, w = 2.95;
   stat(s, x, 1.6, w, 1.55, "+0,020", "Paraphrase – besser in 5 von 5 Seeds", V.para, "Kennzahl Paraphrase");
@@ -409,7 +397,7 @@ pres.addSection({ title: "Iteration 2" });
 // =====================================================================
 // SELBSTKRITIK
 // =====================================================================
-pres.addSection({ title: "Selbstkritik" });
+pres.addSection({ title: "Grenzen" });
 
 // Beleg-Tabelle: Δ Macro-F1 zu „nur 10 echte/Intent“, Seed-Mittel (augment_f1.csv / augment_f1_emb.csv)
 const BELEG = [
@@ -420,7 +408,7 @@ const BELEG = [
   ["verankert", "Paraphrase", "+0,020", "−0,001"],
   ["echt", "+ 50 weitere echte", "+0,053", "+0,052"],
 ];
-function belegTable(slide, x, y, w, fontSize, name) {
+function belegTable(slide, x, y, w, fontSize, name, rowH = 0.36) {
   const fills = { frei: "FDEEE6", verankert: "EEEAFC", echt: "EDEDED" };
   const val = (v, fill) => ({ text: v, options: { align: "right", bold: v.startsWith("+"), color: v.startsWith("+") ? "1B7F3B" : "B03A2E", fill: { color: fill } } });
   const rows = [[
@@ -435,37 +423,39 @@ function belegTable(slide, x, y, w, fontSize, name) {
       val(a, f), val(b, f),
     ]);
   });
-  slide.addTable(rows, { x, y, w, colW: [w - 2.3, 1.05, 1.25], fontSize, rowH: 0.36, valign: "middle", border: { type: "solid", pt: 1, color: "FFFFFF" }, margin: [2, 7, 2, 7], objectName: name });
+  slide.addTable(rows, { x, y, w, colW: [w - 3.0, 1.4, 1.6], fontSize, rowH, valign: "middle", border: { type: "solid", pt: 1, color: "FFFFFF" }, margin: [2, 7, 2, 7], objectName: name });
 }
 
 // Folie 10: Robustheitscheck
 {
-  const s = content("Robust: Frei generiert hilft nie, Gewinne nur mit Verankerung", "Selbstkritik", "Selbstkritik");
+  const s = content("Robust: Frei generiert hilft nie, Gewinne nur mit Verankerung", "Grenzen", "Grenzen");
+  s.addText("Δ Macro-F1 zu „nur 10 echte/Intent“ – Experiment 2, Mittel über 5 Seeds", { x: 0.6, y: 1.6, w: 7.6, h: 0.35, fontSize: 14, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Tabelle Titel" });
+  belegTable(s, 0.6, 2.05, 7.6, 16, "Tabelle frei vs verankert", 0.55);
+  const x = 8.6, w = 4.1;
+  card(s, x, 1.6, w, 2.15, "Zweiter Klassifikator");
   s.addText([
-    { text: "Nebenbefund: ", options: { bold: true, color: C.text2 } },
-    { text: "Welche verankerte Variante gewinnt, hängt vom Klassifikator ab (TF-IDF: Paraphrase · Embeddings: naiv + Beispiele)." },
-  ], { x: 0.6, y: 1.5, w: 12.1, h: 0.4, fontSize: 15, color: C.text1, margin: 0, isTextBox: true, objectName: "Nebenbefund" });
-  img(s, "p2_classifier_compare.png", 0.6, 2.05, 7.2, 4.55, "Vergleich TF-IDF und Embedding-Klassifikator; Teil 2: Paraphrase-Vorteil verschwindet mit Embeddings, divers schadet, 50 weitere echte helfen bei beiden um etwa 0,05");
-  const x = 8.05, w = 4.65;
-  s.addText("Δ Macro-F1 zu „nur 10 echte/Intent“ (Seed-Mittel)", { x, y: 2.05, w, h: 0.3, fontSize: 12, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Tabelle Titel" });
-  belegTable(s, x, 2.4, w, 12, "Tabelle frei vs verankert");
-  // Mini-Beispiel lost vs misplaced
-  card(s, x, 5.1, w, 1.5, "Mini-Beispiel");
-  s.addText("„I lost my card“  vs.  „I misplaced my card“", { x: x + 0.2, y: 5.17, w: w - 0.4, h: 0.32, fontSize: 12, italic: true, color: C.text1, margin: 0, isTextBox: true, objectName: "Mini-Beispiel Saetze" });
-  s.addText([{ text: "0,13 ", options: { fontFace: THEME.headFontFace, fontSize: 24, bold: true, color: MUTED, breakLine: true } }, { text: "TF-IDF: vergleicht Wörter", options: { fontSize: 12, color: C.text1 } }],
-    { x: x + 0.2, y: 5.5, w: (w - 0.5) / 2, h: 1.0, margin: 0, valign: "top", isTextBox: true, objectName: "Aehnlichkeit TF-IDF" });
-  s.addText([{ text: "0,88", options: { fontFace: THEME.headFontFace, fontSize: 24, bold: true, color: V.echt, breakLine: true } }, { text: "Embeddings: vergleicht Bedeutung", options: { fontSize: 12, color: C.text1 } }],
-    { x: x + 0.3 + (w - 0.5) / 2, y: 5.5, w: (w - 0.5) / 2, h: 1.0, margin: 0, valign: "top", isTextBox: true, objectName: "Aehnlichkeit Embeddings" });
-  caption(s, "Quelle: augment_f1.csv, augment_f1_emb.csv (seeds_mean − real_small), downstream_f1_emb.csv · Kosinus-Ähnlichkeit: TF-IDF auf 604 echten Trainingssätzen, all-MiniLM-L6-v2", 0.6, 6.7, 12.1);
+    { text: "Zweiter Klassifikator", options: { bold: true, fontSize: 16, color: C.text2, breakLine: true, paraSpaceAfter: 6 } },
+    { text: "TF-IDF: ", options: { bold: true } }, { text: "vergleicht Wörter", options: { breakLine: true } },
+    { text: "Embeddings: ", options: { bold: true } }, { text: "vergleicht Bedeutung („lost“ ≈ „misplaced“)" },
+  ], { x: x + 0.25, y: 1.72, w: w - 0.5, h: 1.9, fontSize: 15, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "Zweiter Klassifikator Text" });
+  card(s, x, 3.9, w, 1.95, "Nebenbefund");
+  s.addText([
+    { text: "Nebenbefund", options: { bold: true, fontSize: 16, color: C.text2, breakLine: true, paraSpaceAfter: 6 } },
+    { text: "Welche verankerte Variante gewinnt, hängt vom Klassifikator ab: TF-IDF Paraphrase, Embeddings naiv + Beispiele." },
+  ], { x: x + 0.25, y: 4.02, w: w - 0.5, h: 1.7, fontSize: 15, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "Nebenbefund Text" });
+  s.addText([
+    { text: "Weitere Grenzen: ", options: { bold: true, color: C.text2 } },
+    { text: "nur 200 Testsätze · ein Generator (Qwen2.5-3B), je Variante ein Lauf · Experiment 2 nach Experiment 1 entworfen" },
+  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 6.05, w: 12.1, h: 0.55, fill: { color: THEME.colors.lt2 }, fontSize: 14, color: C.text1, valign: "middle", margin: [4, 16, 4, 16], objectName: "Weitere Grenzen" });
   s.addNotes(
-    "[1:15] Selbstkritik: Ich habe alle Auswertungen mit einem zweiten Klassifikator wiederholt.\n" +
-    "TF-IDF vergleicht Wörter: „lost“ und „misplaced“ haben nichts miteinander zu tun – Ähnlichkeit 0,13. Embeddings: Ein vortrainiertes Sprachmodell (MiniLM) übersetzt jeden Satz in einen Bedeutungsvektor und weiß, dass „lost“ ≈ „misplaced“ – Ähnlichkeit 0,88. Danach dieselbe logistische Regression.\n" +
-    "Die Tabelle rechts ist der Beleg für die Antwort auf die Forschungsfrage – sie gilt für BEIDE Klassifikatoren:\n" +
-    "1) Frei generierte Daten (naiv, divers) helfen bei keinem Klassifikator – alle Werte ≤ 0. Divers schadet bei Embeddings sogar (−0,024).\n" +
-    "2) Alle Gewinne kamen aus verankerten Varianten: bei TF-IDF Paraphrase +0,020, bei Embeddings naiv + Beispiele +0,008 (5 von 5 Seeds). Vorsicht: Nicht jede verankerte Variante hilft – naiv + Beispiele ist bei TF-IDF negativ, Paraphrase bei Embeddings ±0.\n" +
-    "3) Echte Daten bringen bei beiden rund +0,05 – deutlich mehr als jede Generierungsart. Nur dieser Gewinn ist statistisch gesichert.\n" +
-    "Nebenbefund: WELCHE verankerte Variante am besten ist, hängt vom Klassifikator ab. Der Nutzen synthetischer Daten ist also keine feste Eigenschaft der Daten, sondern hängt vom Modell ab. Hätte ich nur TF-IDF getestet, hätte ich fälschlich „Paraphrase ist am besten“ verkündet.\n" +
-    "Erklärung: Embeddings stören sich nicht an Füllwörtern, wohl aber an inhaltlichen Ausreißern wie den Persona-Geschichten des Vielfalts-Prompts – die waren schon bei „Nähe zu echten Daten“ am schlechtesten."
+    "[1:15] Grenzen meiner Aussagen – zuerst der wichtigste Check: Ich habe alle Auswertungen mit einem zweiten Klassifikator wiederholt.\n" +
+    "TF-IDF vergleicht Wörter: „lost“ und „misplaced“ haben nichts miteinander zu tun (Ähnlichkeit 0,13). Embeddings: Ein vortrainiertes Sprachmodell (MiniLM) übersetzt jeden Satz in einen Bedeutungsvektor und weiß, dass „lost“ ≈ „misplaced“ (Ähnlichkeit 0,88). Danach dieselbe logistische Regression.\n" +
+    "Die Tabelle gilt für BEIDE Klassifikatoren:\n" +
+    "1) Frei generierte Daten (naiv, divers) helfen bei keinem Klassifikator – alle Werte ≤ 0.\n" +
+    "2) Alle Gewinne kamen aus verankerten Varianten: TF-IDF Paraphrase +0,020 (5/5 Seeds), Embeddings naiv + Beispiele +0,008 (5/5). Vorsicht: Nicht jede verankerte Variante hilft – naiv + Beispiele ist bei TF-IDF negativ, Paraphrase bei Embeddings ±0.\n" +
+    "3) Echte Daten bringen bei beiden rund +0,05. Nur dieser Gewinn ist statistisch gesichert.\n" +
+    "Nebenbefund: WELCHE verankerte Variante am besten ist, hängt vom Klassifikator ab. Hätte ich nur TF-IDF getestet, hätte ich fälschlich „Paraphrase ist am besten“ verkündet. Für die Praxis heißt das: immer mit dem Ziel-Klassifikator testen. (Details: Backup B9.)\n" +
+    "Weitere Grenzen: nur 200 Testsätze, d. h. kleine Unterschiede liegen im Rauschen; ein Generator, jede Variante einmal generiert; Experiment 2 wurde nach Kenntnis von Experiment 1 entworfen."
   );
 }
 
@@ -474,7 +464,7 @@ function belegTable(slide, x, y, w, fontSize, name) {
 // =====================================================================
 pres.addSection({ title: "Fazit" });
 
-const ANTWORT = "Nicht Vielfalt, sondern die Verankerung in echten Daten bestimmt den Nutzen. Frei generierte Daten, ob naiv oder vielfältig, helfen nicht. Mit echten Beispielen oder als Paraphrase helfen sie höchstens leicht. Mehr echte Daten bringen deutlich mehr als jede Generierungsart.";
+const ANTWORT = "Bei klar unterscheidbaren Intents liefern alle Generierungsarten brauchbare Trainingsdaten. Bei feinen Intent-Grenzen entscheidet die Art der Generierung: Verankert in echten Beispielen halten synthetische Daten mit, frei generiert nicht.";
 const FRAGE = "Wie beeinflusst die Art der LLM-Generierung den Nutzen für die Textklassifikation?";
 
 // Folie 11: Fazit
@@ -483,42 +473,35 @@ const FRAGE = "Wie beeinflusst die Art der LLM-Generierung den Nutzen für die T
   s.addText([
     { text: "Forschungsfrage: ", options: { bold: true, color: C.text2 } },
     { text: FRAGE, options: { italic: true, color: C.text1 } },
-  ], { x: 0.6, y: 1.5, w: 12.1, h: 0.4, fontSize: 16, margin: 0, isTextBox: true, objectName: "Frage" });
+  ], { x: 0.6, y: 1.55, w: 12.1, h: 0.4, fontSize: 16, margin: 0, isTextBox: true, objectName: "Frage" });
   s.addText([
     { text: "ANTWORT", options: { fontSize: 12, bold: true, color: "CADCFC", charSpacing: 1, breakLine: true } },
-    { text: ANTWORT, options: { fontFace: THEME.headFontFace, fontSize: 17, color: "FFFFFF" } },
-  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 2.0, w: 12.1, h: 1.35, fill: { color: THEME.colors.dk2 }, valign: "middle", margin: [6, 20, 6, 20], objectName: "Antwort" });
+    { text: ANTWORT, options: { fontFace: THEME.headFontFace, fontSize: 19, color: "FFFFFF" } },
+  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 2.05, w: 12.1, h: 1.45, fill: { color: THEME.colors.dk2 }, valign: "middle", margin: [6, 20, 6, 20], objectName: "Antwort" });
+
+  // drei Kennzahl-Karten
+  const k = [
+    { big: "≥ 0,93", color: V.divers, t: "F1 bei klaren Intents (Wechselkurs, Aufladen) – mit jeder Generierungsart" },
+    { big: "42–60 %", color: V.para, t: "Label-Treue beim schwierigen Paar mit Verankerung (frei generiert: 16 %)" },
+    { big: "+0,05", color: "6B6B6B", t: "durch 50 weitere echte Sätze – echte Daten bleiben der stärkste Hebel" },
+  ];
+  k.forEach((c, i) => {
+    const x = 0.6 + i * 4.1;
+    card(s, x, 3.7, 3.85, 1.75, "Kennzahl " + i);
+    s.addText(c.big, { x: x + 0.25, y: 3.8, w: 3.35, h: 0.65, fontFace: THEME.headFontFace, fontSize: 30, bold: true, color: c.color, margin: 0, valign: "middle", isTextBox: true, objectName: "Kennzahl " + i + " Zahl" });
+    s.addText(c.t, { x: x + 0.25, y: 4.48, w: 3.35, h: 0.9, fontSize: 14, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "Kennzahl " + i + " Text" });
+  });
   s.addText([
     { text: "Hypothese „Vielfalt → besserer Klassifikator“: nicht bestätigt. ", options: { bold: true, color: "8A4B00" } },
-    { text: "Der Vielfalts-Prompt macht die Daten vielfältiger, aber nicht nützlicher.", options: { color: C.text1 } },
-  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 3.5, w: 12.1, h: 0.5, fill: { color: "FFF6E0" }, fontSize: 14, valign: "middle", margin: [4, 20, 4, 20], objectName: "Hypothese" });
-
-  // links: drei Aussagen
-  card(s, 0.6, 4.15, 6.4, 2.45, "Drei Aussagen");
-  s.addText([
-    { text: "Gilt für beide Klassifikatoren", options: { bold: true, fontSize: 15, color: C.text2, breakLine: true, paraSpaceAfter: 6 } },
-    { text: "Frei generiert (naiv, divers) hilft nie: alle Δ ≤ 0", options: { bullet: { type: "number" }, breakLine: true, paraSpaceAfter: 5 } },
-    { text: "Alle Gewinne kamen aus verankerten Varianten – auch die Datenqualität steigt (Label-Treue beim ähnlichen Paar 16 % → 42–60 %)", options: { bullet: { type: "number" }, breakLine: true, paraSpaceAfter: 5 } },
-    { text: "Klein gegenüber echten Daten: max. +0,020 vs. +0,05; kein synthetischer Gewinn statistisch gesichert", options: { bullet: { type: "number" } } },
-  ], { x: 0.8, y: 4.25, w: 6.0, h: 2.25, fontSize: 13, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "Drei Aussagen Text" });
-  // rechts: Praxis + Grenzen
-  card(s, 7.2, 4.15, 5.5, 1.3, "Praxis", "E6F0FC");
-  s.addText([
-    { text: "Für die Praxis", options: { bold: true, fontSize: 15, color: C.text2, breakLine: true, paraSpaceAfter: 4 } },
-    ...bullets(["Echte Anfragen sammeln; synthetische höchstens verankert als Zusatz", "Immer mit dem Ziel-Klassifikator testen"], { fontSize: 13, paraSpaceAfter: 2 }),
-  ], { x: 7.4, y: 4.22, w: 5.1, h: 1.16, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: "Praxis Text" });
-  card(s, 7.2, 5.55, 5.5, 1.05, "Grenzen");
-  s.addText([
-    { text: "Grenzen: ", options: { bold: true, color: C.text2 } },
-    { text: "200 Testsätze · ein Generator (Qwen2.5-3B), je Variante ein Lauf · Iteration 2 nach Teil 1 entworfen" },
-  ], { x: 7.4, y: 5.62, w: 5.1, h: 0.91, fontSize: 13, margin: 0, valign: "middle", color: C.text1, isTextBox: true, objectName: "Grenzen Text" });
+    { text: "Für die Praxis: synthetische Daten in echten Beispielen verankern – und mit dem Ziel-Klassifikator testen." },
+  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x: 0.6, y: 5.65, w: 12.1, h: 0.9, fill: { color: "FFF6E0" }, fontSize: 15, color: C.text1, valign: "middle", margin: [4, 20, 4, 20], objectName: "Hypothese und Praxis" });
   s.addNotes(
     "[1:00] Zurück zur Forschungsfrage: Wie beeinflusst die Art der LLM-Generierung den Nutzen für die Textklassifikation?\n" +
-    "Antwort: Nicht Vielfalt, sondern die Verankerung in echten Daten bestimmt den Nutzen. Frei generierte Daten, ob naiv oder vielfältig, helfen nicht. Mit echten Beispielen oder als Paraphrase helfen sie höchstens leicht. Mehr echte Daten bringen deutlich mehr als jede Generierungsart.\n" +
-    "Meine Ausgangshypothese – Vielfalt führt zu einem besseren Klassifikator – ist damit nicht bestätigt: Der Vielfalts-Prompt macht die Daten vielfältiger, aber nicht nützlicher.\n" +
-    "Drei Aussagen, die für beide Klassifikatoren gelten: 1) Frei generiert hilft nie, alle Werte ≤ 0. 2) Alle Gewinne kamen aus verankerten Varianten – Achtung, nicht jede verankerte Variante hilft. Auch die Datenqualität ist mit Verankerung besser, z. B. Label-Treue beim ähnlichen Paar von 16 % auf 42–60 %. 3) Der Effekt ist klein gegenüber echten Daten (+0,020 bzw. +0,008 vs. rund +0,05); gesichert ist nur der Gewinn durch echte Daten.\n" +
-    "Welche verankerte Variante am besten ist, hängt vom Klassifikator ab – deshalb für die Praxis [Bank bzw. eigenes Unternehmen]: echte Anfragen sammeln, synthetische Daten höchstens als verankerten Zusatz und immer mit dem Ziel-Klassifikator testen.\n" +
-    "Grenzen: kleines Testset, ein Generator, Iteration 2 nach Teil 1. Ausblick in einem Satz: größere Generatoren, das LLM direkt klassifizieren lassen oder SetFit (Tunstall et al., 2022)."
+    "Antwort: Bei klar unterscheidbaren Intents liefern alle Generierungsarten brauchbare Trainingsdaten. Bei feinen Intent-Grenzen entscheidet die Art der Generierung: Verankert in echten Beispielen halten synthetische Daten mit, frei generiert nicht.\n" +
+    "Belege: 1) Klare Intents wie Wechselkurs oder fehlgeschlagenes Aufladen erreichen mit jeder Generierungsart F1 ≥ 0,93 – sogar mit rein synthetischen Daten. 2) Beim schwierigen Paar steigt die Label-Treue mit Verankerung von 16 % auf 42–60 %; frei generierte Daten helfen bei keinem Klassifikator (alle Δ ≤ 0), verankerte liegen etwa auf dem Niveau von „nur echt“ oder leicht darüber. 3) 50 weitere echte Sätze bringen rund +0,05 – echte Daten bleiben der stärkste Hebel, nur dieser Gewinn ist statistisch gesichert.\n" +
+    "Meine Ausgangshypothese – Vielfalt führt zu einem besseren Klassifikator – ist nicht bestätigt: Der Vielfalts-Prompt macht die Daten vielfältiger, aber nicht nützlicher. Entscheidend ist nicht Vielfalt, sondern Verankerung.\n" +
+    "Für die Praxis [Bank bzw. eigenes Unternehmen]: synthetische Daten in echten Beispielen verankern (Few-Shot oder Paraphrase), echte Anfragen sammeln, wo möglich, und immer mit dem Klassifikator testen, der später eingesetzt wird.\n" +
+    "Ausblick in einem Satz: größere Generatoren, das LLM direkt klassifizieren lassen oder Few-Shot-Verfahren wie SetFit."
   );
 }
 
@@ -530,15 +513,14 @@ const FRAGE = "Wie beeinflusst die Art der LLM-Generierung den Nutzen für die T
     { text: "Forschungsfrage: ", options: { bold: true, color: "CADCFC" } },
     { text: FRAGE, options: { italic: true, color: "CADCFC" } },
   ], { x: 0.8, y: 4.05, w: 11.7, h: 0.45, fontSize: 16, margin: 0, isTextBox: true, objectName: "Frage" });
-  s.addText("Nicht Vielfalt, sondern die Verankerung in echten Daten bestimmt den Nutzen. Frei generierte Daten helfen nicht, verankerte höchstens leicht. Mehr echte Daten bringen deutlich mehr als jede Generierungsart.", {
-    x: 0.8, y: 4.6, w: 11.7, h: 1.2, fontFace: THEME.headFontFace, fontSize: 20, color: "FFFFFF", margin: 0, valign: "top", isTextBox: true, objectName: "Antwort",
-  });
-  s.addText("Hypothese „Vielfalt → besserer Klassifikator“: nicht bestätigt.", { x: 0.8, y: 5.95, w: 11.7, h: 0.4, fontSize: 15, italic: true, color: "F2C46B", margin: 0, isTextBox: true, objectName: "Hypothese" });
+  s.addText(ANTWORT, { x: 0.8, y: 4.6, w: 11.7, h: 1.25, fontFace: THEME.headFontFace, fontSize: 20, color: "FFFFFF", margin: 0, valign: "top", isTextBox: true, objectName: "Antwort" });
+  s.addText("Hypothese „Vielfalt → besserer Klassifikator“: nicht bestätigt – entscheidend ist Verankerung.", { x: 0.8, y: 6.0, w: 11.7, h: 0.4, fontSize: 15, italic: true, color: "F2C46B", margin: 0, isTextBox: true, objectName: "Hypothese" });
   s.addNotes(
     "Antwort auf die Forschungsfrage bleibt während der Diskussion stehen. Backup-Folien B1–B9 folgen für Nachfragen.\n\n" +
     "Vorbereitete Fragen (Auswahl, vollständig in PRESENTATION_PLAN.md, Abschnitt 9):\n" +
     "• „Ist ‚hängt vom Klassifikator ab‘ nicht eine Ausweich-Antwort auf deine Forschungsfrage?“ – Nein. Die Antwort lautet: Verankerung statt Vielfalt. Vom Klassifikator hängt nur ab, welche verankerte Variante am besten ist. Hätte ich nur TF-IDF getestet, hätte ich fälschlich ‚Paraphrase ist am besten‘ verkündet.\n" +
-    "• „War deine Frage nicht eigentlich naiv vs. divers?“ – Das war meine Ausgangshypothese. Die Forschungsfrage war breiter: wie die Art der Generierung den Nutzen beeinflusst. Weil Vielfalt allein nicht half, habe ich in Iteration 2 weitere Generierungsarten getestet, nach den Hinweisen des Dozenten (Few-Shot, Paraphrase, Mischung mit echten Daten).\n" +
+    "• „War deine Frage nicht eigentlich naiv vs. divers?“ – Das war meine Ausgangshypothese. Die Forschungsfrage war breiter: wie die Art der Generierung den Nutzen beeinflusst. Weil Vielfalt allein nicht half, habe ich in Experiment 2 weitere Generierungsarten getestet, nach den Hinweisen des Dozenten (Few-Shot, Paraphrase, Mischung mit echten Daten).\n" +
+    "• „Warum ein so ähnliches Intent-Paar?“ – Bewusst als Härtetest: Solche Grenzfälle verursachen in echten Chatbots die meisten Fehler. Bei klaren Intents funktionieren alle Varianten.\n" +
     "• „Sind die Unterschiede signifikant?“ – Nur der Gewinn durch echte Daten. Alles andere ist eine Tendenz."
   );
 }
@@ -562,7 +544,7 @@ function backup(title) {
   box("Train-Split, 5 Intents", "604 echte Sätze", 1.3, 3.15, 4.6, THEME.colors.lt2, C.text1, "Train");
   box("Test-Split, 5 Intents", "200 echte Sätze (40/Intent) → NUR Bewertung", 7.4, 3.15, 4.6, V.echt, "FFFFFF", "Test");
   box("real_small", "10/Intent = 50 → „was die Bank hat“", 0.6, 4.65, 3.0, "E6F0FC", C.text1, "real_small");
-  box("Rest: 554", "„mehr echte Daten“: Teil 1 50/Intent, Teil 2 +50/Intent, Lernkurve", 3.8, 4.65, 3.4, THEME.colors.lt2, C.text1, "Rest");
+  box("Rest: 554", "„mehr echte Daten“: Experiment 1: 50/Intent, Experiment 2: +50/Intent, Lernkurve", 3.8, 4.65, 3.4, THEME.colors.lt2, C.text1, "Rest");
   s.addShape(pres.shapes.LINE, { x: 3.6, y: 2.65, w: 3.05, h: 0.5, line: { color: MUTED, width: 1.5 }, flipH: true, objectName: "Linie Train" });
   s.addShape(pres.shapes.LINE, { x: 6.65, y: 2.65, w: 3.05, h: 0.5, line: { color: MUTED, width: 1.5 }, objectName: "Linie Test" });
   s.addShape(pres.shapes.LINE, { x: 2.1, y: 4.15, w: 1.5, h: 0.5, line: { color: MUTED, width: 1.5 }, flipH: true, objectName: "Linie a" });
@@ -577,7 +559,7 @@ function backup(title) {
 
 // B2 Zielkonflikt
 {
-  const s = backup("B2 · Zielkonflikt: Vielfalt vs. Nähe zu echten Daten (Teil 1)");
+  const s = backup("B2 · Zielkonflikt: Vielfalt vs. Nähe zu echten Daten (Experiment 1)");
   img(s, "diversity_vs_realism.png", 0.6, 1.6, 12.1, 5.0, "Vielfalt gegen Abdeckung und Nähe zu echten Daten: divers am vielfältigsten, aber am weitesten vom typischen echten Satz", "center");
   caption(s, "Quelle: intrinsic_metrics.csv", 0.6, 6.7, 12.1);
 }
@@ -608,9 +590,9 @@ function backup(title) {
 // B5 UMAP
 {
   const s = backup("B5 · Synthetische „Inseln“ neben den echten Sätzen");
-  img(s, "umap.png", 0.6, 1.7, 5.9, 4.8, "UMAP Teil 1: synthetische Sätze bilden eigene Bereiche neben den echten");
-  img(s, "p2_umap.png", 6.7, 1.7, 6.0, 4.8, "UMAP Teil 2: Paraphrase und Varianten mit Beispielen liegen enger an den echten Sätzen");
-  caption(s, "UMAP der MiniLM-Satz-Embeddings · links Teil 1, rechts Teil 2", 0.6, 6.7, 12.1);
+  img(s, "umap.png", 0.6, 1.7, 5.9, 4.8, "UMAP Experiment 1: synthetische Sätze bilden eigene Bereiche neben den echten");
+  img(s, "p2_umap.png", 6.7, 1.7, 6.0, 4.8, "UMAP Experiment 2: Paraphrase und Varianten mit Beispielen liegen enger an den echten Sätzen");
+  caption(s, "UMAP der MiniLM-Satz-Embeddings · links Experiment 1, rechts Experiment 2", 0.6, 6.7, 12.1);
 }
 
 // B6 Prompts im Wortlaut
@@ -666,17 +648,18 @@ function backup(title) {
   ], { fontSize: 16, paraSpaceAfter: 10 }), { x: 0.6, y: 3.6, w: 12.1, h: 2.9, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: "Hinweise" });
 }
 
-// B9 Quellen
+// B9 Klassifikatoren im Detail
 {
-  const s = backup("B9 · Quellen");
-  s.addText(bullets([
-    "Casanueva, I., Temčinas, T., Gerz, D., Henderson, M. & Vulić, I. (2020). Efficient Intent Detection with Dual Sentence Encoders. NLP4ConvAI Workshop (ACL), 38–45. – Banking77",
-    "Long, L. et al. (2024). On LLMs-Driven Synthetic Data Generation, Curation, and Evaluation: A Survey. Findings of ACL 2024, 11065–11082.",
-    "Shumailov, I. et al. (2024). AI models collapse when trained on recursively generated data. Nature 631, 755–759.",
-    "Reimers, N. & Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. EMNLP-IJCNLP 2019. – Grundlage der MiniLM-Satz-Embeddings",
-    "Tunstall, L. et al. (2022). Efficient Few-Shot Learning Without Prompts (SetFit). arXiv:2209.11055.",
-    "Qwen Team (2024). Qwen2.5 Technical Report. arXiv:2412.15115. – Generator",
-  ], { fontSize: 14, paraSpaceAfter: 12 }), { x: 0.6, y: 1.7, w: 12.1, h: 4.9, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: "Quellen" });
+  const s = backup("B9 · Zweiter Klassifikator im Detail");
+  img(s, "p2_classifier_compare.png", 0.6, 1.6, 8.2, 5.0, "Vergleich TF-IDF und Embedding-Klassifikator in Experiment 1 und 2");
+  card(s, 9.1, 1.6, 3.6, 5.0, "Mini-Beispiel");
+  s.addText([
+    { text: "„I lost my card“ vs. „I misplaced my card“", options: { italic: true, fontSize: 14, breakLine: true, paraSpaceAfter: 10 } },
+    { text: "0,13", options: { fontFace: THEME.headFontFace, fontSize: 30, bold: true, color: MUTED, breakLine: true } },
+    { text: "Ähnlichkeit mit TF-IDF (Wörter)", options: { fontSize: 14, breakLine: true, paraSpaceAfter: 12 } },
+    { text: "0,88", options: { fontFace: THEME.headFontFace, fontSize: 30, bold: true, color: V.echt, breakLine: true } },
+    { text: "Ähnlichkeit mit Embeddings (Bedeutung, all-MiniLM-L6-v2)", options: { fontSize: 14 } },
+  ], { x: 9.3, y: 1.8, w: 3.2, h: 4.6, margin: 0, valign: "top", color: C.text1, isTextBox: true, objectName: "Mini-Beispiel Text" });
 }
 
 (async () => {

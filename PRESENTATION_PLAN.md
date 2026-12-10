@@ -35,7 +35,8 @@ Dieses Dokument ist die Übergabe an einen neuen Chat, der die Folien erstellt. 
 - „Nutzen“ = Macro-F1 auf echten Testdaten; ergänzend Datenqualität (Vielfalt, Nähe zu echten Daten, Label-Treue).
 - **Hypothese (Startpunkt):** Vielfältigere synthetische Daten führen zu einem besseren Klassifikator. → **nicht bestätigt.**
 
-> **Antwort: Nicht Vielfalt, sondern die Verankerung in echten Daten bestimmt den Nutzen. Frei generierte Daten, ob naiv oder vielfältig, helfen nicht. Mit echten Beispielen oder als Paraphrase helfen sie höchstens leicht. Mehr echte Daten bringen deutlich mehr als jede Generierungsart.**
+> **Antwort (überarbeitet): Bei klar unterscheidbaren Intents liefern alle Generierungsarten brauchbare Trainingsdaten. Bei feinen Intent-Grenzen entscheidet die Art der Generierung: Verankert in echten Beispielen halten synthetische Daten mit, frei generiert nicht.**
+> Belege: klare Intents (exchange_rate, top_up_failed) F1 ≥ 0,93 mit jeder Variante (Seed 42, `*_per_intent*.csv`); Label-Treue beim Paar 16 % → 42–60 %; +50 echte ≈ +0,05.
 
 Beleg (Δ Macro-F1 zu „nur 10 echte/Intent“, Seed-Mittel; `augment_f1.csv` / `augment_f1_emb.csv`, seeds_mean − real_small):
 
