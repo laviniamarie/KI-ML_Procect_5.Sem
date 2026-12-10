@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: install notebook config real check clean metrics downstream plots augment plots2 emb all
+.PHONY: install notebook config real check clean metrics downstream plots augment plots2 plots2-pres emb all
 
 install:
 	pip install -r requirements.txt
@@ -36,6 +36,9 @@ augment:     ## M9: Teil 2 - real_small + Synth, Filter, Mischanteile, Lernkurve
 
 plots2:      ## M10: Grafiken Teil 2
 	$(PY) src/08_plots_part2.py
+
+plots2-pres: ## Praesentationsfassung: 3 Grafiken, 4 Generierungsarten mit Fachbegriffen -> results/figures/praesentation/
+	$(PY) src/08_plots_part2.py --praesentation
 
 emb:         ## M11: Teil 1 + 2 mit zweitem Klassifikator (MiniLM-Embeddings), Dateien *_emb
 	$(PY) src/05_downstream.py --clf emb
